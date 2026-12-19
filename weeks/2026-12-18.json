@@ -1,0 +1,64 @@
+{
+ "start": "2026-12-18",
+ "note": "Sun enters Capricorn on Dec 21 (winter solstice).",
+ "signs": {
+  "sagittarius": [
+   {
+    "title": "The Horizon Is Calling",
+    "battery": 4,
+    "adhd": "You'll want to start something new today, and that's fine. Write the idea down before you buy the supplies for it.",
+    "autism": "A change in plans may land harder than usual. Look at tomorrow's schedule tonight so nothing surprises you.",
+    "audhd": "Part of you wants to book a trip and part of you wants to reorganize your bookshelf. Do both, in that order, for 20 minutes each.",
+    "win": "One idea goes in the notes app instead of becoming a whole new project."
+   },
+   {
+    "title": "Truth Hour",
+    "battery": 3,
+    "adhd": "You may say the honest thing before checking whether it's the moment for it. Count to three, then say it anyway if it still matters.",
+    "autism": "Someone will speak vaguely and expect you to read between the lines. It's okay to ask, 'What exactly do you need from me?'",
+    "audhd": "Your bluntness and your rejection sensitivity are both active today. Say what's true, then let their reaction belong to them.",
+    "win": "Ask one direct question instead of guessing."
+   },
+   {
+    "title": "Rabbit Hole Weather",
+    "battery": 2,
+    "adhd": "Hyperfocus is strong today. Set a timer before you open the first tab, not after the fortieth.",
+    "autism": "A special interest wants your full attention. Clear your evening and let it have it, guilt-free.",
+    "audhd": "You're about to know everything about a topic you hadn't heard of this morning. Have water and a snack within reach before you dive in.",
+    "win": "Eat something before 2pm."
+   },
+   {
+    "title": "Sagittarius Season Ends",
+    "battery": 2,
+    "adhd": "The Sun moves into Capricorn, and the energy shifts from adventure to structure. You'll notice the itch to make plans. Make one, not twelve.",
+    "autism": "Transitions are tiring, even cosmic ones. Keep your routines familiar while the season changes around you.",
+    "audhd": "Your birthday season is ending, and you may feel a small drop after the high. That's the rubber band snapping back, not something wrong with you.",
+    "win": "Write down one thing from this season you're proud of."
+   },
+   {
+    "title": "The Overbooked Archer",
+    "battery": 1,
+    "adhd": "You said yes to too many things last week, and today they all arrive. Pick the two that matter and send polite regrets for the rest.",
+    "autism": "Your sensory cup is close to full. Noise-canceling headphones aren't antisocial, they're maintenance.",
+    "audhd": "You want to cancel everything and you also have FOMO about cancelling everything. Cancel one thing and see how that feels.",
+    "win": "Send one 'I can't make it' text without over-explaining."
+   },
+   {
+    "title": "Recharge Mode",
+    "battery": 1,
+    "adhd": "Rest will feel boring. Try a kind of rest that moves, like a walk, a drive or a long shower.",
+    "autism": "Today is a no-small-talk day. Protect it like an appointment.",
+    "audhd": "Your body wants the couch and your brain wants stimulation. A documentary on the couch counts as both.",
+    "win": "Do nothing productive for one full hour, on purpose."
+   },
+   {
+    "title": "Back in the Saddle",
+    "battery": 4,
+    "adhd": "Energy comes back fast. Use the first burst on the task you've been dodging, before the shiny new ones show up.",
+    "autism": "A fresh week is easier with a known shape. Set up your three non-negotiables for the week tonight.",
+    "audhd": "The centaur is rested and ready to run. Point it somewhere on purpose this time.",
+    "win": "Choose one priority for the week and write it somewhere you'll see it."
+   }
+  ]
+ }
+}

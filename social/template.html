@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Social templates</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
+<style>
+/* Social graphic templates for The Unmasked Zodiac.
+   Same system as the site: white ground, black ink, 3px-scaled rules, hard offset shadow.
+   Sizes: post 1080x1350, story 1080x1920. Rendered to PNG by tools/render.py. */
+*{box-sizing:border-box;margin:0}
+body{background:#888}
+.st{position:relative;width:1080px;background:#fff;color:#000;font-family:"IBM Plex Sans",sans-serif;overflow:hidden;display:flex;flex-direction:column}
+.post{height:1350px}.story{height:1920px}
+.dark{background:#000;color:#fff}
+.dark .box{background:#000;border-color:#fff;box-shadow:22px 22px 0 #fff}
+.dark .bar{background:#fff;color:#000}
+.dark .rule{border-color:#fff}
+.dark .bat i{border-color:#fff}.dark .bat i.f{background:#fff}
+.bar{background:#000;color:#fff;padding:26px 56px;display:flex;justify-content:space-between;align-items:center;font:500 26px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.04em}
+.in{flex:1;padding:56px;display:flex;flex-direction:column;gap:34px;min-height:0}
+.h{font-family:"Archivo Black",Impact,sans-serif;text-transform:uppercase;line-height:.95;letter-spacing:-.01em}
+.mono{font:500 26px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.04em}
+.g{font-family:"Noto Sans Symbols 2","Segoe UI Symbol",sans-serif}
+.box{border:6px solid #000;box-shadow:22px 22px 0 #000;padding:48px;background:#fff;margin-right:22px}
+.rule{border-top:6px solid #000}
+.lead{font-size:38px;line-height:1.38}
+.traits{list-style:none;padding:0;border-top:6px solid currentColor}
+.traits li{font-size:34px;line-height:1.3;padding:20px 0 20px 52px;border-bottom:3px solid currentColor;position:relative}
+.traits li::before{content:"";position:absolute;left:4px;top:32px;width:22px;height:22px;background:currentColor}
+.flames{display:inline-flex;gap:6px;vertical-align:middle}
+.foot{padding:0 56px 46px;display:flex;justify-content:space-between;align-items:end}
+.bat{display:flex;gap:8px}.bat i{width:34px;height:34px;border:5px solid #000}.bat i.f{background:#000}
+.day{display:grid;grid-template-columns:270px 1fr;border:6px solid currentColor;margin-top:-6px}
+.day:first-child{margin-top:0}
+.dn{background:#000;color:#fff;padding:10px 20px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:20px;align-items:center}
+.dn .mono{grid-column:1/3}
+.dark .dn{background:#fff;color:#000}
+.dn b{font:400 52px/1 "Archivo Black",Impact,sans-serif}
+.dn .bat{gap:5px}.dn .bat i{width:20px;height:20px;border:3px solid #fff}.dn .bat i.f{background:#fff}
+.dark .dn .bat i{border-color:#000}.dark .dn .bat i.f{background:#000}
+.db{padding:18px 34px;display:flex;align-items:center}
+.db h3{font:400 36px/1.05 "Archivo Black",Impact,sans-serif;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+{
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const flame=(n,col)=>{let o='<span class="flames">';for(let i=0;i<n;i++)o+='<svg width="30" height="40" viewBox="0 0 16 22"><path fill="'+col+'" d="M8 1c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 2-7 1 1 2 2 2 4 1-3 2-5 2-9z"/></svg>';return o+'</span>'};
+const bat=n=>'<span class="bat">'+[1,2,3,4,5].map(i=>'<i'+(i<=n?' class="f"':'')+'></i>').join("")+'</span>';
+const LV=[["adhd","ADHD",1],["aut","Autism",2],["aud","AuDHD",3]];
+const pd=t=>{const [y,m,d]=String(t).split("-").map(Number);return new Date(y,m-1,d)};
+const dayOf=(start,i,o)=>{const b=pd(start);return new Date(b.getFullYear(),b.getMonth(),b.getDate()+i).toLocaleDateString("en-US",o)};
+
+/* kinds:
+   cover    {sign, site}                         carousel slide 1
+   level    {sign, level(0-2), site}             carousel slides 2-4
+   prompt   {sign, site}                         carousel slide 5
+   week     {sign, start, days, site}            week at a glance (level-neutral)
+   story    {sign, start, i, day, site}          one day, level-neutral, links to site
+*/
+window.renderCard=function(kind,d,dark){
+  const s=d.sign,site=esc(d.site||"unmaskedzodiac.com"),ink=dark?"#fff":"#000";
+  const top='<div class="bar"><span>The Unmasked Zodiac</span><span>'+esc(s.n)+'</span></div>';
+  const foot='<div class="foot"><span class="mono">'+site+'</span><span class="mono">'+esc(s.d)+'</span></div>';
+  let html="";
+  if(kind==="cover"){
+    html='<div class="st post'+(dark?" dark":"")+'">'+top+'<div class="in" style="justify-content:center">'+
+      '<div class="g" style="font-size:300px;line-height:1">'+s.g+'\uFE0E</div>'+
+      '<div class="h" style="font-size:'+Math.min(160,Math.floor(940/(s.n.length*0.82)))+'px">'+esc(s.n)+'</div>'+
+      '<div class="rule"></div><div class="lead" style="font-size:44px">Three spice levels. ADHD, Autism, AuDHD.<br>Swipe to find yours.</div>'+
+      '<div style="display:flex;gap:30px;align-items:center">'+LV.map(l=>'<span class="mono" style="font-size:30px">'+l[1]+'</span>'+flame(l[2],ink)).join('<span style="width:6px"></span>')+'</div>'+
+      '</div>'+foot+'</div>';
+  }else if(kind==="level"){
+    const l=LV[d.level],v=s[l[0]];
+    html='<div class="st post'+(dark?" dark":"")+'">'+top+'<div class="in">'+
+      '<div style="display:flex;justify-content:space-between;align-items:center"><span class="mono" style="font-size:32px">'+l[1]+' '+esc(s.n)+'</span>'+flame(l[2],ink)+'</div>'+
+      '<div class="box"><div class="h" style="font-size:'+(v[0].length>26?76:96)+'px;margin-bottom:30px">'+esc(v[0])+'</div>'+
+      '<p class="lead" style="font-size:34px;margin-bottom:34px">'+esc(v[1])+'</p><ul class="traits">'+v[2].map(t=>'<li style="font-size:30px;padding:14px 0 14px 50px">'+esc(t)+'</li>').join("")+'</ul></div>'+
+      '</div>'+foot+'</div>';
+  }else if(kind==="prompt"){
+    html='<div class="st post'+(dark?" dark":"")+'">'+top+'<div class="in" style="justify-content:center">'+
+      '<div class="h" style="font-size:120px">Which one called you out?</div><div class="rule"></div>'+
+      '<div class="lead" style="font-size:46px">Comment ADHD, AUTISM or AUDHD.<br>Tag the '+esc(s.n)+' in your life.</div>'+
+      '<div class="lead" style="font-size:30px;opacity:.75">For fun, not diagnosis.</div>'+
+      '</div>'+foot+'</div>';
+  }else if(kind==="week"){
+    const range=dayOf(d.start,0,{month:"short",day:"numeric"})+" to "+dayOf(d.start,d.days.length-1,{month:"short",day:"numeric"});
+    html='<div class="st post'+(dark?" dark":"")+'">'+top+'<div class="in" style="gap:26px">'+
+      '<div style="display:flex;justify-content:space-between;align-items:end"><div><div class="h" style="font-size:72px">'+esc(s.n)+'<br>this week</div><div class="mono" style="margin-top:14px">Mercury in Hyperfocus</div></div><span class="mono">'+esc(range)+'</span></div>'+
+      '<div>'+d.days.map((x,i)=>{const n=Math.max(0,Math.min(5,+x.battery||0));return '<div class="day"><div class="dn"><span class="mono" style="font-size:20px">'+dayOf(d.start,i,{weekday:"short"})+' '+dayOf(d.start,i,{month:"short"})+'</span><b>'+dayOf(d.start,i,{day:"numeric"})+'</b>'+bat(n)+'</div><div class="db"><h3>'+esc(x.title)+'</h3></div></div>'}).join("")+'</div>'+
+      '</div>'+foot.replace(esc(s.d),"Find your spice level")+'</div>';
+  }else if(kind==="story"){
+    const x=d.day,n=Math.max(0,Math.min(5,+x.battery||0));
+    html='<div class="st story'+(dark?" dark":"")+'">'+top+'<div class="in" style="gap:56px;justify-content:center">'+
+      '<div style="display:flex;gap:40px;align-items:center"><div style="background:'+ink+';color:'+(dark?"#000":"#fff")+';padding:30px 40px;text-align:center"><div class="mono">'+dayOf(d.start,d.i,{weekday:"short"})+'</div><div class="h" style="font-size:150px">'+dayOf(d.start,d.i,{day:"numeric"})+'</div><div class="mono">'+dayOf(d.start,d.i,{month:"short"})+'</div></div>'+
+      '<div><div class="g" style="font-size:120px;line-height:1">'+s.g+'\uFE0E</div><div class="h" style="font-size:64px">'+esc(s.n)+'</div></div></div>'+
+      '<div class="box"><div class="h" style="font-size:'+(x.title.length>22?96:116)+'px;margin-bottom:44px">'+esc(x.title)+'</div>'+
+      '<div style="display:flex;align-items:center;gap:24px;margin-bottom:40px"><span class="mono" style="font-size:30px">Social battery</span>'+bat(n)+'<span class="mono" style="font-size:30px">'+n+'/5</span></div>'+
+      '<div class="rule" style="margin-bottom:30px"></div><div class="lead" style="font-size:50px"><b>Tiny win:</b> '+esc(x.win)+'</div></div>'+
+      '<div class="lead" style="font-size:42px">Read your full forecast at your spice level: ADHD, Autism or AuDHD.</div>'+
+      '</div>'+foot+'</div>';
+  }
+  document.getElementById("stage").innerHTML=html;
+  return document.fonts.ready;
+};
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+# The Unmasked Zodiac: weekly run guide
+
+Site: unmaskedzodiac.com (mercuryinhyperfocus.com redirects to it). The weekly forecast is called "Mercury in Hyperfocus".
+
+This is the guide every weekly run follows. Read all of it before writing anything.
+
+## What a run does
+
+1. Work out the week: weeks run **Friday to Thursday**. The run writes the week that starts on the next Friday.
+2. Research the real sky for those seven days (see "Real sky" below).
+3. Write the forecasts for all 12 signs into `weeks/YYYY-MM-DD.json`, where the date is the Friday.
+4. Add that date to `weeks/index.json` (keep the list sorted, never remove old weeks).
+5. Run `python3 tools/validate.py weeks/YYYY-MM-DD.json` and fix everything it reports.
+6. Render graphics: `python3 tools/render.py week YYYY-MM-DD` and again with `--dark`.
+7. Publish the site update and deliver the graphics (see "Delivery").
+8. Report to Shannon: what the week's sky events are, which days you tied to them, and where the graphics are. Keep it short.
+
+The run never posts to social media and never announces dates or launches on Shannon's behalf.
+
+## Voice
+
+- Playful, warm, a little blunt. A friend who gets it, not a therapist and not a horoscope column cliché.
+- Neurodivergence is described with affection and accuracy. Traits are never framed as flaws to fix or as jokes at someone's expense.
+- **For fun, not diagnosis.** Never suggest someone has or doesn't have ADHD or autism. Never give medical, medication or therapy advice.
+- **No em dashes anywhere.** Use commas, colons, periods or parentheses.
+- Plain words. No "delve", "journey", "unlock", "embrace", "navigate", "energy is shifting" filler.
+- Second person ("you"). Present or near-future tense.
+
+## Each day, for each sign
+
+| Field | Rules |
+|---|---|
+| `title` | 2 to 5 words, title case, shared by all three spice levels. Sign-specific where possible ("The Overbooked Archer"). |
+| `battery` | Social battery, whole number 1 to 5. Shapes the week: not all high, not all low. Usually two to four low days (2 or below). |
+| `adhd` | 1 to 3 sentences, 10 to 45 words. ADHD lens: novelty, time blindness, impulsivity, hyperfocus, rejection sensitivity, interest-based motivation. |
+| `autism` | Same length. Autistic lens: routine, sensory load, directness, special interests, social energy, transitions, justice sensitivity. |
+| `audhd` | Same length. Must be about the **tension between both sides**, not a list of both. |
+| `win` | The tiny win: one small, concrete, doable action, under 15 words. Never a goal, never "try to", never shaming. |
+
+Each forecast should give the reader something to do or notice, not only a description.
+
+Stay true to each sign's archetypes in `index.html` (the `S` array): use the sign's element, ruler and traits. Across the 12 signs, avoid repeating the same title, joke or tiny win in the same week.
+
+## Real sky
+
+Use web search to confirm the week's events before using them: Moon phases (new, first quarter, full, last quarter), the Sun changing signs, and Mercury, Venus or Mars changing signs or stationing retrograde or direct. Use a reliable ephemeris or almanac source, and check the date in US Pacific time.
+
+- Only mention an event you confirmed. If you can't confirm it, leave it out.
+- Tie one or two days a week to real events, not every day.
+- Put the confirmed events in the week file's `note` field, for example `"Full Moon in Cancer Dec 24; Sun enters Capricorn Dec 21."`
+
+## Data format
+
+`weeks/YYYY-MM-DD.json`:
+
+```json
+{
+ "start": "2026-12-25",
+ "note": "Confirmed sky events for the week, in plain words.",
+ "signs": {
+  "aries": [ { "title": "...", "battery": 3, "adhd": "...", "autism": "...", "audhd": "...", "win": "..." } ],
+  "taurus": [ ... ]
+ }
+}
+```
+
+Sign keys are lowercase: aries, taurus, gemini, cancer, leo, virgo, libra, scorpio, sagittarius, capricorn, aquarius, pisces. Each has exactly 7 days, in date order from the Friday.
+
+## Delivery
+
+- **Site:** commit the new week file and the updated `weeks/index.json` to the site's repository (once GitHub is connected). Until then, republish the claude.ai artifact.
+- **Graphics:** put `out/YYYY-MM-DD/` in the agreed folder (to be decided with Shannon), light and dark versions.
+- Profile carousels in `out/profiles/` are evergreen. Re-render them only when `index.html` profiles change: `python3 tools/render.py profiles`.
