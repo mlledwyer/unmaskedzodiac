@@ -1,7 +1,471 @@
 {
  "start": "2026-12-18",
- "note": "Sun enters Capricorn on Dec 21 (winter solstice).",
+ "note": "Sun enters Capricorn Dec 21 (winter solstice). Full Moon in Cancer, a supermoon, Dec 23 at 5:28 PM Pacific.",
  "signs": {
+  "aries": [
+   {
+    "title": "First Out the Gate",
+    "battery": 4,
+    "adhd": "You'll want to start three things before noon. Pick the one with the closest deadline and give it your first burst.",
+    "autism": "An unexpected plan change could spark that famous Aries heat. Name what changed out loud before you react to it.",
+    "audhd": "You want to sprint and you also want the route mapped first. Spend ten minutes mapping, then go.",
+    "win": "Finish one thing before starting the next."
+   },
+   {
+    "title": "Competitive Errands",
+    "battery": 3,
+    "adhd": "Turn the boring list into a race against the clock. Dopamine is dopamine, even when it comes from beating the laundry.",
+    "autism": "Busy stores and loud parking lots can drain you fast this weekend. Go early, go with a list, and get out.",
+    "audhd": "You'll treat errands like a speedrun, then crash in the car afterward. Build in five quiet minutes before driving home.",
+    "win": "Sit in the car for five quiet minutes."
+   },
+   {
+    "title": "Short Fuse Sunday",
+    "battery": 2,
+    "adhd": "Small irritations land big today. Hunger and boredom look a lot like anger, so check those first.",
+    "autism": "Too much input is building up under the surface. Lower the lights and the volume before anyone asks what is wrong.",
+    "audhd": "Your temper and your overload alarm sound identical today. Treat it as overload first and see if the anger fades.",
+    "win": "Eat a real meal before any hard conversation."
+   },
+   {
+    "title": "Solstice Restart",
+    "battery": 4,
+    "adhd": "The Sun moves into Capricorn and your ambition wakes up. Write the big goal down, then shrink it to today's first step.",
+    "autism": "Capricorn season favors structure, and so do you. A clear plan for the week will feel like armor.",
+    "audhd": "Part of you wants a fresh start and part of you wants the same routine. Keep the routine and start one new thing inside it.",
+    "win": "Write down this week's single first step."
+   },
+   {
+    "title": "The Impatient Ram",
+    "battery": 3,
+    "adhd": "Waiting on other people's replies feels unbearable today. Send your message, then physically walk away from the phone.",
+    "autism": "Vague answers from others will frustrate you. Ask for a yes, a no, or a time, and accept that as enough.",
+    "audhd": "You need a reply now and you also need the reply to be exact. Ask one precise question and set a timer to stop checking.",
+    "win": "Ask one question with a clear yes or no answer."
+   },
+   {
+    "title": "Full Moon Feelings",
+    "battery": 1,
+    "adhd": "The Full Moon in Cancer stirs up emotions you've been outrunning. Let them catch up for a minute instead of picking a fight.",
+    "autism": "Family energy and big feelings are everywhere tonight. It's okay to step outside or leave early to protect your nervous system.",
+    "audhd": "You want to charge in and fix everyone's feelings, then hide from all of them. Check on one person, then rest.",
+    "win": "Leave one gathering early without apologizing twice."
+   },
+   {
+    "title": "Running on Fumes",
+    "battery": 2,
+    "adhd": "Last-minute plans are your natural habitat today. Just leave enough time to actually get there.",
+    "autism": "Traditions can be comforting or overwhelming. Bring headphones, an exit plan, and permission to need both.",
+    "audhd": "The rush of the day fuels you until it suddenly doesn't. Notice the first sign of the crash and step away early.",
+    "win": "Pack headphones before you leave the house."
+   }
+  ],
+  "taurus": [
+   {
+    "title": "Cozy Is a Strategy",
+    "battery": 3,
+    "adhd": "You'll get more done from a comfortable spot than a perfect one. Bring snacks and a blanket to the task.",
+    "autism": "Your body wants familiar textures and familiar food today. Give it both before you ask it to do anything new.",
+    "audhd": "You want comfort and you want stimulation. Put on the cozy socks and a new playlist at the same time.",
+    "win": "Make your workspace comfortable before starting."
+   },
+   {
+    "title": "Treat Yourself Math",
+    "battery": 4,
+    "adhd": "The urge to buy something nice is strong this weekend. Put it in the cart and wait one day before checking out.",
+    "autism": "Shopping for gifts in crowds may cost you more energy than money. Order online wherever you can.",
+    "audhd": "You want the perfect gift and you also want to never enter a store again. Shop online with a cozy drink in hand.",
+    "win": "Wait one day before one purchase."
+   },
+   {
+    "title": "Couch Gravity",
+    "battery": 2,
+    "adhd": "Getting up from the couch feels like moving a mountain today. Pick one tiny task you can do on the way to the kitchen.",
+    "autism": "Your senses are full from the week. Rest with something soft and quiet, and don't negotiate with guilt.",
+    "audhd": "Your body wants stillness and your brain wants a project. A slow, hands-on task like cooking can feed both.",
+    "win": "Do one task on your way to the kitchen."
+   },
+   {
+    "title": "Steady Earth Season",
+    "battery": 4,
+    "adhd": "Capricorn season brings a steady, practical energy that helps you. Ride it by scheduling your hardest task for the morning.",
+    "autism": "An earth sign season suits you. Predictable days and clear plans feel especially good this week.",
+    "audhd": "Structure is finally on your side, but you still need a little novelty. Try one new route or recipe inside your routine.",
+    "win": "Schedule one hard task for the morning."
+   },
+   {
+    "title": "Too Many Smells",
+    "battery": 2,
+    "adhd": "Small sensory annoyances keep pulling your focus. Clear the clutter in your line of sight before trying to concentrate.",
+    "autism": "Scented candles, perfume and kitchen smells may stack up fast this week. Step outside for fresh air when it builds.",
+    "audhd": "You want the cozy candle and you can't stand the candle. Open a window and keep the sensory input to one thing.",
+    "win": "Open a window for ten minutes."
+   },
+   {
+    "title": "Moonlit Homebody",
+    "battery": 1,
+    "adhd": "The Full Moon in Cancer makes home feel like the only reasonable place to be. Cancel the optional thing and stay in.",
+    "autism": "Big emotional energy is in the air tonight. Your safe space and your familiar comforts will do the most good.",
+    "audhd": "You might feel restless and homesick at once. Stay in, but give yourself one small new thing to enjoy, like a show you haven't seen.",
+    "win": "Stay home tonight on purpose."
+   },
+   {
+    "title": "Same Plate Please",
+    "battery": 3,
+    "adhd": "Holiday food plans may tempt you into overcommitting in the kitchen. Make one dish well and buy the rest.",
+    "autism": "Unfamiliar meals can be stressful. It's okay to bring or eat your safe foods, no explanation needed.",
+    "audhd": "You'll want to try everything and only eat the one thing you trust. Taste one new bite, then enjoy your favorite.",
+    "win": "Bring one safe food with you."
+   }
+  ],
+  "gemini": [
+   {
+    "title": "Group Chat Overload",
+    "battery": 4,
+    "adhd": "Notifications are pulling you in ten directions. Mute everything for an hour and notice how much quieter your brain gets.",
+    "autism": "Fast, overlapping conversations are tiring to track today. It's fine to reply to one thread at a time.",
+    "audhd": "You love the chatter and also can't keep up with it. Turn on do not disturb and catch up in one batch later.",
+    "win": "Mute one group chat for an hour."
+   },
+   {
+    "title": "Twelve New Hobbies",
+    "battery": 3,
+    "adhd": "A new interest will grab you hard this weekend. Enjoy the spark without buying every supply on day one.",
+    "autism": "Your current special interest wants more of your time. Let it have the afternoon and skip the small talk.",
+    "audhd": "One twin wants a brand new hobby and the other wants to research it for six hours first. Let the research count as the hobby today.",
+    "win": "Bookmark it instead of buying it."
+   },
+   {
+    "title": "Words Run Out",
+    "battery": 1,
+    "adhd": "Your brain is out of words after a talkative week. Texting is allowed, and so is saying nothing at all.",
+    "autism": "Speaking may feel hard today. Use scripts, short replies or text, and let people know you're recharging.",
+    "audhd": "You've performed chatty all week and the battery is empty. A quiet day with no talking is maintenance, not rudeness.",
+    "win": "Send one 'I'm recharging today' text."
+   },
+   {
+    "title": "Solstice Brain Reset",
+    "battery": 3,
+    "adhd": "The shortest day of the year is a good excuse to close tabs, literal and mental. Pick three to keep and let the rest go.",
+    "autism": "The season changes today, and your routine can change gently too. Change one small thing and keep the rest familiar.",
+    "audhd": "Capricorn season wants a plan, and your brain wants twelve plans. Write them all down, then circle one.",
+    "win": "Close every browser tab you don't need."
+   },
+   {
+    "title": "Fact of the Day",
+    "battery": 4,
+    "adhd": "Your curiosity is sharp today. Point it at the task you've been avoiding by finding one interesting thing about it.",
+    "autism": "Learning something precise will feel great today. A deep dive into a niche topic counts as rest.",
+    "audhd": "You'll want to info-dump on whoever stands still long enough. Find someone who actually asked, or write it down instead.",
+    "win": "Share one fun fact with someone who'll enjoy it."
+   },
+   {
+    "title": "Moon Mood Swings",
+    "battery": 2,
+    "adhd": "The Full Moon in Cancer brings feelings you can't talk your way out of. Let them be there without explaining them.",
+    "autism": "Emotional conversations may come up tonight with little warning. It's okay to say you need time to answer.",
+    "audhd": "You want to talk it through and you also want to disappear. Write your thoughts down first, then decide.",
+    "win": "Write feelings down before saying them out loud."
+   },
+   {
+    "title": "Two Places at Once",
+    "battery": 3,
+    "adhd": "You may have double-booked yourself today. Check the calendar now, while there's still time to fix it.",
+    "autism": "Shifting between people and places is draining. Space out the transitions and keep one familiar item with you.",
+    "audhd": "You said yes to both plans and now need to be in two places. Choose one fully instead of half-attending both.",
+    "win": "Check today's calendar before noon."
+   }
+  ],
+  "cancer": [
+   {
+    "title": "Nesting Instinct",
+    "battery": 3,
+    "adhd": "You'll want to rearrange your whole space today. Do one corner, enjoy it, and save the rest for later.",
+    "autism": "Home is your regulation station right now. Small changes that make it softer and quieter will pay off all week.",
+    "audhd": "You want to redecorate and you also hate when things move. Change one thing you'll actually enjoy seeing.",
+    "win": "Make one corner of home softer."
+   },
+   {
+    "title": "Everyone's Caretaker",
+    "battery": 3,
+    "adhd": "You may forget your own plans while managing everyone else's. Put one thing for yourself on the calendar first.",
+    "autism": "You'll pick up on everyone's moods today, maybe more than you want to. Notice which feelings are actually yours.",
+    "audhd": "You're juggling everyone's needs and dropping your own. Before helping anyone else, drink water and eat something.",
+    "win": "Put one plan for yourself on the calendar."
+   },
+   {
+    "title": "Shell Day",
+    "battery": 2,
+    "adhd": "Rest might feel impossible because your brain keeps listing chores. Write the list down so it stops repeating.",
+    "autism": "Today is for your shell. Quiet, soft clothes and no visitors is a perfectly good plan.",
+    "audhd": "Part of you misses people and part of you needs to hide. A low-key video call from bed can be both.",
+    "win": "Wear the softest clothes you own today."
+   },
+   {
+    "title": "Capricorn Across the Way",
+    "battery": 3,
+    "adhd": "The Sun moves into your opposite sign, Capricorn, and partners and plans get louder. Answer what's urgent and ignore what's only loud.",
+    "autism": "Capricorn season shines a light on your close relationships. Clear, direct talks will go better than guessing.",
+    "audhd": "Others want structure from you as the season shifts, while you want comfort. Offer one clear plan, then go home.",
+    "win": "Answer the most urgent message first."
+   },
+   {
+    "title": "Feelings With Footnotes",
+    "battery": 2,
+    "adhd": "Your emotions run ahead of you today. Give them a minute before you send that long text.",
+    "autism": "Overthinking one small comment could take up your whole afternoon. Ask the person what they meant instead.",
+    "audhd": "You'll feel everything instantly and then analyze it for hours. Feel it, write one line about it, and move on.",
+    "win": "Wait ten minutes before sending an emotional text."
+   },
+   {
+    "title": "Your Full Moon",
+    "battery": 1,
+    "adhd": "Tonight's Full Moon is in your sign, so everything feels bigger. Plan for less, and let yourself be dramatic in private.",
+    "autism": "The Full Moon in Cancer may bring an emotional peak. Protect your evening, dim the lights and keep plans small.",
+    "audhd": "Your feelings are at full volume and your battery is near zero. Cancel what you can and treat tonight as a recovery night.",
+    "win": "Turn the lights down early tonight."
+   },
+   {
+    "title": "Memory Lane Traffic",
+    "battery": 3,
+    "adhd": "Nostalgia might pull you into old photos for hours. Set a timer and share your favorite with someone.",
+    "autism": "Traditions you love can still be tiring. Keep the parts that comfort you and quietly skip the rest.",
+    "audhd": "You want every tradition exactly right and you're too tired to run them all. Pick the one that matters most.",
+    "win": "Choose one tradition to keep this year."
+   }
+  ],
+  "leo": [
+   {
+    "title": "Main Character Energy",
+    "battery": 4,
+    "adhd": "You're bright and funny today and people notice. Use the spotlight on something you actually want to finish.",
+    "autism": "You might enjoy being seen today, as long as it's on your terms. Choose where and how you show up.",
+    "audhd": "You want applause and you want to be invisible. Post the thing, then log off before the replies arrive.",
+    "win": "Share one thing you made."
+   },
+   {
+    "title": "Gift Giving Champion",
+    "battery": 4,
+    "adhd": "You'll want to give grand gifts at the last second. Pick one person to go big for and keep the rest simple.",
+    "autism": "Picking the perfect gift could turn into a deep research project. Set a limit on how many options you compare.",
+    "audhd": "You want every gift to be a showstopper and the choices are overwhelming. Choose three options, then pick one.",
+    "win": "Narrow every gift choice to three options."
+   },
+   {
+    "title": "The Lion Naps",
+    "battery": 2,
+    "adhd": "Your energy dips after a busy weekend. A real nap is a better reset than another coffee.",
+    "autism": "Social time has used up your reserves. Retreat to your den and skip explaining why.",
+    "audhd": "You performed confidence all weekend and the costume is heavy now. Take it off and rest.",
+    "win": "Take one real nap."
+   },
+   {
+    "title": "Spotlight Shifts",
+    "battery": 3,
+    "adhd": "Capricorn season turns attention to routines and work. Make the dull stuff fun by adding music or a reward.",
+    "autism": "A practical season suits your love of doing things properly. Pick one routine to polish this week.",
+    "audhd": "The season wants discipline and your brain wants a show. Turn your to-do list into a performance with a soundtrack.",
+    "win": "Add a playlist to one boring task."
+   },
+   {
+    "title": "Pride Check",
+    "battery": 3,
+    "adhd": "Feedback might sting harder than it should today. Wait an hour before deciding it was an attack.",
+    "autism": "Someone may not do something the right way. Decide whether it actually matters before you correct it.",
+    "audhd": "You'll feel criticism like a sunburn and want to fix everything at once. Cool off first, then pick one thing.",
+    "win": "Wait one hour before replying to criticism."
+   },
+   {
+    "title": "Stage Fright Moon",
+    "battery": 2,
+    "adhd": "The Full Moon in Cancer makes you crave comfort over attention. Let tonight be cozy instead of impressive.",
+    "autism": "Big emotions in the room tonight could overwhelm you. A quiet role, like making the drinks, gives you a break.",
+    "audhd": "You want to be the life of the party and also go home immediately. Shine for an hour, then make your exit.",
+    "win": "Plan your exit time before arriving."
+   },
+   {
+    "title": "Green Room Day",
+    "battery": 1,
+    "adhd": "You're running low and everything feels like too much. Do the minimum and save your energy for what you love.",
+    "autism": "Your battery is empty after the week. Stay backstage today, with your people or with no one at all.",
+    "audhd": "The show is over for the week. Rest without performing rest for anyone else.",
+    "win": "Say no to one optional plan."
+   }
+  ],
+  "virgo": [
+   {
+    "title": "The Master List",
+    "battery": 3,
+    "adhd": "You'll write a beautiful to-do list and then avoid it. Do the first item while the list still feels exciting.",
+    "autism": "Writing out the week will calm you today. Order is a form of rest for your brain.",
+    "audhd": "You need a perfect system and you also need to actually start. Make the list ugly, then do one task.",
+    "win": "Do the first item on your list."
+   },
+   {
+    "title": "Deep Clean Saturday",
+    "battery": 4,
+    "adhd": "Cleaning one drawer might turn into reorganizing the whole house. Decide where you'll stop before you start.",
+    "autism": "Putting things in order will feel deeply satisfying. Enjoy it without needing anyone else to notice.",
+    "audhd": "You'll hyperfocus on organizing the spice rack and forget lunch. Set an alarm for meals.",
+    "win": "Decide your stopping point before cleaning."
+   },
+   {
+    "title": "Inner Critic Volume",
+    "battery": 2,
+    "adhd": "Your brain may replay every mistake from the week. Write the loudest one down and add what you'd tell a friend.",
+    "autism": "Small errors around you may feel impossible to ignore. Fix one, then leave the rest for another day.",
+    "audhd": "You noticed everything this week, including your own flaws. Today, notice one thing you did well.",
+    "win": "Write down one thing you did right."
+   },
+   {
+    "title": "Earth Season Ally",
+    "battery": 4,
+    "adhd": "Capricorn season brings practical energy that makes plans easier to keep. Start a small routine you actually like.",
+    "autism": "A fellow earth sign takes the Sun today, and your love of order feels supported. Lean on a clear schedule.",
+    "audhd": "Structure finally feels easy, so ride it. Build a routine with one fun surprise in it each day.",
+    "win": "Start one small routine you enjoy."
+   },
+   {
+    "title": "Optimizing Instead",
+    "battery": 3,
+    "adhd": "You'll want to improve the system instead of using it. Use the old one for one more day.",
+    "autism": "Someone else's way of doing things may bother you. Let it be different if the result is fine.",
+    "audhd": "You could spend all day making the process perfect. Timebox the tweaking to twenty minutes.",
+    "win": "Set a 20-minute limit on tweaking."
+   },
+   {
+    "title": "Too Many Details",
+    "battery": 2,
+    "adhd": "The Full Moon brings emotional plans with lots of moving parts. Handle only the next one.",
+    "autism": "Tonight's Full Moon in Cancer brings big feelings and messy gatherings. Find a quiet job, like washing dishes.",
+    "audhd": "You want to manage every detail and you're overwhelmed by all of them. Let one thing go imperfectly.",
+    "win": "Let one detail stay imperfect."
+   },
+   {
+    "title": "Off the Clock",
+    "battery": 1,
+    "adhd": "You're out of steam. Nothing on the list needs to happen today unless it truly does.",
+    "autism": "Your brain needs quiet and no tasks today. Rest in a tidy room, with no reorganizing allowed.",
+    "audhd": "The planner can close for the day. Rest counts even if you can't check it off.",
+    "win": "Close the planner until tomorrow."
+   }
+  ],
+  "libra": [
+   {
+    "title": "Indecision Station",
+    "battery": 4,
+    "adhd": "Every choice opens three more today. Flip a coin and notice which side you were hoping for.",
+    "autism": "Too many options will drain you. Limit yourself to two choices for anything that isn't urgent.",
+    "audhd": "You'll research every option and then refuse to pick. Decide by noon, even if it's not perfect.",
+    "win": "Flip a coin for one small decision."
+   },
+   {
+    "title": "Party Planner",
+    "battery": 3,
+    "adhd": "You want to host or attend everything this weekend. Choose the one that sounds most fun, not the most fair.",
+    "autism": "Social plans can be lovely and exhausting at the same time. Know your leave time before you arrive.",
+    "audhd": "You're excited to see everyone and dreading being seen. Go late, leave early, and enjoy the middle.",
+    "win": "Set a leave time before you go."
+   },
+   {
+    "title": "Peacekeeper Fatigue",
+    "battery": 2,
+    "adhd": "You've smoothed over so much drama that you're drained. It's okay to let others sort out their own stuff.",
+    "autism": "Unfairness you saw this week may keep looping in your head. Write it down so it can rest.",
+    "audhd": "You kept everyone calm and now you're the one who's upset. Take a turn being cared for.",
+    "win": "Let one conflict belong to someone else."
+   },
+   {
+    "title": "Balance Point",
+    "battery": 3,
+    "adhd": "The solstice is a balance point between dark and light, and you can relate. Rest today so you can go big later.",
+    "autism": "Capricorn season starts today and brings a clearer, more structured week. Map out what's fair to expect of yourself.",
+    "audhd": "You want harmony and you want excitement. Plan one calm task and one fun one, and do them in that order.",
+    "win": "Plan one calm thing and one fun thing."
+   },
+   {
+    "title": "Pretty Distractions",
+    "battery": 4,
+    "adhd": "Rearranging your space or your outfit will feel more urgent than work. Do one task first, then make it beautiful.",
+    "autism": "A tidy, symmetrical space will help you focus today. Spend ten minutes setting it up.",
+    "audhd": "You'll make the workspace gorgeous and then forget the work. Set a timer for styling, then start.",
+    "win": "Style your workspace for ten minutes, then work."
+   },
+   {
+    "title": "Fairness Alarm",
+    "battery": 2,
+    "adhd": "Family dynamics under the Full Moon in Cancer may push your buttons. Count to five before saying what you think.",
+    "autism": "Someone may be treated unfairly tonight and you'll notice. Decide whether speaking up is worth your energy.",
+    "audhd": "You want to keep the peace and also call out the unfair thing. Say it calmly once, then let it go.",
+    "win": "Say the fair thing once, calmly."
+   },
+   {
+    "title": "Scales at Rest",
+    "battery": 1,
+    "adhd": "You're running on empty. Say yes only to the things that feel good, not the ones that feel polite.",
+    "autism": "You've adjusted to everyone else all week long. Today, adjust nothing for anyone.",
+    "audhd": "You've balanced everyone's needs and forgot your own. Rest is the fair thing for you today.",
+    "win": "Say one polite no."
+   }
+  ],
+  "scorpio": [
+   {
+    "title": "All or Nothing",
+    "battery": 3,
+    "adhd": "Your interest is either on fire or completely gone today. Work on what's burning and stop forcing the rest.",
+    "autism": "You want depth, not small talk. Spend time with one person who really gets you.",
+    "audhd": "You'll dive into one topic and forget everything else exists. Set a reminder to resurface.",
+    "win": "Set one reminder to come up for air."
+   },
+   {
+    "title": "Deep Dive Saturday",
+    "battery": 4,
+    "adhd": "You might lose hours researching something fascinating. That's allowed on a weekend, just eat something.",
+    "autism": "Your special interest wants a full day. Clear the schedule and dig in.",
+    "audhd": "You'll know everything about an obscure topic by midnight. Write down what you found so it doesn't vanish.",
+    "win": "Save notes from today's deep dive."
+   },
+   {
+    "title": "Trust Issues Check",
+    "battery": 2,
+    "adhd": "A comment from earlier in the week keeps replaying. Ask yourself whether you know what they meant or are guessing.",
+    "autism": "Something vague someone said might bother you today. Ask them plainly instead of decoding it.",
+    "audhd": "You're investigating a small comment like it's a crime scene. Ask a direct question and close the case.",
+    "win": "Ask one direct question instead of guessing."
+   },
+   {
+    "title": "Quiet Power",
+    "battery": 3,
+    "adhd": "Capricorn season brings a steady focus you can use. Pick one big project and give it your intensity.",
+    "autism": "The season change suits your private, focused style. Keep plans small and meaningful this week.",
+    "audhd": "You want control over everything as the season shifts. Control one thing fully and let the rest be.",
+    "win": "Pick one project to focus on this week."
+   },
+   {
+    "title": "Laser Focus",
+    "battery": 4,
+    "adhd": "Your focus is sharp today. Use the first hour on the thing that scares you most.",
+    "autism": "A clear task you care about will feel calming. Go deep and don't let anyone rush you.",
+    "audhd": "Your drive is high and your patience is low. Work alone today if you can.",
+    "win": "Do the scary task first."
+   },
+   {
+    "title": "Moon Under Water",
+    "battery": 1,
+    "adhd": "The Full Moon in Cancer, a fellow water sign, stirs your deepest feelings. Let them surface somewhere private.",
+    "autism": "Emotional intensity is high tonight. Protect your energy with quiet and familiar company only.",
+    "audhd": "Everything feels huge and you want to hide it. Tell one trusted person how you actually feel.",
+    "win": "Tell one person how you really feel."
+   },
+   {
+    "title": "Burn It Down Gently",
+    "battery": 2,
+    "adhd": "You may want to quit something dramatically. Sleep on it before you announce anything.",
+    "autism": "Changes to plans today may feel like betrayals. Remind yourself they're just changes.",
+    "audhd": "Part of you wants to start over from scratch. Write the new plan but keep the old one until next week.",
+    "win": "Sleep on one big decision."
+   }
+  ],
   "sagittarius": [
    {
     "title": "The Horizon Is Calling",
@@ -58,6 +522,180 @@
     "autism": "A fresh week is easier with a known shape. Set up your three non-negotiables for the week tonight.",
     "audhd": "The centaur is rested and ready to run. Point it somewhere on purpose this time.",
     "win": "Choose one priority for the week and write it somewhere you'll see it."
+   }
+  ],
+  "capricorn": [
+   {
+    "title": "Countdown Mode",
+    "battery": 3,
+    "adhd": "Your season is almost here and deadlines are piling up. Do the one with real consequences first.",
+    "autism": "The end of the year disrupts routines. Protect the parts of your day you can control.",
+    "audhd": "You want everything done before your season starts and you can't keep the pace. Choose three tasks, not thirty.",
+    "win": "Choose three tasks for today, not thirty."
+   },
+   {
+    "title": "Burnout in a Blazer",
+    "battery": 2,
+    "adhd": "You've been running on urgency and caffeine. Today, try running on rest instead.",
+    "autism": "Masking competence all week was tiring. Take the weekend to be quiet and off duty.",
+    "audhd": "You look fine on the outside and you're fried on the inside. Cancel one obligation without guilt.",
+    "win": "Cancel one obligation."
+   },
+   {
+    "title": "Rules for Rest",
+    "battery": 3,
+    "adhd": "Rest feels like slacking, so give it a schedule. Two hours off, on the calendar, counts as productive.",
+    "autism": "Plan your rest the same way you plan your work. It will feel safer that way.",
+    "audhd": "You need structure even to relax. Write a rest plan, then follow it loosely.",
+    "win": "Put two hours of rest on the calendar."
+   },
+   {
+    "title": "Your Season Begins",
+    "battery": 4,
+    "adhd": "The Sun enters your sign today, and so does a surge of ambition. Write down the big goals, then choose one small step.",
+    "autism": "Capricorn season is here, and with it a sense of order that suits you. Set up the routines you want for the year.",
+    "audhd": "It's your season, and you want to plan the whole year and also nap. Plan one month, then nap.",
+    "win": "Write down one small step toward a big goal."
+   },
+   {
+    "title": "Goat on a Schedule",
+    "battery": 3,
+    "adhd": "Your energy is good but scattered. Block your time in chunks so you don't bounce between tasks.",
+    "autism": "A clear schedule helps you enjoy the day. Stick to it and let yourself feel proud.",
+    "audhd": "You built a schedule and now you want to ignore it. Follow it until lunch, then improvise.",
+    "win": "Follow your plan until lunch."
+   },
+   {
+    "title": "Moon Opposite",
+    "battery": 2,
+    "adhd": "Tonight's Full Moon in Cancer sits opposite your sign, pulling you from work toward home. Let home win tonight.",
+    "autism": "The Full Moon may bring up family feelings you usually keep in order. It's okay to step away and regroup.",
+    "audhd": "Work brain and feelings brain are in a tug of war. Close the laptop and let feelings brain win for one night.",
+    "win": "Close the laptop by a set time."
+   },
+   {
+    "title": "Off Duty Goat",
+    "battery": 1,
+    "adhd": "You're tired, and pushing harder won't help. Do the bare minimum and call it a success.",
+    "autism": "You've been reliable for everyone else all week. Today, you're allowed to be unavailable.",
+    "audhd": "You want to prove you can handle everything. You don't have to prove anything today.",
+    "win": "Leave one message unanswered until tomorrow."
+   }
+  ],
+  "aquarius": [
+   {
+    "title": "Brainstorm Friday",
+    "battery": 4,
+    "adhd": "Ideas are arriving faster than you can write them down. Keep a running note and don't act on any of them yet.",
+    "autism": "A deep conversation about systems or big ideas would recharge you. Skip the chit-chat.",
+    "audhd": "You'll have ten great ideas and want to build all of them tonight. Pick one to sketch out.",
+    "win": "Keep one running note for ideas."
+   },
+   {
+    "title": "Rebel Errands",
+    "battery": 3,
+    "adhd": "You'll resist anything that feels like a chore. Do it your own odd way and it'll get done.",
+    "autism": "Crowds and noise may feel extra draining today. Go at off-hours or skip it entirely.",
+    "audhd": "You want to change the world and can't make yourself do laundry. Laundry first, world later.",
+    "win": "Do one chore your own way."
+   },
+   {
+    "title": "Signal Lost",
+    "battery": 2,
+    "adhd": "You've been texting everyone and answering no one. Reply to the three messages that matter.",
+    "autism": "Socially, you're out of bandwidth. Log off and be unreachable for a while.",
+    "audhd": "You care about your community and you need a break from people. Both are true, so take the break.",
+    "win": "Reply to three messages, then log off."
+   },
+   {
+    "title": "Solstice Experiment",
+    "battery": 3,
+    "adhd": "The shortest day of the year is a fun excuse to try something new. Make it small and low-stakes.",
+    "autism": "A new season can be unsettling. Keep your routines and observe the change like a scientist.",
+    "audhd": "You want to reinvent everything and you want nothing to change. Run one small experiment this week.",
+    "win": "Try one small experiment this week."
+   },
+   {
+    "title": "Mad Scientist Hours",
+    "battery": 4,
+    "adhd": "Hyperfocus hits hard today. Make sure the project you lose yourself in is one you want to finish.",
+    "autism": "A clear, logical problem will feel satisfying today. Give it your full attention.",
+    "audhd": "Your lab is chaotic and your brain is buzzing. Clear one corner, then build something.",
+    "win": "Clear one workspace before starting."
+   },
+   {
+    "title": "Feelings Logically",
+    "battery": 2,
+    "adhd": "The Full Moon in Cancer makes emotions harder to sidestep. Let them in for a few minutes, then move on.",
+    "autism": "Emotional gatherings may feel confusing tonight. It's fine to observe from the edges.",
+    "audhd": "You'd rather analyze feelings than have them. Have one, then analyze it later.",
+    "win": "Name one feeling out loud."
+   },
+   {
+    "title": "Offline Day",
+    "battery": 1,
+    "adhd": "Your brain is overstimulated. Put the phone in another room for a few hours.",
+    "autism": "You need quiet, solitude and no surprises today. Protect your space.",
+    "audhd": "You've been connected to everything and everyone. Disconnect without explaining yourself.",
+    "win": "Put your phone in another room for an hour."
+   }
+  ],
+  "pisces": [
+   {
+    "title": "Daydream Forecast",
+    "battery": 3,
+    "adhd": "Your mind will wander mid-sentence today. Keep a notebook nearby to catch the good ideas.",
+    "autism": "Your inner world is vivid and inviting today. Make time to visit it on purpose.",
+    "audhd": "You're half here and half in your imagination. Pick one task to be fully present for.",
+    "win": "Keep a notebook within reach."
+   },
+   {
+    "title": "Art as Medicine",
+    "battery": 4,
+    "adhd": "Creative energy is high. Make something without worrying about finishing it.",
+    "autism": "Making art will help you process the week. Choose something familiar and let it flow.",
+    "audhd": "You want to make something and you're scattered. Set a timer for creating and let it be messy.",
+    "win": "Make something for 15 minutes."
+   },
+   {
+    "title": "Wrung Out",
+    "battery": 2,
+    "adhd": "You've absorbed so many moods that you lost track of your own. Spend time alone to find them again.",
+    "autism": "Your senses and emotions are full. Quiet, dim light and warm water, like a bath, will help.",
+    "audhd": "You feel everything and remember nothing. Rest without trying to make sense of it.",
+    "win": "Take a long bath or shower."
+   },
+   {
+    "title": "Shortest Day Dreaming",
+    "battery": 3,
+    "adhd": "The solstice brings the longest night, perfect for dreamy plans. Write them down before they float away.",
+    "autism": "Capricorn season brings structure that might feel stiff. Borrow a little of it for one routine.",
+    "audhd": "The season asks for planning and you want to drift. Plan one thing loosely, then drift.",
+    "win": "Write down one dream before bed."
+   },
+   {
+    "title": "Where Did Time Go",
+    "battery": 3,
+    "adhd": "Time will vanish today. Set alarms for anything that actually matters.",
+    "autism": "Unclear plans from others may confuse you. Ask for times and places in writing.",
+    "audhd": "You'll lose track of the hours and then panic. Set two alarms and trust them.",
+    "win": "Set two alarms for today."
+   },
+   {
+    "title": "Tidal Wave Moon",
+    "battery": 1,
+    "adhd": "The Full Moon in Cancer, a fellow water sign, turns your feelings way up. Let yourself cry at commercials.",
+    "autism": "Emotional and sensory input will peak tonight. Choose a quiet place and gentle company.",
+    "audhd": "You feel the whole room and need to leave the whole room. Step out and breathe.",
+    "win": "Step outside for five minutes tonight."
+   },
+   {
+    "title": "Soft Landing",
+    "battery": 2,
+    "adhd": "You're tired and floaty. Keep plans light and forgive yourself for forgetting things.",
+    "autism": "Comfort and familiarity will help you most today. Keep your favorite things close.",
+    "audhd": "Your mind wants to escape and your body wants to rest. A cozy movie lets both win.",
+    "win": "Watch one comforting movie."
    }
   ]
  }
