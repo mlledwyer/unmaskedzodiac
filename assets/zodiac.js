@@ -9,6 +9,8 @@ const $ = id => document.getElementById(id);
 const LV = [{k:"adhd",n:"ADHD",f:1},{k:"aut",n:"Autism",f:2},{k:"aud",n:"AuDHD",f:3}];
 const KEYS = ["adhd","autism","audhd"], LVF = ["2-adhd","3-autism","4-audhd"], LVN = ["adhd","autism","audhd"];
 const slug = i => S[i].n.toLowerCase();
+const ABR=["Ari","Tau","Gem","Can","Leo","Vir","Lib","Sco","Sag","Cap","Aqu","Pis"];
+
 const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const pd = t => {const [y,m,d] = String(t).split("-").map(Number); return new Date(y, m-1, d)};
 const DL = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9M4 6l4 4 4-4M2 14h12" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>';
@@ -124,10 +126,10 @@ function render(){
 
   if(grid){
     const t = $("allTitle"); if(t) t.textContent = "All twelve signs at "+l.n+" level";
-    grid.innerHTML = S.map((x,i) => '<a class="mini'+(i===si && W ? ' on' : '')+'" href="/signs/'+slug(i)+'/" data-i="'+i+'"><b><span class="g">'+x.g+'\uFE0E</span>'+x.n+'</b><span>'+x[l.k][0]+'</span></a>').join("");
+    grid.innerHTML = S.map((x,i) => '<a class="mini'+(i===si && W ? ' on' : '')+'" href="/signs/'+slug(i)+'/" data-i="'+i+'" aria-label="'+x.n+': '+x[l.k][0]+'"><b><span class="g">'+x.g+'\uFE0E</span><span class="nm">'+x.n+'</span><span class="ab">'+ABR[i]+'</span></b><span class="ar">'+x[l.k][0]+'</span></a>').join("");
   }
   const pg = $("pickgrid");
-  if(pg) pg.innerHTML = S.map((x,i) => '<button class="mini" data-pick="'+i+'"><b><span class="g">'+x.g+'\uFE0E</span>'+x.n+'</b><span>'+x.d+'</span></button>').join("");
+  if(pg) pg.innerHTML = S.map((x,i) => '<button class="mini" data-pick="'+i+'" aria-label="'+x.n+', '+x.d+'"><b><span class="g">'+x.g+'\uFE0E</span><span class="nm">'+x.n+'</span><span class="ab">'+ABR[i]+'</span></b><span class="ar">'+x.d+'</span></button>').join("");
   save();
 }
 const pgEl = $("pickgrid");

@@ -126,14 +126,22 @@ main>.sh:first-child{border-top:0}
 .note button{min-height:46px;padding:8px 18px;border:var(--rule) solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600}
 @media(max-width:520px){.day{grid-template-columns:minmax(0,1fr)}.dn{flex-direction:row;align-items:center;justify-content:space-between}.dn b{font-size:28px}}
 
-/* Full-width sign grid */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));margin-right:calc(var(--rule) * -1)}
-.mini{display:block;text-align:left;padding:18px var(--pad) 18px 20px;border:0;border-right:var(--rule) solid var(--ink);border-bottom:var(--rule) solid var(--ink);background:var(--bg);min-height:44px;text-decoration:none;color:var(--ink)}
+/* Sign grid: always 6 columns by 2 rows, scaling with the browser */
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-right:calc(var(--rule) * -1)}
+.mini{display:block;text-align:left;padding:clamp(10px,1.5vw,20px);border:0;border-right:var(--rule) solid var(--ink);border-bottom:var(--rule) solid var(--ink);background:var(--bg);min-height:44px;text-decoration:none;color:var(--ink)}
 .mini:hover,.mini.on{background:var(--ink);color:var(--bg)}
-.mini b{display:block;font-family:"Archivo Black",Impact,sans-serif;font-weight:400;font-size:18px;text-transform:uppercase}
-.mini span{font-size:14px}
-.mini .g{margin-right:8px}
-.grid-wrap{overflow:hidden;border-bottom:0}
+.mini b{display:block;font-family:"Archivo Black",Impact,sans-serif;font-weight:400;font-size:clamp(11px,1.3vw,19px);line-height:1.15;text-transform:uppercase;overflow-wrap:anywhere}
+.mini .g{margin-right:.4em}
+.mini .ar{display:block;margin-top:.45em;font-size:clamp(11px,1vw,14px);line-height:1.4}
+.mini .ab{display:none}
+@media(max-width:700px){
+  .mini{text-align:center;padding:12px 2px}
+  .mini b{display:flex;flex-direction:column;align-items:center;font-size:12px}
+  .mini .g{margin:0 0 6px;font-size:22px;line-height:1}
+  .mini .nm,.mini .ar{display:none}
+  .mini .ab{display:inline}
+}
+.grid-wrap{overflow:hidden}
 
 /* Scrolling banner */
 .marquee{overflow:hidden;background:var(--ink);color:var(--bg);border-top:var(--rule) solid var(--ink);border-bottom:var(--rule) solid var(--ink)}
