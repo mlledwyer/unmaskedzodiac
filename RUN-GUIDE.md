@@ -14,8 +14,9 @@ This is the guide every weekly run follows. Read all of it before writing anythi
 6. Render graphics:
    - For the website download buttons: `python3 tools/render.py week YYYY-MM-DD --site` (writes `graphics/weeks/YYYY-MM-DD/`, light only; commit these).
    - For Shannon: `python3 tools/render.py week YYYY-MM-DD` and again with `--dark` (writes `out/`, not committed).
-7. Publish the site update and deliver the graphics (see "Delivery").
-8. Report to Shannon: what the week's sky events are, which days you tied to them, and where the graphics are. Keep it short.
+7. Clean up old graphics: `python3 tools/prune.py`. It deletes week graphics older than the week the site is currently showing, and keeps the current and upcoming weeks so the Save buttons keep working. It never deletes the `weeks/*.json` forecast files.
+8. Publish the site update and deliver the graphics (see "Delivery").
+9. Report to Shannon: what the week's sky events are, which days you tied to them, and where the graphics are. Keep it short.
 
 The run never posts to social media and never announces dates or launches on Shannon's behalf.
 
