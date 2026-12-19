@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Unmasked Zodiac</title>
-<meta name="claude:search" content="The Unmasked Zodiac, a neurodivergent take on astrology. Pick one of the twelve astrology signs on a wheel, choose a spice level of ADHD, Autism or AuDHD, and read that sign's archetype, or open Mercury in Hyperfocus, the weekly seven-day forecast, with a social battery reading and a tiny win each day. Stark black and white brutalist styling with heavy type and thick rules, like a zine or a printed horoscope column.">
+<meta name="claude:search" content="The Unmasked Zodiac, a neurodivergent take on astrology. Pick one of the twelve astrology signs on a wheel, choose a spice level of ADHD, Autism or AuDHD, and read that sign's archetype, or open This week for a seven-day forecast with a social battery reading and a tiny win each day. Stark black and white brutalist styling with heavy type and thick rules, like a zine or a printed horoscope column.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
 <style>
@@ -44,7 +44,7 @@ header p{max-width:62ch;margin:14px 0 18px}
 <header>
   <h1>The Unmasked Zodiac</h1>
   <p>A neurodivergent take on the stars. Pick your sign on the wheel, then choose your spice level. Every sign comes in three versions: ADHD, Autism, and the full AuDHD heat.</p>
-  <div class="bar"><nav class="tabs" role="tablist"><button role="tab" data-v="profiles">Profiles</button><button role="tab" data-v="this-week">Mercury in Hyperfocus</button></nav><button class="mode" id="mode" aria-pressed="false"><i aria-hidden="true"></i><span>Dark mode</span></button></div>
+  <div class="bar"><nav class="tabs" role="tablist"><button role="tab" data-v="profiles">Profiles</button><button role="tab" data-v="this-week">This week</button></nav><button class="mode" id="mode" aria-pressed="false"><i aria-hidden="true"></i><span>Dark mode</span></button></div>
 </header>
 
 <style>
@@ -246,7 +246,7 @@ function render(){
     if(!WEEK){wv.innerHTML='<div class="note"><h2>'+(WERR?'Forecast unavailable':'Loading the week')+'</h2><p>'+(WERR?'This week\'s forecast could not be loaded. Try again in a moment.':'One moment.')+'</p></div>'}
     else if(Array.isArray(days)&&days.length){
       const end=wd(days.length-1,{month:"short",day:"numeric",year:"numeric"});
-      wv.innerHTML='<p class="mono" style="margin:0 0 12px">Mercury in Hyperfocus \u00b7 '+l.n+' '+s.n+' \u00b7 week of '+esc(wd(0,{month:"short",day:"numeric"}))+' to '+esc(end)+'</p>'+days.map((d,i)=>{const n=Math.max(0,Math.min(5,Number(d.battery)||0));return '<div class="day"><div class="dn"><span class="mono">'+wd(i,{weekday:"short"})+'</span><b>'+wd(i,{day:"numeric"})+'</b><span class="mono">'+wd(i,{month:"short"})+'</span>'+bat(n)+'<span class="mono">Battery '+n+'/5</span></div><div class="db"><h3>'+esc(d.title)+'</h3><p>'+esc(d[KEYS[li]])+'</p><p class="win"><b>Tiny win:</b> '+esc(d.win)+'</p></div></div>'}).join("");
+      wv.innerHTML='<p class="mono" style="margin:0 0 12px">'+l.n+' '+s.n+' \u00b7 week of '+esc(wd(0,{month:"short",day:"numeric"}))+' to '+esc(end)+'</p>'+days.map((d,i)=>{const n=Math.max(0,Math.min(5,Number(d.battery)||0));return '<div class="day"><div class="dn"><span class="mono">'+wd(i,{weekday:"short"})+'</span><b>'+wd(i,{day:"numeric"})+'</b><span class="mono">'+wd(i,{month:"short"})+'</span>'+bat(n)+'<span class="mono">Battery '+n+'/5</span></div><div class="db"><h3>'+esc(d.title)+'</h3><p>'+esc(d[KEYS[li]])+'</p><p class="win"><b>Tiny win:</b> '+esc(d.win)+'</p></div></div>'}).join("");
     }else{
       const have=S.findIndex(x=>WEEK.signs&&WEEK.signs[x.n.toLowerCase()]);
       wv.innerHTML='<div class="note"><h2>'+s.n+' week coming soon</h2><p>This week\'s forecast hasn\'t been written for '+s.n+' yet. Each sign gets seven days, with a social battery reading and a tiny win for every day.</p>'+(have>=0?'<button data-go="'+have+'">Open the '+S[have].n+' week</button>':'')+'</div>';

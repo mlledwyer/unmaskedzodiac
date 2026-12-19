@@ -1,6 +1,6 @@
 # The Unmasked Zodiac: weekly run guide
 
-Site: unmaskedzodiac.com (mercuryinhyperfocus.com redirects to it). The weekly forecast is called "Mercury in Hyperfocus".
+Site: unmaskedzodiac.com (mercuryinhyperfocus.com redirects to it). "Mercury in Hyperfocus" is reserved for later use; don't use it on the site or graphics.
 
 This is the guide every weekly run follows. Read all of it before writing anything.
 

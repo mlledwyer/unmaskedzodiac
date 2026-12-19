@@ -1,6 +1,6 @@
 # The Unmasked Zodiac
 
-A neurodivergent take on the stars: every sign in three spice levels (ADHD, Autism, AuDHD), plus a weekly forecast, Mercury in Hyperfocus.
+A neurodivergent take on the stars: every sign in three spice levels (ADHD, Autism, AuDHD), plus a weekly forecast.
 
 Live at unmaskedzodiac.com. For fun, not diagnosis.
 
