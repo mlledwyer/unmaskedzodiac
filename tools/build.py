@@ -1,0 +1,164 @@
+"""Build every page of the site from shared parts.
+
+Run after changing layout, copy, the FAQ, or sign profiles:
+  python3 tools/build.py
+Weekly forecast runs don't need this: the pages load weeks/*.json themselves.
+Writes index.html, signs/, signs/<sign>/, week/, faq/, compatibility/, shop/.
+"""
+import json, os, re, subprocess
+from html import escape
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = "https://unmaskedzodiac.com"
+INSTAGRAM = "https://www.instagram.com/unmaskedzodiac/"
+BUTTONDOWN_USER = ""  # set to the Buttondown username to turn on sign-ups
+YEAR = "2026"
+REVEAL = ("You were never", "too much.")
+
+
+def signs():
+    js = r"""const s=require('fs').readFileSync(process.argv[1],'utf8');const a=s.indexOf('const S=['),b=s.indexOf('\n];',a)+3;process.stdout.write(JSON.stringify(eval(s.slice(a+8,b-1))))"""
+    return json.loads(subprocess.check_output(["node", "-e", js, os.path.join(ROOT, "assets", "signs.js")]))
+
+
+S = signs()
+NAV = [("signs", "/signs/", "Signs"), ("week", "/week/", "This week"), ("compat", "/compatibility/", "Compatibility"), ("shop", "/shop/", "Shop"), ("faq", "/faq/", "FAQ")]
+ICON_CALM = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8c3-3 5 3 8 0s5 3 8 0M2 13c3-3 5 3 8 0s5 3 8 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
+ICON_MODE = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg>'
+ICON_MENU = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2"/></svg>'
+DL = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9M4 6l4 4 4-4M2 14h12" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>'
+
+FAQ = [
+    ("Is this real astrology?", ["The signs, their dates, elements and ruling planets are traditional astrology, and each weekly forecast is checked against that week's real sky events, like moon phases and the Sun changing signs.", "The neurodivergent versions of each sign are our own creative take. They're meant to be fun, recognizable and a little too accurate, not a scientific claim."]),
+    ("Can this tell me if I have ADHD or autism?", ["No. The Unmasked Zodiac is for fun, not diagnosis. Your sign can't tell you anything about how your brain works, and nothing here is medical or psychological advice.", "If you're wondering whether you're neurodivergent, a qualified clinician is the right person to talk to."]),
+    ("What do the spice levels mean?", ["Every sign comes in three versions: ADHD, Autism, and AuDHD, which is both at once. Pick the one that feels most like you. You can switch any time and read all three."]),
+    ("Do I need a diagnosis to use this?", ["Not at all. Diagnosed, self-identified, still figuring it out, or here because someone you love sent you the link: you're welcome here."]),
+    ("What is the social battery?", ["A playful 1 to 5 reading of how much social energy the day might ask of you. 5 means you're good to go. 1 means protect your quiet. It's a nudge for planning, not a prediction."]),
+    ("What is a tiny win?", ["One small, doable thing for the day. Not a goal and not a test. If you skip it, nothing bad happens."]),
+    ("When do new forecasts come out?", ["Every Friday. Each forecast week runs Friday to Thursday, by US Pacific time."]),
+    ("Can I share the graphics?", ["Please do. Every profile card, week and daily story has a Save button. On a phone it opens your share sheet, so you can post straight to your Story. The image matches your spice level and light or dark mode."]),
+    ("What is calm mode?", ["Calm mode turns off movement on the site, softens the contrast from pure black and white to gentler tones, removes the hard shadows, and makes the text a little larger and roomier. Turn it on with the wave button in the menu. The site remembers your choice."]),
+    ("Does the site keep any information about me?", ["The site remembers your sign, spice level and display settings in your own browser, so they're there when you come back. There are no accounts. If you sign up for the weekly email, your address is held by our email service, Buttondown, and you can unsubscribe any time."]),
+]
+
+
+def nav(active):
+    links = "".join(f'<a class="link" href="{h}"{" aria-current=\"page\"" if k == active else ""}>{t}</a>' for k, h, t in NAV)
+    drawer = "".join(f'<a href="{h}"{" aria-current=\"page\"" if k == active else ""}>{t}</a>' for k, h, t in [("home", "/", "Home")] + NAV)
+    return f'''<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><a class="brand" href="/" aria-label="The Unmasked Zodiac home"><img src="/logo.svg" alt="The Unmasked Zodiac" width="1082" height="387"></a>{links}<div class="tools"><button class="tbtn" id="calm" aria-pressed="false" title="Calm mode">{ICON_CALM}<span>Calm</span></button><button class="tbtn" id="mode" aria-pressed="false" title="Light or dark">{ICON_MODE}<span>Dark</span></button><button class="tbtn menu-btn" id="menu" aria-expanded="false" aria-controls="drawer" aria-pressed="false">{ICON_MENU}<span>Menu</span></button></div></header>
+<nav class="drawer" id="drawer" aria-label="Menu">{drawer}</nav>'''
+
+
+def footer():
+    a, b = (escape(x) for x in REVEAL)
+    return f'''<footer class="foot">
+<div class="fcols">
+<div><h3>Explore</h3><ul><li><a href="/">Home</a></li><li><a href="/signs/">Signs</a></li><li><a href="/week/">This week</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
+<div><h3>Coming soon</h3><ul><li><a href="/compatibility/">Compatibility</a></li><li><a href="/shop/">Shop</a></li><li>Rising and moon signs</li></ul></div>
+<div><h3>Follow</h3><ul><li><a href="{INSTAGRAM}">Instagram</a></li><li><a href="#newsletter">Weekly email</a></li></ul></div>
+<div><h3>Fine print</h3><p style="margin:0;font-size:14px">Made for fun, not diagnosis. Neurodivergence shows up differently in every person, and so do the stars.</p></div>
+<div class="news"><h3>Your week, every Friday</h3><p>Get the new forecast for your sign in your inbox. One email a week, nothing else.</p><form id="newsletter" data-user="{escape(BUTTONDOWN_USER)}"><label class="sr" for="nl-email">Email address</label><input id="nl-email" type="email" name="email" placeholder="Your email" required autocomplete="email"><button type="submit">Sign up</button></form><small></small></div>
+</div>
+<div class="fbar"><a href="{INSTAGRAM}">Instagram</a><span>&copy; {YEAR} The Unmasked Zodiac</span></div>
+<div class="reveal" aria-hidden="true"><svg viewBox="0 0 1000 420" preserveAspectRatio="none"><text x="0" y="196" font-size="250" textLength="1000" lengthAdjust="spacingAndGlyphs">{a}</text><text x="0" y="410" font-size="250" textLength="1000" lengthAdjust="spacingAndGlyphs">{b}</text></svg></div>
+<p class="sr">{a} {b}</p>
+</footer>'''
+
+
+def page(path, title, desc, active, body, *, data_page="", data_sign=None, og_image="", zodiac=False, extra_head=""):
+    attrs = f' data-page="{data_page}"' if data_page else ""
+    if data_sign is not None:
+        attrs += f' data-sign="{data_sign}"'
+    url = SITE + path
+    og = f'<meta property="og:image" content="{SITE}{og_image}">' if og_image else ""
+    scripts = '<script src="/assets/site.js"></script>' + ('<script src="/assets/signs.js"></script><script src="/assets/zodiac.js"></script>' if zodiac else "")
+    html = f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(title)}</title>
+<meta name="description" content="{escape(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:type" content="website">{og}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>try{{var t=localStorage.getItem("ndz-theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("ndz-calm")==="1")document.documentElement.setAttribute("data-calm","")}}catch(e){{}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">{extra_head}
+</head>
+<body{attrs}>
+{nav(active)}
+<main id="main">
+{body}
+</main>
+{footer()}
+{scripts}
+</body>
+</html>
+'''
+    out = os.path.join(ROOT, "404.html") if path == "/404.html" else (os.path.join(ROOT, path.strip("/"), "index.html") if path != "/" else os.path.join(ROOT, "index.html"))
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, "w").write(html)
+    print("wrote", os.path.relpath(out, ROOT))
+
+
+def sh(h, p, tag="h2", hid=""):
+    i = f' id="{hid}"' if hid else ""
+    return f'<div class="sh"><{tag}{i}>{h}</{tag}><p>{p}</p></div>'
+
+
+GRID = sh("All twelve signs", "The same spice level across the whole zodiac. Tap a sign to open it.", hid="allTitle") + '<div class="grid-wrap"><div class="grid" id="grid"></div></div>'
+SPICE = '<div class="spice" id="spice"><p class="lab mono">Spice level</p></div>'
+WHEEL = '<div class="wheel"><svg id="wheel" viewBox="-20 -20 440 440" role="group" aria-label="Zodiac wheel: choose a sign"></svg></div>'
+MARQ_ITEMS = ["For fun, not diagnosis", "Choose your spice level", "ADHD", "Autism", "AuDHD", "New forecasts every Friday", "Twelve signs, three spice levels"]
+marq_one = "<span>" + "".join(f"{escape(x)}<i>&#9632;</i>" for x in MARQ_ITEMS) + "</span>"
+MARQUEE = f'<div class="marquee" aria-hidden="true"><div class="track">{marq_one}{marq_one}</div></div><p class="sr">{" . ".join(MARQ_ITEMS)}</p>'
+
+
+def faq_html(items):
+    return '<div class="faq">' + "".join(f'<details><summary>{escape(q)}</summary><div class="ans">' + "".join(f"<p>{escape(p)}</p>" for p in a) + '</div></details>' for q, a in items) + '</div>'
+
+
+# Home
+home = f'''<section class="hero pad band"><h1>A neurodivergent take on the stars.</h1><p class="lede">Every sign in three spice levels: ADHD, Autism, and the full AuDHD heat. Find yours, then check your week.</p><div class="pnav" style="justify-content:flex-start"><a class="btn solid" href="#start">Find your sign</a><a class="btn" href="/week/">This week</a></div></section>
+{MARQUEE}
+<section id="start">{sh("Your sign today", "Pick your sign and spice level once. The site remembers them on this device.")}
+<div class="pad band"><div id="picker">{SPICE}<div class="pickwrap"><div class="grid pick" id="pickgrid"></div></div></div><div id="today" class="today" hidden></div></div></section>
+<section class="inv panel pad band"><p class="mono">Coming soon</p><h2>Compatibility, unmasked.</h2><p>Pick two signs and two spice levels and see where you click, where you clash, and one tiny tip for each of you.</p><a class="btn" href="/compatibility/">Learn more</a></section>
+<section>{GRID}</section>
+<section>{sh("Questions", "The short version: it's for fun, not diagnosis.")}{faq_html(FAQ[:3])}<div class="pad band" style="padding-top:24px"><a class="btn" href="/faq/">All questions</a></div></section>
+<script>if(location.hash==="#this-week")location.replace("/week/")</script>'''
+page("/", "The Unmasked Zodiac: a neurodivergent take on the stars", "Every zodiac sign in three spice levels: ADHD, Autism and AuDHD. Weekly forecasts with a social battery and a tiny win, plus shareable graphics. For fun, not diagnosis.", "home", home, data_page="home", zodiac=True)
+
+# Signs (index and one page per sign)
+def signs_body(i=None):
+    title = "The signs" if i is None else f'{S[i]["n"]}'
+    return f'''{sh(title, "Every sign comes in three spice levels. Pick a sign on the wheel, then choose yours.", tag="h1")}
+<div class="stage">{WHEEL}<section aria-live="polite">{SPICE}<article class="card" id="card"></article><div class="pnav"><button id="prev">Previous sign</button><button class="dl" id="savecard">{DL}<span>Save this card</span></button><button id="next">Next sign</button></div></section></div>
+<section>{GRID}</section>'''
+
+page("/signs/", "The signs: every zodiac sign in ADHD, Autism and AuDHD", "Pick your zodiac sign and spice level to read its neurodivergent archetype: ADHD, Autism or AuDHD. For fun, not diagnosis.", "signs", signs_body(), data_page="signs", zodiac=True)
+for i, s in enumerate(S):
+    k = s["n"].lower()
+    names = ", ".join(f'{lv} {s["n"]}: {s[key][0]}' for lv, key in [("ADHD", "adhd"), ("Autistic", "aut"), ("AuDHD", "aud")])
+    page(f"/signs/{k}/", f'{s["n"]}: ADHD, Autism and AuDHD \u00b7 The Unmasked Zodiac', f'{names}. The neurodivergent {s["n"]} in three spice levels. For fun, not diagnosis.', "signs", signs_body(i), data_page="signs", data_sign=i, og_image=f"/graphics/profiles/{k}-1-cover.png", zodiac=True)
+
+# This week
+week = f'''{sh("This week", "A new forecast every Friday. Pick your sign and spice level, and save any day as a story.", tag="h1")}
+<div class="stage">{WHEEL}<section aria-live="polite">{SPICE}<div id="wv"></div></section></div>
+<section>{GRID}</section>'''
+page("/week/", "This week's forecast \u00b7 The Unmasked Zodiac", "This week's neurodivergent horoscope for every sign at every spice level, with a daily social battery and a tiny win.", "week", week, data_page="week", zodiac=True)
+
+# FAQ
+page("/faq/", "FAQ \u00b7 The Unmasked Zodiac", "Questions about The Unmasked Zodiac. The short version: it's for fun, not diagnosis.", "faq", sh("Questions", "The short version: it's for fun, not diagnosis.", tag="h1") + faq_html(FAQ), data_page="faq")
+
+# Coming soon pages
+def soon(h, p):
+    return f'''<section class="inv panel pad band soon"><p class="mono">Coming soon</p><h1>{h}</h1><p>{p}</p><div class="pnav" style="justify-content:flex-start"><a class="btn" href="#newsletter">Get the weekly email</a><a class="btn" href="/signs/">Explore the signs</a></div></section>'''
+
+page("/compatibility/", "Compatibility (coming soon) \u00b7 The Unmasked Zodiac", "Neurodivergent zodiac compatibility is coming soon.", "compat", soon("Compatibility, unmasked.", "Pick two signs and two spice levels and see where you click, where you clash, and one tiny tip for each of you. It's on its way."), data_page="soon")
+page("/shop/", "Shop (coming soon) \u00b7 The Unmasked Zodiac", "The Unmasked Zodiac shop is coming soon.", "shop", soon("The shop is coming.", "Things for your sign and your spice level. Sign up for the weekly email to hear first."), data_page="soon")
+
+page("/404.html", "Page not found \u00b7 The Unmasked Zodiac", "That page doesn't exist.", "", '''<section class="inv panel pad band soon"><p class="mono">404</p><h1>This page wandered off.</h1><p>It happens to the best of us. Try one of these instead.</p><div class="pnav" style="justify-content:flex-start"><a class="btn" href="/">Home</a><a class="btn" href="/signs/">Signs</a><a class="btn" href="/week/">This week</a></div></section>''', data_page="soon")

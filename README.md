@@ -6,7 +6,8 @@ Live at unmaskedzodiac.com. For fun, not diagnosis.
 
 ## What's here
 
-- `index.html`: the whole site (profiles are built in; the look lives here too).
+- `tools/build.py`: generates every page (home, signs, sign pages, this week, FAQ, coming-soon pages, 404).
+- `assets/`: shared styles, scripts and sign profiles.
 - `weeks/`: one JSON file per forecast week, named by its Friday start date, and `index.json` listing them. The site shows the latest week that has started.
 - `social/template.html`: social graphic templates in the site's style.
 - `graphics/`: compressed light-mode graphics behind the site's Save buttons (dark versions are made in the browser).

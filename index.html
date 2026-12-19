@@ -3,318 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Unmasked Zodiac</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="claude:search" content="The Unmasked Zodiac, a neurodivergent take on astrology. Pick one of the twelve astrology signs on a wheel, choose a spice level of ADHD, Autism or AuDHD, and read that sign's archetype, or open This week for a seven-day forecast, and save shareable graphics of any card or day with a social battery reading and a tiny win each day. Stark black and white brutalist styling with heavy type and thick rules, like a zine or a printed horoscope column.">
+<title>The Unmasked Zodiac: a neurodivergent take on the stars</title>
+<meta name="description" content="Every zodiac sign in three spice levels: ADHD, Autism and AuDHD. Weekly forecasts with a social battery and a tiny win, plus shareable graphics. For fun, not diagnosis.">
+<link rel="canonical" href="https://unmaskedzodiac.com/">
+<meta property="og:title" content="The Unmasked Zodiac: a neurodivergent take on the stars"><meta property="og:description" content="Every zodiac sign in three spice levels: ADHD, Autism and AuDHD. Weekly forecasts with a social battery and a tiny win, plus shareable graphics. For fun, not diagnosis."><meta property="og:url" content="https://unmaskedzodiac.com/"><meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("ndz-theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("ndz-calm")==="1")document.documentElement.setAttribute("data-calm","")}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
-<style>
-/* VOICE playful but blunt, a zine that tells the truth
-   IDEA a photocopied horoscope column: heavy rules, hard shadows, no decoration
-   PICTURE a black and white zodiac wheel you click, beside a hard-edged archetype card
-   COLOUR and TYPE pure white ground, pure black ink, inversion for selection; Archivo Black + IBM Plex Sans, Plex Mono for small labels
-   LAYOUT wheel left, card right, tabs under the title; stacks under 760px */
-:root{color-scheme:light dark;--bg:#fff;--ink:#000;--hov:#e4e4e4}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark;--bg:#000;--ink:#fff;--hov:#2b2b2b}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--ink:#fff;--hov:#2b2b2b}}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
-h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;margin:0;text-wrap:balance;text-transform:uppercase;letter-spacing:-.01em}
-button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
-button:focus-visible,.seg:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
-<body>
-
-<style>
-header{padding:clamp(24px,4vw,48px) max(5vw,16px) 0;max-width:1240px;margin:0 auto}
-header h1{font-size:clamp(36px,7vw,76px);line-height:.95;border-bottom:8px solid var(--ink);padding-bottom:14px}
-header p{max-width:62ch;margin:14px 0 18px}
-header h1.logo{font-size:0;line-height:0;padding-bottom:18px}
-header h1.logo img{display:block;width:min(100%,200px);height:auto}
-.tabs{display:flex;gap:0;border:3px solid var(--ink);width:max-content;max-width:100%}
-.tabs button{min-height:48px;padding:8px 22px;background:var(--bg);border:0;font-family:"Archivo Black",Impact,sans-serif;text-transform:uppercase;font-size:15px}
-.tabs button+button{border-left:3px solid var(--ink)}
-.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
-.bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
-.mode{min-height:48px;padding:8px 18px;border:3px solid var(--ink);background:var(--bg);font-weight:600;display:flex;align-items:center;gap:10px}
-.mode i{width:16px;height:16px;border:3px solid var(--ink);background:linear-gradient(90deg,var(--ink) 50%,var(--bg) 50%)}
-.mode:hover{background:var(--ink);color:var(--bg)}
-</style>
-<header>
-  <h1 class="logo"><img src="logo.svg" alt="The Unmasked Zodiac" width="1082" height="387"></h1>
-  <p>A neurodivergent take on the stars. Pick your sign on the wheel, then choose your spice level. Every sign comes in three versions: ADHD, Autism, and the full AuDHD heat.</p>
-  <div class="bar"><nav class="tabs" role="tablist"><button role="tab" data-v="profiles">Profiles</button><button role="tab" data-v="this-week">This week</button></nav><button class="mode" id="mode" aria-pressed="false"><i aria-hidden="true"></i><span>Dark mode</span></button></div>
-</header>
-
-<style>
-main{max-width:1240px;margin:0 auto;padding:32px max(5vw,16px) 48px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:start}
-.wheel{position:relative;aspect-ratio:1;width:100%;max-width:520px;justify-self:center}
-.wheel svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(13px 13px 0 var(--ink))}
-.seg{cursor:pointer;outline:none}
-.seg path{fill:var(--bg);stroke:var(--ink);stroke-width:3px;vector-effect:non-scaling-stroke;transition:fill .15s}
-.seg:hover path{fill:var(--hov)}
-.seg.on path{fill:var(--ink)}
-.seg text{fill:var(--ink);font-family:"Noto Sans Symbols 2","Segoe UI Symbol",sans-serif;font-size:28px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-.seg.on text{fill:var(--bg)}
-.hub-name{font-family:"Archivo Black",Impact,sans-serif;font-size:24px;fill:var(--bg);text-anchor:middle;text-transform:uppercase}
-.hub-date,.hub-el{font-family:"IBM Plex Mono",monospace;font-size:12px;fill:var(--bg);text-anchor:middle;text-transform:uppercase}
-@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}.wheel{max-width:400px}}
-</style>
-<main>
-  <div class="wheel"><svg id="wheel" viewBox="-20 -20 440 440" role="group" aria-label="Zodiac wheel: choose a sign"></svg></div>
-
-  <section aria-live="polite">
-<style>
-.spice{display:flex;flex-wrap:wrap;margin-bottom:24px;border:3px solid var(--ink)}
-.spice button{flex:1 1 120px;min-height:56px;padding:10px 14px;border:0;background:var(--bg);display:flex;align-items:center;gap:10px;justify-content:center;font-family:"Archivo Black",Impact,sans-serif;text-transform:uppercase;font-size:15px}
-.spice button+button{border-left:3px solid var(--ink)}
-.spice button svg{height:20px;flex:none}
-.spice button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.spice .lab{width:100%;margin:0;padding:6px 12px;border-bottom:3px solid var(--ink)}
-.card,.note{position:relative;background:var(--bg)}
-.card{border:3px solid var(--ink);padding:clamp(20px,3vw,36px);box-shadow:13px 13px 0 var(--ink)}
-.card h2{font-size:clamp(30px,4.4vw,46px);line-height:1;margin:10px 0 16px}
-.card p{margin:0 0 20px;max-width:62ch}
-.card ul{list-style:none;margin:0;padding:0;border-top:3px solid var(--ink)}
-.card li{padding:12px 0 12px 30px;border-bottom:1.5px solid var(--ink);position:relative}
-.card li::before{content:"";position:absolute;left:4px;top:20px;width:12px;height:12px;background:var(--ink)}
-.nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:26px}
-.nav button{min-height:46px;padding:8px 18px;border:3px solid var(--ink);background:var(--bg);font-weight:600}
-.nav button:hover{background:var(--ink);color:var(--bg)}
-.dl{min-height:46px;padding:8px 16px;border:3px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;display:inline-flex;align-items:center;gap:8px}
-.nav .dl{background:var(--ink);color:var(--bg)}
-.dl:hover,.nav .dl:hover{background:var(--bg);color:var(--ink)}
-.dl svg{width:16px;height:16px;flex:none}
-.dl.sm{min-height:44px;padding:6px 12px;font-size:14px;background:var(--bg);color:var(--ink);margin-top:10px}
-.dl.sm:hover{background:var(--ink);color:var(--bg)}
-.dl[disabled]{opacity:.6;cursor:progress}
-.wh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:0 0 14px}
-.day{border:3px solid var(--ink);margin-top:-3px;display:grid;grid-template-columns:8.5em minmax(0,1fr)}
-.day:first-child{margin-top:0}
-.dn{background:var(--ink);color:var(--bg);padding:14px;display:flex;flex-direction:column;gap:8px}
-.dn b{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;font-size:40px;line-height:1}
-.bat{display:flex;gap:3px}.bat i{width:14px;height:14px;border:2px solid var(--bg)}.bat i.f{background:var(--bg)}
-.db{padding:14px 18px}
-.db h3{font-size:20px;line-height:1.1;margin-bottom:8px}
-.db p{margin:0 0 10px}
-.win{border-top:1.5px solid var(--ink);padding-top:8px;margin:0}
-.win b{font-weight:600}
-.note{border:3px solid var(--ink);padding:24px;box-shadow:13px 13px 0 var(--ink)}
-.note h2{font-size:28px;margin-bottom:10px}
-.note button{margin-top:14px;min-height:46px;padding:8px 18px;border:3px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600}
-@media(max-width:520px){.day{grid-template-columns:minmax(0,1fr)}.dn{flex-direction:row;align-items:center;justify-content:space-between}.dn b{font-size:28px}}
-[hidden]{display:none!important}
-</style>
-    <div class="spice" id="spice"><p class="lab mono">Spice level</p></div>
-    <div id="pv">
-      <article class="card" id="card"></article>
-      <div class="nav"><button id="prev">Previous sign</button><button class="dl" id="savecard"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9M4 6l4 4 4-4M2 14h12" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>Save this card</span></button><button id="next">Next sign</button></div>
-    </div>
-    <div id="wv" hidden></div>
-  </section>
+<body data-page="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><a class="brand" href="/" aria-label="The Unmasked Zodiac home"><img src="/logo.svg" alt="The Unmasked Zodiac" width="1082" height="387"></a><a class="link" href="/signs/">Signs</a><a class="link" href="/week/">This week</a><a class="link" href="/compatibility/">Compatibility</a><a class="link" href="/shop/">Shop</a><a class="link" href="/faq/">FAQ</a><div class="tools"><button class="tbtn" id="calm" aria-pressed="false" title="Calm mode"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8c3-3 5 3 8 0s5 3 8 0M2 13c3-3 5 3 8 0s5 3 8 0" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Calm</span></button><button class="tbtn" id="mode" aria-pressed="false" title="Light or dark"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg><span>Dark</span></button><button class="tbtn menu-btn" id="menu" aria-expanded="false" aria-controls="drawer" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2"/></svg><span>Menu</span></button></div></header>
+<nav class="drawer" id="drawer" aria-label="Menu"><a href="/" aria-current="page">Home</a><a href="/signs/">Signs</a><a href="/week/">This week</a><a href="/compatibility/">Compatibility</a><a href="/shop/">Shop</a><a href="/faq/">FAQ</a></nav>
+<main id="main">
+<section class="hero pad band"><h1>A neurodivergent take on the stars.</h1><p class="lede">Every sign in three spice levels: ADHD, Autism, and the full AuDHD heat. Find yours, then check your week.</p><div class="pnav" style="justify-content:flex-start"><a class="btn solid" href="#start">Find your sign</a><a class="btn" href="/week/">This week</a></div></section>
+<div class="marquee" aria-hidden="true"><div class="track"><span>For fun, not diagnosis<i>&#9632;</i>Choose your spice level<i>&#9632;</i>ADHD<i>&#9632;</i>Autism<i>&#9632;</i>AuDHD<i>&#9632;</i>New forecasts every Friday<i>&#9632;</i>Twelve signs, three spice levels<i>&#9632;</i></span><span>For fun, not diagnosis<i>&#9632;</i>Choose your spice level<i>&#9632;</i>ADHD<i>&#9632;</i>Autism<i>&#9632;</i>AuDHD<i>&#9632;</i>New forecasts every Friday<i>&#9632;</i>Twelve signs, three spice levels<i>&#9632;</i></span></div></div><p class="sr">For fun, not diagnosis . Choose your spice level . ADHD . Autism . AuDHD . New forecasts every Friday . Twelve signs, three spice levels</p>
+<section id="start"><div class="sh"><h2>Your sign today</h2><p>Pick your sign and spice level once. The site remembers them on this device.</p></div>
+<div class="pad band"><div id="picker"><div class="spice" id="spice"><p class="lab mono">Spice level</p></div><div class="pickwrap"><div class="grid pick" id="pickgrid"></div></div></div><div id="today" class="today" hidden></div></div></section>
+<section class="inv panel pad band"><p class="mono">Coming soon</p><h2>Compatibility, unmasked.</h2><p>Pick two signs and two spice levels and see where you click, where you clash, and one tiny tip for each of you.</p><a class="btn" href="/compatibility/">Learn more</a></section>
+<section><div class="sh"><h2 id="allTitle">All twelve signs</h2><p>The same spice level across the whole zodiac. Tap a sign to open it.</p></div><div class="grid-wrap"><div class="grid" id="grid"></div></div></section>
+<section><div class="sh"><h2>Questions</h2><p>The short version: it's for fun, not diagnosis.</p></div><div class="faq"><details><summary>Is this real astrology?</summary><div class="ans"><p>The signs, their dates, elements and ruling planets are traditional astrology, and each weekly forecast is checked against that week&#x27;s real sky events, like moon phases and the Sun changing signs.</p><p>The neurodivergent versions of each sign are our own creative take. They&#x27;re meant to be fun, recognizable and a little too accurate, not a scientific claim.</p></div></details><details><summary>Can this tell me if I have ADHD or autism?</summary><div class="ans"><p>No. The Unmasked Zodiac is for fun, not diagnosis. Your sign can&#x27;t tell you anything about how your brain works, and nothing here is medical or psychological advice.</p><p>If you&#x27;re wondering whether you&#x27;re neurodivergent, a qualified clinician is the right person to talk to.</p></div></details><details><summary>What do the spice levels mean?</summary><div class="ans"><p>Every sign comes in three versions: ADHD, Autism, and AuDHD, which is both at once. Pick the one that feels most like you. You can switch any time and read all three.</p></div></details></div><div class="pad band" style="padding-top:24px"><a class="btn" href="/faq/">All questions</a></div></section>
+<script>if(location.hash==="#this-week")location.replace("/week/")</script>
 </main>
-
-<style>
-.all{max-width:1240px;margin:0 auto;padding:24px max(5vw,16px) 56px;border-top:8px solid var(--ink)}
-.all h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:6px}
-.all>p{margin:0 0 18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));border-top:3px solid var(--ink);border-left:3px solid var(--ink)}
-.mini{text-align:left;padding:16px;border:0;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);background:var(--bg);min-height:44px}
-.mini:hover,.mini.on{background:var(--ink);color:var(--bg)}
-.mini b{display:block;font-family:"Archivo Black",Impact,sans-serif;font-weight:400;font-size:18px;text-transform:uppercase}
-.mini span{font-size:14px}
-.mini .g{font-family:"Noto Sans Symbols 2","Segoe UI Symbol",sans-serif;margin-right:8px}
-footer{background:var(--ink);color:var(--bg);text-align:center;font-size:14px;padding:22px 16px}
-</style>
-<section class="all">
-  <h2 id="allTitle">All twelve signs</h2>
-  <p>The same spice level across the whole zodiac. Tap one to open it.</p>
-  <div class="grid" id="grid"></div>
-</section>
-<footer>The Unmasked Zodiac · unmaskedzodiac.com<br>Made for fun, not diagnosis. Neurodivergence shows up differently in every person, and so do the stars.</footer>
-
-<script>
-{
-const LV=[
- {k:"adhd",n:"ADHD",f:1},
- {k:"aut",n:"Autism",f:2},
- {k:"aud",n:"AuDHD",f:3}];
-
-let WEEK=null,WERR=false;
-
-const S=[
-{n:"Aries",g:"♈",d:"Mar 21 to Apr 19",e:"Cardinal fire, ruled by Mars",
-adhd:["The Starter Pistol","Aries already lives at full throttle, and ADHD removes the brakes. Impulsivity reads as courage, and sometimes it really is. You are first through the door, first to volunteer, and first to lose interest once the thrill of the start wears off.",["Launches ten projects before lunch and finishes the ones with a deadline breathing on them","Emotional flare-ups that burn hot and vanish within minutes","Waiting in line is a form of physical pain"]],
-aut:["The Battering Ram","Mars energy aimed in one direction with total commitment. Aries directness becomes literal honesty, and the famous temper often turns out to be overload with nowhere to go.",["Says exactly what they mean and assumes you did too","Will defend a routine against anyone who moves the furniture","Anger is often a sensory or change alarm, not a personal attack"]],
-aud:["The Rocket With a Checklist","Wants to charge ahead right now, and needs to know exactly how the charge will go. Impulse and preflight check arrive at the same moment, so you are either already gone or stuck at the start line with the engine screaming.",["Bolts toward the new thing, then panics when the plan changes mid-bolt","Starts strong, crashes hard, needs a dark quiet room afterward","Competes with yourself in ways nobody else can see"]]},
-
-{n:"Taurus",g:"♉",d:"Apr 20 to May 20",e:"Fixed earth, ruled by Venus",
-adhd:["The Comfort Seeker","The ADHD Taurus regulates through the senses: snacks, soft fabrics, the perfect playlist. Stubbornness shows up as task paralysis, an immovable 'not yet' that is not laziness, just a brain that refuses to shift gears on command.",["Finds dopamine in good food and nice things, sometimes ordered at 2am","Couch gravity is real and very strong","Buys the full kit for a new hobby before day two"]],
-aut:["The Sensory Connoisseur","Taurus is the most sensory sign in the zodiac, and autism turns that dial all the way up. Textures, sounds, flavors and smells are either deeply pleasurable or completely intolerable, with nothing in between.",["Same meal, same mug, same route, and that is the point","Clothing tags are a personal enemy","Change needs advance notice and a good reason"]],
-aud:["The Cozy Contradiction","Wants the same comfortable thing every day, and is bored of it by Thursday. Usually solves this by finding a new favorite and then having it forty days in a row.",["Rotating safe-food phases","Needs sensory comfort to start anything and novelty to keep going","Builds the perfect nest, then can't leave it"]]},
-
-{n:"Gemini",g:"♊",d:"May 21 to Jun 20",e:"Mutable air, ruled by Mercury",
-adhd:["The Twelve Open Tabs","Gemini already thinks in parallel. ADHD adds more tabs and plays audio from one of them. Sentences end three topics away from where they started, and every idea is the best one until the next one shows up.",["Talks to think, and interrupts out of excitement rather than rudeness","Knows a little about everything and a lot about this month's interest","Texts back instantly or in three weeks"]],
-aut:["The Word Collector","Mercury rules language, and the autistic Gemini loves it with precision. Words have exact meanings, scripts make conversation easier, and interests in language, facts or systems run very deep.",["Corrects word usage because accuracy matters","Relies on rehearsed phrases and loves a good script","Info-dumps with joy and is baffled by small talk"]],
-aud:["The Twins, Literally","The twins finally make sense: one wants every new idea at once, and the other wants to sort them into a perfect index. The social battery swings between full performance mode and needing total silence.",["Chatty and charming, then gone for three days","Collects interests and categorizes them obsessively","Masks very well and pays for it later"]]},
-
-{n:"Cancer",g:"♋",d:"Jun 21 to Jul 22",e:"Cardinal water, ruled by the Moon",
-adhd:["The Mood Tide","Emotional dysregulation is a core part of ADHD, and Cancer's moon already moves the tides. Feelings arrive big and fast, and rejection sensitivity hits this sign especially hard.",["Feels everything at full volume, briefly","Forgets the appointment, never forgets how you made them feel","Keeps everyone else's schedule afloat while their own sinks"]],
-aut:["The Shell Keeper","The crab's shell is a sensory and social safe space. Home is not only comfort, it is regulation. Empathy is often intense rather than missing, which can tip into overwhelm.",["Home is the recovery zone, and guests come by appointment","Deeply loyal to a small trusted circle","Absorbs other people's emotions and needs time to wring them out"]],
-aud:["The Crab Who Wants to Go Out (and Then Home)","Craves connection and new experiences, then has to scuttle back into the shell to recover. Emotional intensity arrives from both directions at once.",["Says yes to plans, cancels from the bathtub","Big empathy, small battery","Keepsakes organized with love, laundry not so much"]]},
-
-{n:"Leo",g:"♌",d:"Jul 23 to Aug 22",e:"Fixed fire, ruled by the Sun",
-adhd:["The Spotlight Chaser","Attention is a dopamine source, and Leo knows how to find it. The ADHD Leo is a natural performer, generous and dramatic, who struggles when the applause stops.",["Hyperfocuses on anything with an audience","Big gestures, forgotten birthdays","Rejection lands like a personal eclipse"]],
-aut:["The Monarch of the Special Interest","Leo's pride goes into mastery. When this Leo loves something, they know everything about it and want it done right. Social confidence is often learned and polished rather than automatic.",["Expert-level knowledge, delivered with flair","Loyal to their people with a fierce, fixed heart","Performs confidence, then needs quiet afterward"]],
-aud:["The Stage and the Green Room","Loves to shine and dreads the unpredictability of being seen. Performs brilliantly on their own terms and falls apart when someone changes the script.",["Thrives when they control the stage","Creative bursts that are big, bright and short","Wants praise and hates being looked at"]]},
-
-{n:"Virgo",g:"♍",d:"Aug 23 to Sep 22",e:"Mutable earth, ruled by Mercury",
-adhd:["The Planner Graveyard","Virgo loves systems, and ADHD loves starting new ones. Drawers of half-used planners, apps for organizing apps, and a brain that knows exactly how things should be done but can't make itself begin.",["Perfectionism working as procrastination","Spots every error except the bill due today","Cleans the whole kitchen to avoid one email"]],
-aut:["The Pattern Keeper","The autistic Virgo sees the details other people miss and builds systems that genuinely work. Routine is regulation, and precision is a form of care.",["Notices patterns, errors and inconsistencies instantly","There is a correct way to load the dishwasher","Clear rules make the world feel safe"]],
-aud:["The Spreadsheet Built in a Panic","Needs order and generates chaos. Builds elaborate systems to contain the ADHD, and they work beautifully for about two weeks.",["Color-coded everything, nothing filed","Hyperfocuses on optimizing the task instead of doing it","A harsh inner critic who keeps excellent records"]]},
-
-{n:"Libra",g:"♎",d:"Sep 23 to Oct 22",e:"Cardinal air, ruled by Venus",
-adhd:["The Menu Paralysis","Libra's indecision meets ADHD's executive function hurdles, and every choice opens fifteen more. Brilliant at aesthetics and charm, hopeless at picking a restaurant.",["Decision fatigue before breakfast","Redesigns the room instead of cleaning it","Social and sparkly, shaky on follow-through"]],
-aut:["The Fairness Engine","The scales of justice in autistic form: rules should apply to everyone, and unfairness feels physically wrong. Harmony is built through careful study of people, and often through masking.",["Strong justice sensitivity","Social skills studied and finely calibrated","Symmetry and visual order are genuinely soothing"]],
-aud:["The Scales That Never Settle","Wants peace and craves stimulation. Studies people carefully and then blurts things out. Always weighing two needs that refuse to balance.",["People-pleases right up until the meltdown","Needs beauty and order, lives in creative mess","Overthinks the text, sends it impulsively anyway"]]},
-
-{n:"Scorpio",g:"♏",d:"Oct 23 to Nov 21",e:"Fixed water, ruled by Pluto and Mars",
-adhd:["The Intensity Engine","Scorpio does nothing halfway, and ADHD agrees. Hyperfocus runs deep and obsessive. Motivation is interest-based, so if it is not fascinating, it is not happening.",["All in or completely out","Researches a stranger's entire history in one sitting","Emotional reactions that run deep and fast"]],
-aut:["The Deep Diver","Depth is the default setting. The autistic Scorpio wants the full truth, distrusts surface pleasantries, and keeps a very small circle.",["Special interests pursued all the way to the bottom","Honesty feels safe and vagueness feels dangerous","Private, observant and very hard to fool"]],
-aud:["The Investigation Wall","Red string, sticky notes and forty tabs on one obscure topic. Intense focus, intense feelings, and a deep need for control over a brain that won't always follow orders.",["Obsession as a love language","Trust is built slowly and lost instantly","Burns it all down, then rebuilds it better"]]},
-
-{n:"Sagittarius",g:"♐",d:"Nov 22 to Dec 21",e:"Mutable fire, ruled by Jupiter",
-adhd:["The Runaway Horse","Restless, funny and always planning the next adventure. Novelty seeking plus Sagittarius optimism makes the most spontaneous combination in the zodiac, with time blindness included at no extra charge.",["'Five minutes away' means forty","Books the trip, forgets the passport","Boredom shows up as physical restlessness"]],
-aut:["The Truth Archer","Sagittarius bluntness becomes a value system: you say the true thing because it is true. Jupiter's hunger for knowledge turns into deep philosophical special interests and gloriously long explanations.",["Honesty over social padding, every time","Cannot let an unfairness go","Info-dumps on the big questions with real joy"]],
-aud:["The Centaur","Half of you wants the open road, and half of you needs the familiar hotel room. You resist any structure someone else imposes and run beautifully on systems you built yourself. Your optimism has a rubber band in it: knocked flat, then back up with a new plan.",["Same trip, new destination","Fierce autonomy, self-made rules only","Hurts hard, bounces back fast"]]},
-
-{n:"Capricorn",g:"♑",d:"Dec 22 to Jan 19",e:"Cardinal earth, ruled by Saturn",
-adhd:["The Deadline Climber","The goat climbs, but mostly when the mountain is on fire. The ambition is real and executive function is the obstacle, so this Capricorn compensates with urgency, caffeine and guilt.",["Does a month of work the night before","Huge long-term goals, no idea what day it is","Self-worth tangled up with productivity"]],
-aut:["The Rule Architect","Saturn rules structure, and the autistic Capricorn finds peace inside it. Clear expectations, reliable systems and a very dry sense of humor.",["Follows the rules, then writes better ones","Formal communication is a comfort, not coldness","Reliable down to the minute"]],
-aud:["The Goat on a Tightrope","Craves structure and can't keep it running. High standards, unpredictable energy, and from the outside, an extremely together-looking person.",["Burnout disguised as discipline","Masking at work is a fine-tuned craft","Tough exterior, very soft and overloaded interior"]]},
-
-{n:"Aquarius",g:"♒",d:"Jan 20 to Feb 18",e:"Fixed air, ruled by Uranus and Saturn",
-adhd:["The Idea Storm","Aquarius brings the future, and ADHD brings all of it at once. Inventive and unconventional, brilliant at the concept and allergic to the paperwork.",["Ten startup ideas a week","Rebels against boring tasks on principle","Friends with everyone, texts nobody back"]],
-aut:["The Outsider Observer","Aquarius has always been the zodiac's resident alien, and autistic Aquarians often relate. Seemingly detached, deeply principled, and focused on systems, science and causes.",["Logic first, feelings still very much there","Deep interests in how systems and societies work","Doesn't do conformity and doesn't see why anyone would"]],
-aud:["The Mad Scientist","Brilliant theories, chaotic lab. Needs routine to function and novelty to feel alive, and usually solves it by inventing a new routine every month.",["Hyperfocus projects with no off switch","Community-minded and socially exhausted","Unusual, unapologetic and often ahead of the curve"]]},
-
-{n:"Pisces",g:"♓",d:"Feb 19 to Mar 20",e:"Mutable water, ruled by Neptune and Jupiter",
-adhd:["The Daydreamer","The dreamy, inattentive side of ADHD in its natural habitat. This Pisces drifts into imagined worlds mid-conversation. Creative, empathetic, and always looking for their keys.",["Zones out, comes back with a whole new idea","Time is a theoretical concept","Picks up everyone else's moods"]],
-aut:["The Sensitive Sponge","Sensory and emotional input arrives with no filter. Rich inner worlds, with art and fantasy used as regulation and refuge.",["Crowds, noise and big emotions overwhelm fast","Detailed imaginary worlds with their own rules","Solitude is how the batteries refill"]],
-aud:["The Dreamer in Two Oceans","Floating between hyperfocus and drift, between craving connection and needing to escape. Wildly creative and very porous.",["Art as regulation","Forgets to eat, then cries at a commercial","Feels everything, organizes nothing"]]}
-];
-
-let si=8,li=2;
-try{const v=JSON.parse(localStorage.getItem("ndz")||"null");if(v){si=v.s|0;li=v.l|0}}catch(e){}
-const save=()=>{try{localStorage.setItem("ndz",JSON.stringify({s:si,l:li}))}catch(e){}};
-
-const flame=n=>{let o='<svg viewBox="0 0 '+(n*16)+' 22" width="'+(n*16)+'" aria-hidden="true">';for(let i=0;i<n;i++)o+='<path transform="translate('+(i*16)+',0)" fill="currentColor" d="M8 1c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 2-7 1 1 2 2 2 4 1-3 2-5 2-9z"/>';return o+'</svg>'};
-
-const sp=document.getElementById("spice");
-sp.insertAdjacentHTML("beforeend",LV.map((l,i)=>'<button data-l="'+i+'"><span>'+l.n+'</span>'+flame(l.f)+'</button>').join(""));
-sp.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;li=+b.dataset.l;render()});
-
-const W=document.getElementById("wheel"),C=200,R1=200,R2=118,rad=a=>(a-90)*Math.PI/180,pt=(r,a)=>[C+r*Math.cos(rad(a)),C+r*Math.sin(rad(a))];
-const stars="";
-W.innerHTML='<circle cx="200" cy="200" r="200" vector-effect="non-scaling-stroke" style="fill:var(--bg);stroke:var(--ink);stroke-width:3px"/>'+S.map((s,i)=>{const a0=i*30-15,a1=a0+30,[x1,y1]=pt(R1,a0),[x2,y2]=pt(R1,a1),[x3,y3]=pt(R2,a1),[x4,y4]=pt(R2,a0),[tx,ty]=pt((R1+R2)/2,i*30);
-return '<g class="seg" data-i="'+i+'" tabindex="0" role="button" aria-label="'+s.n+'"><path d="M'+x1+' '+y1+'A'+R1+' '+R1+' 0 0 1 '+x2+' '+y2+'L'+x3+' '+y3+'A'+R2+' '+R2+' 0 0 0 '+x4+' '+y4+'Z"/><text x="'+tx+'" y="'+ty+'">'+s.g+'︎</text></g>'}).join("")+stars+'<circle cx="200" cy="200" r="'+(R2-10)+'" style="fill:var(--ink)"/><text class="hub-name" id="hn" x="200" y="196"></text><text class="hub-date" id="hd" x="200" y="222"></text><text class="hub-el" id="he" x="200" y="244"></text>';
-const pick=i=>{si=(i+12)%12;render()};
-W.addEventListener("click",e=>{const g=e.target.closest(".seg");if(g)pick(+g.dataset.i)});
-W.addEventListener("keydown",e=>{const g=e.target.closest(".seg");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pick(+g.dataset.i)}});
-document.getElementById("prev").onclick=()=>pick(si-1);
-document.getElementById("next").onclick=()=>pick(si+1);
-document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea"))return;if(e.key==="ArrowRight")pick(si+1);if(e.key==="ArrowLeft")pick(si-1)});
-
-const card=document.getElementById("card"),grid=document.getElementById("grid");
-const pv=document.getElementById("pv"),wv=document.getElementById("wv"),tabs=document.querySelectorAll(".tabs button");
-const view=()=>location.hash==="#this-week"?"this-week":"profiles";
-grid.addEventListener("click",e=>{const b=e.target.closest(".mini");if(!b)return;pick(+b.dataset.i);(view()==="this-week"?wv:card).scrollIntoView({behavior:"smooth",block:"start"})});
-tabs.forEach(t=>t.addEventListener("click",()=>{location.hash=t.dataset.v}));
-wv.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)pick(+g.dataset.go)});
-window.addEventListener("hashchange",()=>render());
-const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-const pd=t=>{const [y,m,d]=String(t).split("-").map(Number);return new Date(y,m-1,d)};
-const wd=(i,o)=>{const b=pd(WEEK.start);return new Date(b.getFullYear(),b.getMonth(),b.getDate()+i).toLocaleDateString("en-US",o)};
-const KEYS=["adhd","autism","audhd"];
-const DL='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9M4 6l4 4 4-4M2 14h12" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>';
-const bat=n=>'<span class="bat" aria-label="Social battery '+n+' of 5">'+[1,2,3,4,5].map(i=>'<i'+(i<=n?' class="f"':'')+'></i>').join("")+'</span>';
-
-function render(){
-  const s=S[si],l=LV[li],v=s[l.k],w=view()==="this-week";
-  document.querySelectorAll(".seg").forEach(g=>g.classList.toggle("on",+g.dataset.i===si));
-  sp.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.l===li));
-  tabs.forEach(t=>t.setAttribute("aria-selected",t.dataset.v===view()));
-  document.getElementById("hn").textContent=s.n;
-  document.getElementById("hd").textContent=s.d;
-  document.getElementById("he").textContent=s.e.split(",")[0];
-  pv.hidden=w;wv.hidden=!w;
-  card.innerHTML='<div class="mono">'+l.n+' '+s.n+' \u00b7 '+s.e+'</div><h2>'+v[0]+'</h2><p>'+v[1]+'</p><ul>'+v[2].map(t=>'<li>'+t+'</li>').join("")+'</ul>';
-  if(w){
-    const days=WEEK&&WEEK.signs&&WEEK.signs[s.n.toLowerCase()];
-    if(!WEEK){wv.innerHTML='<div class="note"><h2>'+(WERR?'Forecast unavailable':'Loading the week')+'</h2><p>'+(WERR?'This week\'s forecast could not be loaded. Try again in a moment.':'One moment.')+'</p></div>'}
-    else if(Array.isArray(days)&&days.length){
-      const end=wd(days.length-1,{month:"short",day:"numeric",year:"numeric"});
-      wv.innerHTML='<div class="wh"><p class="mono" style="margin:0">'+l.n+' '+s.n+' \u00b7 week of '+esc(wd(0,{month:"short",day:"numeric"}))+' to '+esc(end)+'</p><button class="dl" data-save="week">'+DL+'<span>Save week graphic</span></button></div>'+days.map((d,i)=>{const n=Math.max(0,Math.min(5,Number(d.battery)||0));return '<div class="day"><div class="dn"><span class="mono">'+wd(i,{weekday:"short"})+'</span><b>'+wd(i,{day:"numeric"})+'</b><span class="mono">'+wd(i,{month:"short"})+'</span>'+bat(n)+'<span class="mono">Battery '+n+'/5</span></div><div class="db"><h3>'+esc(d.title)+'</h3><p>'+esc(d[KEYS[li]])+'</p><p class="win"><b>Tiny win:</b> '+esc(d.win)+'</p><button class="dl sm" data-save="story" data-i="'+i+'">'+DL+'<span>Save story</span></button></div></div>'}).join("");
-    }else{
-      const have=S.findIndex(x=>WEEK.signs&&WEEK.signs[x.n.toLowerCase()]);
-      wv.innerHTML='<div class="note"><h2>'+s.n+' week coming soon</h2><p>This week\'s forecast hasn\'t been written for '+s.n+' yet. Each sign gets seven days, with a social battery reading and a tiny win for every day.</p>'+(have>=0?'<button data-go="'+have+'">Open the '+S[have].n+' week</button>':'')+'</div>';
-    }
-  }
-  document.getElementById("allTitle").textContent="All twelve signs at "+l.n+" level";
-  grid.innerHTML=S.map((x,i)=>'<button class="mini'+(i===si?' on':'')+'" data-i="'+i+'"><b><span class="g">'+x.g+'\uFE0E</span>'+x.n+'</b><span>'+x[l.k][0]+'</span></button>').join("");
-  save();
-}
-
-const R=document.documentElement,mb=document.getElementById("mode");
-const isDark=()=>R.dataset.theme?R.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
-const syncMode=()=>{const d=isDark();mb.setAttribute("aria-pressed",d);mb.querySelector("span").textContent=d?"Light mode":"Dark mode"};
-try{const t=localStorage.getItem("ndz-theme");if(t)R.dataset.theme=t}catch(e){}
-mb.addEventListener("click",()=>{const t=isDark()?"light":"dark";R.dataset.theme=t;try{localStorage.setItem("ndz-theme",t)}catch(e){}syncMode()});
-matchMedia("(prefers-color-scheme:dark)").addEventListener("change",syncMode);
-new MutationObserver(syncMode).observe(R,{attributes:true,attributeFilter:["data-theme"]});
-syncMode();
-const LVF=["2-adhd","3-autism","4-audhd"],LVN=["adhd","autism","audhd"];
-const SPX=[60,382,704],SPY=1606,SPW=316,SPH=100;
-async function saveImg(btn,url,name,hl){
-  const lab=btn.querySelector("span"),old=lab.textContent;btn.disabled=true;lab.textContent="Preparing...";
-  try{
-    const r=await fetch(url);if(!r.ok)throw new Error("missing");
-    let blob=await r.blob();
-    const dk=isDark();
-    if(dk||hl!=null){
-      const bmp=await createImageBitmap(blob),c=document.createElement("canvas");c.width=bmp.width;c.height=bmp.height;
-      const x=c.getContext("2d");x.drawImage(bmp,0,0);
-      const inv=(x0,y0,w,h)=>{const im=x.getImageData(x0,y0,w,h),d=im.data;for(let i=0;i<d.length;i+=4){d[i]=255-d[i];d[i+1]=255-d[i+1];d[i+2]=255-d[i+2]}x.putImageData(im,x0,y0)};
-      if(hl!=null)inv(SPX[hl],SPY,SPW,SPH);
-      if(dk)inv(0,0,c.width,c.height);
-      blob=await new Promise(res=>c.toBlob(res,"image/png"));if(dk)name=name.replace(".png","-dark.png");
-    }
-    const file=new File([blob],name,{type:"image/png"});
-    if(matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[file]})){
-      try{await navigator.share({files:[file]})}catch(e){}
-    }else{
-      const a=document.createElement("a"),u=URL.createObjectURL(file);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
-    }
-    lab.textContent=old;
-  }catch(e){lab.textContent="Not available yet";setTimeout(()=>{lab.textContent=old},2500)}
-  btn.disabled=false;
-}
-document.getElementById("savecard").addEventListener("click",e=>{const k=S[si].n.toLowerCase();saveImg(e.currentTarget,"graphics/profiles/"+k+"-"+LVF[li]+".png","unmasked-zodiac-"+k+"-"+LVN[li]+".png")});
-wv.addEventListener("click",e=>{const b=e.target.closest("[data-save]");if(!b||!WEEK)return;const k=S[si].n.toLowerCase(),base="graphics/weeks/"+encodeURIComponent(WEEK.start)+"/"+k;
-  if(b.dataset.save==="week")saveImg(b,base+"-week.png","unmasked-zodiac-"+k+"-week-"+WEEK.start+".png");
-  else{const i=(+b.dataset.i)+1;saveImg(b,base+"-story-"+i+".png","unmasked-zodiac-"+k+"-"+WEEK.start+"-day-"+i+"-"+LVN[li]+".png",li)}});
-render();
-(async()=>{try{
-  const list=await (await fetch("weeks/index.json",{cache:"no-store"})).json();
-  const now=new Date();now.setHours(0,0,0,0);
-  const ok=list.filter(d=>pd(d)<=now).sort();const pickd=ok.length?ok[ok.length-1]:list.slice().sort()[0];
-  WEEK=await (await fetch("weeks/"+encodeURIComponent(pickd)+".json",{cache:"no-store"})).json();
-}catch(e){WERR=true}render()})();
-}
-</script>
+<footer class="foot">
+<div class="fcols">
+<div><h3>Explore</h3><ul><li><a href="/">Home</a></li><li><a href="/signs/">Signs</a></li><li><a href="/week/">This week</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
+<div><h3>Coming soon</h3><ul><li><a href="/compatibility/">Compatibility</a></li><li><a href="/shop/">Shop</a></li><li>Rising and moon signs</li></ul></div>
+<div><h3>Follow</h3><ul><li><a href="https://www.instagram.com/unmaskedzodiac/">Instagram</a></li><li><a href="#newsletter">Weekly email</a></li></ul></div>
+<div><h3>Fine print</h3><p style="margin:0;font-size:14px">Made for fun, not diagnosis. Neurodivergence shows up differently in every person, and so do the stars.</p></div>
+<div class="news"><h3>Your week, every Friday</h3><p>Get the new forecast for your sign in your inbox. One email a week, nothing else.</p><form id="newsletter" data-user=""><label class="sr" for="nl-email">Email address</label><input id="nl-email" type="email" name="email" placeholder="Your email" required autocomplete="email"><button type="submit">Sign up</button></form><small></small></div>
+</div>
+<div class="fbar"><a href="https://www.instagram.com/unmaskedzodiac/">Instagram</a><span>&copy; 2026 The Unmasked Zodiac</span></div>
+<div class="reveal" aria-hidden="true"><svg viewBox="0 0 1000 420" preserveAspectRatio="none"><text x="0" y="196" font-size="250" textLength="1000" lengthAdjust="spacingAndGlyphs">You were never</text><text x="0" y="410" font-size="250" textLength="1000" lengthAdjust="spacingAndGlyphs">too much.</text></svg></div>
+<p class="sr">You were never too much.</p>
+</footer>
+<script src="/assets/site.js"></script><script src="/assets/signs.js"></script><script src="/assets/zodiac.js"></script>
 </body>
 </html>

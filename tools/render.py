@@ -27,7 +27,7 @@ const a=s.indexOf('const S=['),b=s.indexOf('\n];',a)+3;
 const S=eval(s.slice(a+8,b-1));
 process.stdout.write(JSON.stringify(S));
 """
-    out = subprocess.check_output(["node", "-e", js, os.path.join(ROOT, "index.html")])
+    out = subprocess.check_output(["node", "-e", js, os.path.join(ROOT, "assets", "signs.js")])
     return json.loads(out)
 
 
