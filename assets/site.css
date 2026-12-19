@@ -164,6 +164,7 @@ main>.sh:first-child{border-top:0}
 .faq details[open] summary::after{content:"\2212"}
 .faq .ans{padding:20px var(--pad) 28px;max-width:calc(72ch + 2 * var(--pad))}
 .faq .ans p{margin:0 0 12px}
+.faq .ans a{text-underline-offset:4px;text-decoration-thickness:2px}
 
 /* Footer: inverse of the page */
 .foot{background:var(--ink);color:var(--bg);margin-top:var(--space)}

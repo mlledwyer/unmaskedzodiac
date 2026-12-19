@@ -36,6 +36,7 @@ FAQ = [
     ("What is the social battery?", ["A playful 1 to 5 reading of how much social energy the day might ask of you. 5 means you're good to go. 1 means protect your quiet. It's a nudge for planning, not a prediction."]),
     ("What is a tiny win?", ["One small, doable thing for the day. Not a goal and not a test. If you skip it, nothing bad happens."]),
     ("When do new forecasts come out?", ["Every Friday. Each forecast week runs Friday to Thursday, by US Pacific time."]),
+    ("Who makes this?", [("html", 'Made by a neurodivergent artist who got tired of horoscopes that didn\'t get it. See more of her work at <a href="https://softcoreanarchy.com">Softcore Anarchy</a> and on Instagram at <a href="https://www.instagram.com/momhugsss/">@momhugsss</a>.')]),
     ("How are the forecasts made?", ["The sign profiles and weekly forecasts are written with the help of AI. Each week's forecast is checked against that week's real sky events, like moon phases and the Sun changing signs, and against our own rules: kind, specific, never shaming, and never medical advice."]),
     ("Can I share the graphics?", ["Please do. Every profile card, week and daily story has a Save button. On a phone it opens your share sheet, so you can post straight to your Story. The image matches your spice level and light or dark mode."]),
     ("What is calm mode?", ["Calm mode turns off movement on the site, softens the contrast from pure black and white to gentler tones, removes the hard shadows, and makes the text a little larger and roomier. Turn it on with the wave button in the menu. The site remembers your choice."]),
@@ -119,7 +120,7 @@ MARQUEE = f'<div class="marquee" aria-hidden="true"><div class="track">{marq_one
 
 
 def faq_html(items):
-    return '<div class="faq">' + "".join(f'<details><summary>{escape(q)}</summary><div class="ans">' + "".join(f"<p>{escape(p)}</p>" for p in a) + '</div></details>' for q, a in items) + '</div>'
+    return '<div class="faq">' + "".join(f'<details><summary>{escape(q)}</summary><div class="ans">' + "".join(f"<p>{p[1]}</p>" if isinstance(p, tuple) else f"<p>{escape(p)}</p>" for p in a) + '</div></details>' for q, a in items) + '</div>'
 
 
 # Home
