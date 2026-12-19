@@ -40,6 +40,10 @@ body{background:#888}
 .dn .bat{gap:5px}.dn .bat i{width:20px;height:20px;border:3px solid #fff}.dn .bat i.f{background:#fff}
 .dark .dn .bat i{border-color:#000}.dark .dn .bat i.f{background:#000}
 .db{padding:18px 34px;display:flex;align-items:center}
+.sp{position:absolute;left:54px;top:1600px;width:972px;height:112px;border:6px solid #000;background:#000;display:grid;grid-template-columns:316px 316px 316px;column-gap:6px}
+.sp div{background:#fff;color:#000;display:flex;align-items:center;justify-content:center;gap:14px;font:400 32px "Archivo Black",Impact,sans-serif;text-transform:uppercase}
+.sp div.on{background:#000;color:#fff}
+.dark .sp{border-color:#fff;background:#fff}.dark .sp div{background:#000;color:#fff}.dark .sp div.on{background:#fff;color:#000}
 .db h3{font:400 36px/1.05 "Archivo Black",Impact,sans-serif;text-transform:uppercase}
 </style>
 </head>
@@ -59,7 +63,9 @@ const dayOf=(start,i,o)=>{const b=pd(start);return new Date(b.getFullYear(),b.ge
    level    {sign, level(0-2), site}             carousel slides 2-4
    prompt   {sign, site}                         carousel slide 5
    week     {sign, start, days, site}            week at a glance (level-neutral)
-   story    {sign, start, i, day, site}          one day, level-neutral, links to site
+   story    {sign, start, i, day, site, level?}  one day; level (0-2) highlights that spice level.
+              The site stores stories with no level and highlights in the browser:
+              the spice row interiors are x 60/382/704, y 1606, 316x100 px. Keep in sync with index.html.
 */
 window.renderCard=function(kind,d,dark){
   const s=d.sign,site=esc(d.site||"unmaskedzodiac.com"),ink=dark?"#fff":"#000";
@@ -94,14 +100,13 @@ window.renderCard=function(kind,d,dark){
       '</div>'+foot.replace(esc(s.d),"Find your spice level")+'</div>';
   }else if(kind==="story"){
     const x=d.day,n=Math.max(0,Math.min(5,+x.battery||0));
-    html='<div class="st story'+(dark?" dark":"")+'">'+top+'<div class="in" style="gap:56px;justify-content:center">'+
+    html='<div class="st story'+(dark?" dark":"")+'">'+top+'<div class="in" style="gap:56px;justify-content:center;padding-bottom:360px">'+
       '<div style="display:flex;gap:40px;align-items:center"><div style="background:'+ink+';color:'+(dark?"#000":"#fff")+';padding:30px 40px;text-align:center"><div class="mono">'+dayOf(d.start,d.i,{weekday:"short"})+'</div><div class="h" style="font-size:150px">'+dayOf(d.start,d.i,{day:"numeric"})+'</div><div class="mono">'+dayOf(d.start,d.i,{month:"short"})+'</div></div>'+
       '<div><div class="g" style="font-size:120px;line-height:1">'+s.g+'\uFE0E</div><div class="h" style="font-size:64px">'+esc(s.n)+'</div></div></div>'+
       '<div class="box"><div class="h" style="font-size:'+(x.title.length>22?96:116)+'px;margin-bottom:44px">'+esc(x.title)+'</div>'+
       '<div style="display:flex;align-items:center;gap:24px;margin-bottom:40px"><span class="mono" style="font-size:30px">Social battery</span>'+bat(n)+'<span class="mono" style="font-size:30px">'+n+'/5</span></div>'+
       '<div class="rule" style="margin-bottom:30px"></div><div class="lead" style="font-size:50px"><b>Tiny win:</b> '+esc(x.win)+'</div></div>'+
-      '<div class="lead" style="font-size:42px">Read your full forecast at your spice level: ADHD, Autism or AuDHD.</div>'+
-      '</div>'+foot+'</div>';
+      '</div><div class="sp">'+LV.map((l,i)=>'<div'+(d.level===i?' class="on"':'')+'><span>'+l[1]+'</span>'+flame(l[2],"currentColor")+'</div>').join("")+'</div>'+foot+'</div>';
   }
   document.getElementById("stage").innerHTML=html;
   return document.fonts.ready;

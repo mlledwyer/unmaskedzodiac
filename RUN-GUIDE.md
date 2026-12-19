@@ -74,3 +74,4 @@ Sign keys are lowercase: aries, taurus, gemini, cancer, leo, virgo, libra, scorp
 - **Graphics:** put `out/YYYY-MM-DD/` in the agreed folder (to be decided with Shannon), light and dark versions.
 - Profile carousels are evergreen. Re-render them only when `index.html` profiles change: `python3 tools/render.py profiles --site` (website, committed) and `python3 tools/render.py profiles` (for Shannon).
 - Never render `--site` with `--dark`: the website makes dark versions by inverting the light files in the visitor's browser.
+- Site stories are stored with no spice level highlighted; the browser highlights the visitor's level using the spice row coordinates noted in `social/template.html`. If the story layout changes, update those coordinates in both `social/template.html` and `index.html`.

@@ -92,7 +92,11 @@ async def main():
                 base = {"sign": s, "site": SITE, "start": week["start"]}
                 await shoot(page, "week", {**base, "days": days}, f"{out}/{k}-week{sfx}.png", dark)
                 for i, d in enumerate(days):
-                    await shoot(page, "story", {**base, "i": i, "day": d}, f"{out}/{k}-story-{i + 1}{sfx}.png", dark)
+                    if SITE_MODE:
+                        await shoot(page, "story", {**base, "i": i, "day": d}, f"{out}/{k}-story-{i + 1}.png", dark)
+                    else:
+                        for lv, ln in enumerate(["adhd", "autism", "audhd"]):
+                            await shoot(page, "story", {**base, "i": i, "day": d, "level": lv}, f"{out}/{k}-story-{i + 1}-{ln}{sfx}.png", dark)
         await b.close()
 
 

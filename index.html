@@ -278,16 +278,20 @@ matchMedia("(prefers-color-scheme:dark)").addEventListener("change",syncMode);
 new MutationObserver(syncMode).observe(R,{attributes:true,attributeFilter:["data-theme"]});
 syncMode();
 const LVF=["2-adhd","3-autism","4-audhd"],LVN=["adhd","autism","audhd"];
-async function saveImg(btn,url,name){
+const SPX=[60,382,704],SPY=1606,SPW=316,SPH=100;
+async function saveImg(btn,url,name,hl){
   const lab=btn.querySelector("span"),old=lab.textContent;btn.disabled=true;lab.textContent="Preparing...";
   try{
     const r=await fetch(url);if(!r.ok)throw new Error("missing");
     let blob=await r.blob();
-    if(isDark()){
+    const dk=isDark();
+    if(dk||hl!=null){
       const bmp=await createImageBitmap(blob),c=document.createElement("canvas");c.width=bmp.width;c.height=bmp.height;
-      const x=c.getContext("2d");x.drawImage(bmp,0,0);const im=x.getImageData(0,0,c.width,c.height),d=im.data;
-      for(let i=0;i<d.length;i+=4){d[i]=255-d[i];d[i+1]=255-d[i+1];d[i+2]=255-d[i+2]}
-      x.putImageData(im,0,0);blob=await new Promise(res=>c.toBlob(res,"image/png"));name=name.replace(".png","-dark.png");
+      const x=c.getContext("2d");x.drawImage(bmp,0,0);
+      const inv=(x0,y0,w,h)=>{const im=x.getImageData(x0,y0,w,h),d=im.data;for(let i=0;i<d.length;i+=4){d[i]=255-d[i];d[i+1]=255-d[i+1];d[i+2]=255-d[i+2]}x.putImageData(im,x0,y0)};
+      if(hl!=null)inv(SPX[hl],SPY,SPW,SPH);
+      if(dk)inv(0,0,c.width,c.height);
+      blob=await new Promise(res=>c.toBlob(res,"image/png"));if(dk)name=name.replace(".png","-dark.png");
     }
     const file=new File([blob],name,{type:"image/png"});
     if(matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[file]})){
@@ -302,7 +306,7 @@ async function saveImg(btn,url,name){
 document.getElementById("savecard").addEventListener("click",e=>{const k=S[si].n.toLowerCase();saveImg(e.currentTarget,"graphics/profiles/"+k+"-"+LVF[li]+".png","unmasked-zodiac-"+k+"-"+LVN[li]+".png")});
 wv.addEventListener("click",e=>{const b=e.target.closest("[data-save]");if(!b||!WEEK)return;const k=S[si].n.toLowerCase(),base="graphics/weeks/"+encodeURIComponent(WEEK.start)+"/"+k;
   if(b.dataset.save==="week")saveImg(b,base+"-week.png","unmasked-zodiac-"+k+"-week-"+WEEK.start+".png");
-  else{const i=(+b.dataset.i)+1;saveImg(b,base+"-story-"+i+".png","unmasked-zodiac-"+k+"-"+WEEK.start+"-day-"+i+".png")}});
+  else{const i=(+b.dataset.i)+1;saveImg(b,base+"-story-"+i+".png","unmasked-zodiac-"+k+"-"+WEEK.start+"-day-"+i+"-"+LVN[li]+".png",li)}});
 render();
 (async()=>{try{
   const list=await (await fetch("weeks/index.json",{cache:"no-store"})).json();
