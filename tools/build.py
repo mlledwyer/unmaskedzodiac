@@ -11,7 +11,7 @@ from html import escape
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://unmaskedzodiac.com"
 INSTAGRAM = "https://www.instagram.com/unmaskedzodiac/"
-BUTTONDOWN_USER = ""  # set to the Buttondown username to turn on sign-ups
+BUTTONDOWN_USER = "unmaskedzodiac"  # Buttondown username for the weekly email sign-ups
 YEAR = "2026"
 REVEAL = ("You were never", "too much.")
 
