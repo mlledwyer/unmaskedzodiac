@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Unmasked Zodiac</title>
-<meta name="claude:search" content="The Unmasked Zodiac, a neurodivergent take on astrology. Pick one of the twelve astrology signs on a wheel, choose a spice level of ADHD, Autism or AuDHD, and read that sign's archetype, or open This week for a seven-day forecast with a social battery reading and a tiny win each day. Stark black and white brutalist styling with heavy type and thick rules, like a zine or a printed horoscope column.">
+<meta name="claude:search" content="The Unmasked Zodiac, a neurodivergent take on astrology. Pick one of the twelve astrology signs on a wheel, choose a spice level of ADHD, Autism or AuDHD, and read that sign's archetype, or open This week for a seven-day forecast, and save shareable graphics of any card or day with a social battery reading and a tiny win each day. Stark black and white brutalist styling with heavy type and thick rules, like a zine or a printed horoscope column.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
 <style>
@@ -79,9 +79,17 @@ main{max-width:1240px;margin:0 auto;padding:32px max(5vw,16px) 48px;display:grid
 .card ul{list-style:none;margin:0;padding:0;border-top:3px solid var(--ink)}
 .card li{padding:12px 0 12px 30px;border-bottom:1.5px solid var(--ink);position:relative}
 .card li::before{content:"";position:absolute;left:4px;top:20px;width:12px;height:12px;background:var(--ink)}
-.nav{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:26px}
 .nav button{min-height:46px;padding:8px 18px;border:3px solid var(--ink);background:var(--bg);font-weight:600}
 .nav button:hover{background:var(--ink);color:var(--bg)}
+.dl{min-height:46px;padding:8px 16px;border:3px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.nav .dl{background:var(--ink);color:var(--bg)}
+.dl:hover,.nav .dl:hover{background:var(--bg);color:var(--ink)}
+.dl svg{width:16px;height:16px;flex:none}
+.dl.sm{min-height:44px;padding:6px 12px;font-size:14px;background:var(--bg);color:var(--ink);margin-top:10px}
+.dl.sm:hover{background:var(--ink);color:var(--bg)}
+.dl[disabled]{opacity:.6;cursor:progress}
+.wh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:0 0 14px}
 .day{border:3px solid var(--ink);margin-top:-3px;display:grid;grid-template-columns:8.5em minmax(0,1fr)}
 .day:first-child{margin-top:0}
 .dn{background:var(--ink);color:var(--bg);padding:14px;display:flex;flex-direction:column;gap:8px}
@@ -101,7 +109,7 @@ main{max-width:1240px;margin:0 auto;padding:32px max(5vw,16px) 48px;display:grid
     <div class="spice" id="spice"><p class="lab mono">Spice level</p></div>
     <div id="pv">
       <article class="card" id="card"></article>
-      <div class="nav"><button id="prev">Previous sign</button><button id="next">Next sign</button></div>
+      <div class="nav"><button id="prev">Previous sign</button><button class="dl" id="savecard"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9M4 6l4 4 4-4M2 14h12" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>Save this card</span></button><button id="next">Next sign</button></div>
     </div>
     <div id="wv" hidden></div>
   </section>
@@ -229,6 +237,7 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const pd=t=>{const [y,m,d]=String(t).split("-").map(Number);return new Date(y,m-1,d)};
 const wd=(i,o)=>{const b=pd(WEEK.start);return new Date(b.getFullYear(),b.getMonth(),b.getDate()+i).toLocaleDateString("en-US",o)};
 const KEYS=["adhd","autism","audhd"];
+const DL='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9M4 6l4 4 4-4M2 14h12" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>';
 const bat=n=>'<span class="bat" aria-label="Social battery '+n+' of 5">'+[1,2,3,4,5].map(i=>'<i'+(i<=n?' class="f"':'')+'></i>').join("")+'</span>';
 
 function render(){
@@ -246,7 +255,7 @@ function render(){
     if(!WEEK){wv.innerHTML='<div class="note"><h2>'+(WERR?'Forecast unavailable':'Loading the week')+'</h2><p>'+(WERR?'This week\'s forecast could not be loaded. Try again in a moment.':'One moment.')+'</p></div>'}
     else if(Array.isArray(days)&&days.length){
       const end=wd(days.length-1,{month:"short",day:"numeric",year:"numeric"});
-      wv.innerHTML='<p class="mono" style="margin:0 0 12px">'+l.n+' '+s.n+' \u00b7 week of '+esc(wd(0,{month:"short",day:"numeric"}))+' to '+esc(end)+'</p>'+days.map((d,i)=>{const n=Math.max(0,Math.min(5,Number(d.battery)||0));return '<div class="day"><div class="dn"><span class="mono">'+wd(i,{weekday:"short"})+'</span><b>'+wd(i,{day:"numeric"})+'</b><span class="mono">'+wd(i,{month:"short"})+'</span>'+bat(n)+'<span class="mono">Battery '+n+'/5</span></div><div class="db"><h3>'+esc(d.title)+'</h3><p>'+esc(d[KEYS[li]])+'</p><p class="win"><b>Tiny win:</b> '+esc(d.win)+'</p></div></div>'}).join("");
+      wv.innerHTML='<div class="wh"><p class="mono" style="margin:0">'+l.n+' '+s.n+' \u00b7 week of '+esc(wd(0,{month:"short",day:"numeric"}))+' to '+esc(end)+'</p><button class="dl" data-save="week">'+DL+'<span>Save week graphic</span></button></div>'+days.map((d,i)=>{const n=Math.max(0,Math.min(5,Number(d.battery)||0));return '<div class="day"><div class="dn"><span class="mono">'+wd(i,{weekday:"short"})+'</span><b>'+wd(i,{day:"numeric"})+'</b><span class="mono">'+wd(i,{month:"short"})+'</span>'+bat(n)+'<span class="mono">Battery '+n+'/5</span></div><div class="db"><h3>'+esc(d.title)+'</h3><p>'+esc(d[KEYS[li]])+'</p><p class="win"><b>Tiny win:</b> '+esc(d.win)+'</p><button class="dl sm" data-save="story" data-i="'+i+'">'+DL+'<span>Save story</span></button></div></div>'}).join("");
     }else{
       const have=S.findIndex(x=>WEEK.signs&&WEEK.signs[x.n.toLowerCase()]);
       wv.innerHTML='<div class="note"><h2>'+s.n+' week coming soon</h2><p>This week\'s forecast hasn\'t been written for '+s.n+' yet. Each sign gets seven days, with a social battery reading and a tiny win for every day.</p>'+(have>=0?'<button data-go="'+have+'">Open the '+S[have].n+' week</button>':'')+'</div>';
@@ -265,6 +274,32 @@ mb.addEventListener("click",()=>{const t=isDark()?"light":"dark";R.dataset.theme
 matchMedia("(prefers-color-scheme:dark)").addEventListener("change",syncMode);
 new MutationObserver(syncMode).observe(R,{attributes:true,attributeFilter:["data-theme"]});
 syncMode();
+const LVF=["2-adhd","3-autism","4-audhd"],LVN=["adhd","autism","audhd"];
+async function saveImg(btn,url,name){
+  const lab=btn.querySelector("span"),old=lab.textContent;btn.disabled=true;lab.textContent="Preparing...";
+  try{
+    const r=await fetch(url);if(!r.ok)throw new Error("missing");
+    let blob=await r.blob();
+    if(isDark()){
+      const bmp=await createImageBitmap(blob),c=document.createElement("canvas");c.width=bmp.width;c.height=bmp.height;
+      const x=c.getContext("2d");x.drawImage(bmp,0,0);const im=x.getImageData(0,0,c.width,c.height),d=im.data;
+      for(let i=0;i<d.length;i+=4){d[i]=255-d[i];d[i+1]=255-d[i+1];d[i+2]=255-d[i+2]}
+      x.putImageData(im,0,0);blob=await new Promise(res=>c.toBlob(res,"image/png"));name=name.replace(".png","-dark.png");
+    }
+    const file=new File([blob],name,{type:"image/png"});
+    if(matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file]})}catch(e){}
+    }else{
+      const a=document.createElement("a"),u=URL.createObjectURL(file);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
+    }
+    lab.textContent=old;
+  }catch(e){lab.textContent="Not available yet";setTimeout(()=>{lab.textContent=old},2500)}
+  btn.disabled=false;
+}
+document.getElementById("savecard").addEventListener("click",e=>{const k=S[si].n.toLowerCase();saveImg(e.currentTarget,"graphics/profiles/"+k+"-"+LVF[li]+".png","unmasked-zodiac-"+k+"-"+LVN[li]+".png")});
+wv.addEventListener("click",e=>{const b=e.target.closest("[data-save]");if(!b||!WEEK)return;const k=S[si].n.toLowerCase(),base="graphics/weeks/"+encodeURIComponent(WEEK.start)+"/"+k;
+  if(b.dataset.save==="week")saveImg(b,base+"-week.png","unmasked-zodiac-"+k+"-week-"+WEEK.start+".png");
+  else{const i=(+b.dataset.i)+1;saveImg(b,base+"-story-"+i+".png","unmasked-zodiac-"+k+"-"+WEEK.start+"-day-"+i+".png")}});
 render();
 (async()=>{try{
   const list=await (await fetch("weeks/index.json",{cache:"no-store"})).json();

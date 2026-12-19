@@ -11,7 +11,9 @@ This is the guide every weekly run follows. Read all of it before writing anythi
 3. Write the forecasts for all 12 signs into `weeks/YYYY-MM-DD.json`, where the date is the Friday.
 4. Add that date to `weeks/index.json` (keep the list sorted, never remove old weeks).
 5. Run `python3 tools/validate.py weeks/YYYY-MM-DD.json` and fix everything it reports.
-6. Render graphics: `python3 tools/render.py week YYYY-MM-DD` and again with `--dark`.
+6. Render graphics:
+   - For the website download buttons: `python3 tools/render.py week YYYY-MM-DD --site` (writes `graphics/weeks/YYYY-MM-DD/`, light only; commit these).
+   - For Shannon: `python3 tools/render.py week YYYY-MM-DD` and again with `--dark` (writes `out/`, not committed).
 7. Publish the site update and deliver the graphics (see "Delivery").
 8. Report to Shannon: what the week's sky events are, which days you tied to them, and where the graphics are. Keep it short.
 
@@ -70,4 +72,5 @@ Sign keys are lowercase: aries, taurus, gemini, cancer, leo, virgo, libra, scorp
 
 - **Site:** commit the new week file and the updated `weeks/index.json` to the site's repository (once GitHub is connected). Until then, republish the claude.ai artifact.
 - **Graphics:** put `out/YYYY-MM-DD/` in the agreed folder (to be decided with Shannon), light and dark versions.
-- Profile carousels in `out/profiles/` are evergreen. Re-render them only when `index.html` profiles change: `python3 tools/render.py profiles`.
+- Profile carousels are evergreen. Re-render them only when `index.html` profiles change: `python3 tools/render.py profiles --site` (website, committed) and `python3 tools/render.py profiles` (for Shannon).
+- Never render `--site` with `--dark`: the website makes dark versions by inverting the light files in the visitor's browser.

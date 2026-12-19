@@ -6,6 +6,10 @@ Usage:
   python3 tools/render.py profiles [--signs ...] [--dark]
       -> out/profiles/<sign>-1-cover.png ... <sign>-5-prompt.png (evergreen carousels)
 
+Add --site to write compressed light-mode files into graphics/ for the website's
+download buttons (graphics/profiles/ and graphics/weeks/<date>/). The site makes
+dark versions in the browser by inverting these, so never render --site with --dark.
+
 Profiles come from the S array in index.html; forecasts from weeks/<date>.json.
 Needs: pip install playwright && playwright install chromium
 """
@@ -34,17 +38,26 @@ def arg(name, default=None):
     return default
 
 
+SITE_MODE = "--site" in sys.argv
+
+
 async def shoot(page, kind, data, path, dark):
     await page.evaluate("([k,d,dk])=>window.renderCard(k,d,dk)", [kind, data, dark])
     await page.wait_for_timeout(150)
     el = await page.query_selector(".st")
     await el.screenshot(path=path)
+    if SITE_MODE:
+        from PIL import Image
+        Image.open(path).convert("L").quantize(16).save(path, optimize=True)
     print("wrote", os.path.relpath(path, ROOT))
 
 
 async def main():
     mode = sys.argv[1]
     dark = "--dark" in sys.argv
+    if SITE_MODE and dark:
+        sys.exit("--site graphics are light only; the site inverts them for dark mode")
+    base_out = os.path.join(ROOT, "graphics" if SITE_MODE else "out")
     signs = load_signs()
     want = arg("--signs")
     if want:
@@ -57,7 +70,7 @@ async def main():
         await page.goto("file://" + os.path.join(ROOT, "social", "template.html"))
         await page.evaluate("document.fonts.ready")
         if mode == "profiles":
-            out = os.path.join(ROOT, "out", "profiles")
+            out = os.path.join(base_out, "profiles")
             os.makedirs(out, exist_ok=True)
             for s in signs:
                 k = s["n"].lower()
@@ -69,7 +82,7 @@ async def main():
         elif mode == "week":
             date = sys.argv[2]
             week = json.load(open(os.path.join(ROOT, "weeks", f"{date}.json")))
-            out = os.path.join(ROOT, "out", date)
+            out = os.path.join(base_out, "weeks", date) if SITE_MODE else os.path.join(base_out, date)
             os.makedirs(out, exist_ok=True)
             for s in signs:
                 k = s["n"].lower()

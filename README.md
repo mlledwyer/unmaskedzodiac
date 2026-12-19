@@ -9,7 +9,8 @@ Live at unmaskedzodiac.com. For fun, not diagnosis.
 - `index.html`: the whole site (profiles are built in; the look lives here too).
 - `weeks/`: one JSON file per forecast week, named by its Friday start date, and `index.json` listing them. The site shows the latest week that has started.
 - `social/template.html`: social graphic templates in the site's style.
-- `tools/render.py`: renders graphics to `out/` (not committed).
+- `graphics/`: compressed light-mode graphics behind the site's Save buttons (dark versions are made in the browser).
+- `tools/render.py`: renders graphics to `out/` (not committed), or to `graphics/` with `--site`.
 - `tools/validate.py`: checks a week file before it goes live.
 - `RUN-GUIDE.md`: the rules every weekly update follows.
 - `CNAME`: tells GitHub Pages the site lives at unmaskedzodiac.com.
