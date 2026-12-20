@@ -305,3 +305,76 @@ main>.sh:first-child{border-top:0}
   .b-k{left:14px}
 }
 @media(max-width:340px){.b-cell select{font-size:12px;padding-right:28px}}
+
+/* Big Three calculator */
+.b-calc{border-bottom:var(--rule) solid var(--ink)}
+.b-calc summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:0 clamp(14px,1.4vw,22px);cursor:pointer;font:400 clamp(14px,1.2vw,18px)/1.25 "Archivo Black",Impact,sans-serif;text-transform:uppercase}
+.b-calc summary::-webkit-details-marker{display:none}
+.b-calc summary b{position:relative;width:18px;height:18px;flex:none}
+.b-calc summary b::before,.b-calc summary b::after{content:"";position:absolute;left:0;top:7.5px;width:18px;height:3px;background:currentColor}
+.b-calc summary b::after{transform:rotate(90deg)}
+.b-calc[open] summary b::after{display:none}
+.b-calc summary:hover{background:var(--ink);color:var(--bg)}
+.b-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.6fr) auto;border-top:var(--rule) solid var(--ink)}
+.b-f{position:relative;padding:14px clamp(14px,1.4vw,22px) 16px;border-right:var(--rule) solid var(--ink);display:flex;flex-direction:column;gap:8px}
+.b-f>label:first-child{font:500 12px/1 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.b-f input[type=date],.b-f input[type=time],.b-f input[type=text]{width:100%;min-height:48px;padding:0 12px;border:var(--rule) solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink);font:500 17px/1 "IBM Plex Sans",sans-serif}
+.b-f input:disabled{opacity:.4}
+.b-chk{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+.b-chk input{width:18px;height:18px;accent-color:var(--ink)}
+.b-go{border-right:0;justify-content:flex-end}
+.b-go .btn{min-height:48px;background:var(--ink);color:var(--bg)}
+.b-go .btn:hover{background:var(--bg);color:var(--ink)}
+.b-msg{grid-column:1/-1;margin:0;padding:12px clamp(14px,1.4vw,22px);border-top:var(--rule) solid var(--ink);font-size:14px}
+.b-msg.on{font-weight:600;font-size:16px}
+#b-list{position:absolute;z-index:30;left:clamp(14px,1.4vw,22px);right:clamp(14px,1.4vw,22px);top:calc(100% - 16px);margin:0;padding:0;list-style:none;background:var(--bg);border:var(--rule) solid var(--ink);max-height:320px;overflow:auto}
+#b-list li{padding:11px 12px;border-top:1px solid color-mix(in srgb,var(--ink) 25%,var(--bg));cursor:pointer;font-size:15px}
+#b-list li:first-child{border-top:0}
+#b-list li:hover,#b-list li.on{background:var(--ink);color:var(--bg)}
+#b-list li.b-none{cursor:default;opacity:.7}
+#b-list li.b-none:hover{background:none;color:inherit}
+.b-skybtn{background:var(--ink);color:var(--bg)}
+.b-skybtn:hover{background:var(--bg);color:var(--ink)}
+@media(max-width:900px){
+  .b-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .b-f:nth-child(2){border-right:0}
+  .b-f:nth-child(-n+2){border-bottom:var(--rule) solid var(--ink)}
+  .b-place{border-right:var(--rule) solid var(--ink)}
+}
+@media(max-width:600px){
+  .b-form{grid-template-columns:minmax(0,1fr)}
+  .b-f{border-right:0;border-bottom:var(--rule) solid var(--ink)}
+  .b-go{border-bottom:0}
+  .b-go .btn{width:100%}
+}
+
+/* Birth sky dialog: always a night sky, whatever the site theme */
+.sky{--bg:#000;--ink:#fff;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:#fff;overflow:auto}
+.sky::backdrop{background:#000}
+html.sky-open{overflow:hidden}
+.sky-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--pad);border-bottom:var(--rule) solid #fff;background:#000}
+.sky-top h2{margin:0;font-size:clamp(20px,2.4vw,32px)}
+.sky-acts{display:flex;gap:10px}
+.sky .btn{background:#000;color:#fff;border-color:#fff}
+.sky .btn:hover{background:#fff;color:#000}
+.sky-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,380px);min-height:calc(100% - 70px)}
+.sky-chart{display:flex;align-items:center;justify-content:center;padding:12px;height:calc(100vh - 70px);height:calc(100dvh - 70px)}
+.sky-chart canvas{display:block}
+.sky-side{border-left:var(--rule) solid #fff;padding:24px clamp(16px,2vw,28px);overflow:auto;max-height:calc(100dvh - 70px)}
+.sky-side p{margin:0 0 14px}
+.sky-lead{font:400 clamp(20px,1.9vw,26px)/1.2 "Archivo Black",Impact,sans-serif;text-transform:uppercase}
+.sky-keys{margin:0 0 16px;padding:0;list-style:none}
+.sky-keys li{padding:10px 0;border-top:1px solid rgba(255,255,255,.35)}
+.sky-how,.sky-note{font-size:14px;opacity:.85}
+.sky-note{border:1px solid rgba(255,255,255,.5);padding:12px 14px}
+@media(max-width:900px){
+  .sky-body{grid-template-columns:minmax(0,1fr)}
+  .sky-chart{height:auto;aspect-ratio:1/1;padding:8px}
+  .sky-side{border-left:0;border-top:var(--rule) solid #fff;max-height:none}
+}
+.sky-acts .btn i{font-style:normal}
+@media(max-width:520px){.sky-top{padding:10px 14px}.sky-acts{gap:8px}.sky-acts .btn{padding:0 12px;min-height:42px;font-size:13px}.sky-acts .btn i{display:none}.sky-top h2{font-size:17px;white-space:nowrap}}
+#b-list li::before{content:none;display:none}
+#b-list li{padding-left:12px;margin:0}
+.card .b-msg{max-width:none;margin:0}
+.sky-credit{font-size:12px;opacity:.6;margin-top:18px}

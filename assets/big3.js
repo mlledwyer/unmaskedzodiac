@@ -13,7 +13,7 @@ els.s.innerHTML = signOpts("Sun sign"); els.r.innerHTML = signOpts("Rising sign"
 const EX = {l:"audhd", s:8, r:6, m:8};
 
 /* Defaults: a shared link wins, then what this visitor picked before */
-let st = {l:"", s:"", r:"", m:""};
+let st = {l:"", s:"", r:"", m:""}, calc = null;
 try{const v = JSON.parse(store.get("ndz") || "null"); if(v && v.c){st.s = (v.s|0) % 12; st.l = LV[Math.min(2, v.l|0)][0]}}catch(e){}
 try{const v = JSON.parse(store.get("ndz-b3") || "null"); if(v){if(v.r !== "" && v.r != null) st.r = v.r|0; if(v.m !== "" && v.m != null) st.m = v.m|0}}catch(e){}
 function fromHash(){
@@ -61,7 +61,8 @@ function render(user){
   let h = '<div class="mono">'+esc(bits.join(" \u00b7 "))+'</div>';
   if(st.r !== "" && st.m !== "") h += '<h2 class="b-gap">People meet <span>'+esc(RISING[slug(st.r)][k][0])+'</span>. Underneath lives <span>'+esc(MOON[slug(st.m)][k][0])+'</span>.</h2>';
   else h += '<h2 class="b-gap">Your Big Three, so far.</h2>';
-  h += '<div class="b-three">'+parts.join("")+'</div><div class="pnav" style="justify-content:flex-start"><button class="btn" id="b-copy">Copy link</button></div>';
+  const skyOk = calc && calc.known && st.s === calc.sun && st.r === calc.rising && st.m === calc.moon;
+  h += '<div class="b-three">'+parts.join("")+'</div><div class="pnav" style="justify-content:flex-start">'+(skyOk ? '<button class="btn b-skybtn" id="b-sky">See your birth sky</button>' : '')+'<button class="btn" id="b-copy">Copy link</button></div>';
   out.innerHTML = h;
   const nm = i => i === "" ? "-" : slug(i);
   try{history.replaceState(null, "", "#"+st.l+"/"+nm(st.s)+"/"+nm(st.r)+"/"+nm(st.m))}catch(e){}
@@ -71,6 +72,7 @@ function render(user){
 for(const k in els) els[k].addEventListener("change", () => render(true));
 $("b-clear").addEventListener("click", () => {for(const k in els) els[k].value = ""; render(true); els.l.focus()});
 out.addEventListener("click", e => {
+  if(e.target.id === "b-sky" && calc){openSky()}
   if(e.target.id === "b-example"){for(const k in els) els[k].value = EX[k]; render()}
   if(e.target.id === "b-copy"){
     const btn = e.target;
@@ -78,6 +80,78 @@ out.addEventListener("click", e => {
     if(navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, () => {});
   }
 });
+/* ---------- Calculator ---------- */
+const box = $("b-calc"), form = $("b-form"), msg = $("b-msg"), city = $("b-city"), list = $("b-list"), notime = $("b-notime"), tIn = $("b-time");
+const loadJS = src => new Promise((ok, no) => {const x = document.createElement("script"); x.src = src; x.onload = ok; x.onerror = no; document.head.appendChild(x)});
+let calcReady = null, skyReady = null, cities = null, citiesReady = null, place = null, opts = [], act = -1;
+const needCalc = () => calcReady || (calcReady = box.dataset.src.split(" ").reduce((p, u) => p.then(() => loadJS(u)), Promise.resolve()));
+const needSky = () => skyReady || (skyReady = needCalc().then(() => box.dataset.sky.split(" ").reduce((p, u) => p.then(() => loadJS(u)), Promise.resolve())));
+let countryName = c => c; try{const dn = new Intl.DisplayNames(["en"], {type:"region"}); countryName = c => {try{return dn.of(c) || c}catch(e){return c}}}catch(e){}
+const fold = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+function needCities(){
+  return citiesReady || (citiesReady = fetch(box.dataset.cities).then(r => r.text()).then(t => {
+    const L = t.split("\n").filter(x => x && x[0] !== "#"), tz = L.shift().split(",");
+    cities = L.map(r => {const c = r.split("\t"); return {n:c[0], k:fold(c[0]), r:c[1], c:c[2], lat:+c[3], lon:+c[4], tz:tz[+c[5]]}});
+  }));
+}
+box.addEventListener("toggle", () => {if(box.open){needCalc().catch(() => {}); needCities().catch(() => {})}});
+notime.addEventListener("change", () => {tIn.disabled = notime.checked; if(notime.checked) tIn.value = ""});
+const label = c => c.n+(c.r ? ", "+c.r : "")+", "+countryName(c.c);
+function showList(){
+  const q = fold(city.value.trim());
+  if(!cities || q.length < 2){list.hidden = true; city.setAttribute("aria-expanded", "false"); return}
+  const a = [], b = [];
+  for(const c of cities){if(c.k.startsWith(q)) a.push(c); else if(a.length < 8 && c.k.includes(q)) b.push(c); if(a.length >= 8) break}
+  opts = a.concat(b).slice(0, 8); act = -1;
+  list.innerHTML = opts.length ? opts.map((c, i) => '<li role="option" id="b-o'+i+'" data-i="'+i+'">'+esc(label(c))+'</li>').join("") : '<li class="b-none">No match. Try the nearest bigger city.</li>';
+  list.hidden = false; city.setAttribute("aria-expanded", "true");
+}
+function pick(i){place = opts[i]; city.value = label(place); list.hidden = true; city.setAttribute("aria-expanded", "false")}
+city.addEventListener("input", () => {place = null; needCities().then(showList)});
+city.addEventListener("keydown", e => {
+  if(list.hidden || !opts.length) return;
+  if(e.key === "ArrowDown" || e.key === "ArrowUp"){e.preventDefault(); act = (act + (e.key === "ArrowDown" ? 1 : opts.length - 1)) % opts.length;
+    [...list.children].forEach((li, i) => li.classList.toggle("on", i === act)); city.setAttribute("aria-activedescendant", "b-o"+act)}
+  if(e.key === "Enter" && act >= 0){e.preventDefault(); pick(act)}
+  if(e.key === "Escape"){list.hidden = true}
+});
+list.addEventListener("mousedown", e => {const li = e.target.closest("li[data-i]"); if(li){e.preventDefault(); pick(+li.dataset.i)}});
+city.addEventListener("blur", () => setTimeout(() => {list.hidden = true; city.setAttribute("aria-expanded", "false")}, 150));
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const say = t => {msg.textContent = t; msg.classList.add("on")};
+  const d = $("b-date").value;
+  if(!d){say("Add your birth date first."); $("b-date").focus(); return}
+  if(!notime.checked && !tIn.value){say("Add your birth time, or tick \"I don't know my birth time\"."); tIn.focus(); return}
+  if(!place){say("Pick your birthplace from the list."); city.focus(); return}
+  try{await needCalc()}catch(err){say("The calculator didn't load. Check your connection and try again."); return}
+  const [y, mo, da] = d.split("-").map(Number);
+  let hh = null, mm = null; if(!notime.checked) [hh, mm] = tIn.value.split(":").map(Number);
+  const r = NDZCALC.bigThree(y, mo, da, hh, mm, place);
+  calc = {known:r.known, sun:r.sun, rising:r.rising == null ? "" : r.rising, moon:r.moon == null ? "" : r.moon, date:r.date, place, y, mo, da, hh, mm};
+  els.s.value = r.sun; els.r.value = calc.rising; els.m.value = calc.moon;
+  const N = i => S[i].n;
+  let t;
+  if(r.known) t = "Your Big Three: "+(r.rising == null ? "no Rising (that far north or south, the zodiac can skip the horizon)" : N(r.rising)+" Rising")+", "+N(r.sun)+" Sun, "+N(r.moon)+" Moon.";
+  else{
+    t = "Your Big Three so far: "+N(r.sun)+" Sun"+(r.sunAlt.length > 1 ? " (the Sun changed signs that day, so it could be "+N(r.sunAlt[1])+")" : "");
+    t += r.moon != null ? ", "+N(r.moon)+" Moon." : ". Your Moon changed signs that day: it was in "+N(r.moonAlt[0])+" or "+N(r.moonAlt[1])+". A birth time would settle it.";
+    t += " Your Rising needs a birth time.";
+  }
+  if(els.l.value === "") t += " Now pick your spice level.";
+  say(t);
+  render(true);
+  if(els.l.value === "") els.l.focus(); else out.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
+});
+
+async function openSky(){
+  const btn = $("b-sky"); if(btn){btn.disabled = true; btn.textContent = "Loading the sky..."}
+  try{await needSky(); window.NDZSKY.open(calc)}
+  catch(err){if(btn) btn.textContent = "Couldn't load the sky. Try again."}
+  if(btn){btn.disabled = false; setTimeout(() => {if(btn.textContent.startsWith("Loading")) btn.textContent = "See your birth sky"}, 50)}
+}
+
 window.addEventListener("hashchange", () => {fromHash(); for(const k in els) els[k].value = st[k]; render()});
 render();
 }
