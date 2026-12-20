@@ -68,13 +68,20 @@ def footer():
 </footer>'''
 
 
+import hashlib
+def ver(rel):
+    return hashlib.md5(open(os.path.join(ROOT, rel.lstrip("/")), "rb").read()).hexdigest()[:8]
+def v(rel):
+    return f"{rel}?v={ver(rel)}"
+
+
 def page(path, title, desc, active, body, *, data_page="", data_sign=None, og_image="", zodiac=False, extra_head="", js=()):
     attrs = f' data-page="{data_page}"' if data_page else ""
     if data_sign is not None:
         attrs += f' data-sign="{data_sign}"'
     url = SITE + path
     og = f'<meta property="og:image" content="{SITE}{og_image}">' if og_image else ""
-    scripts = '<script src="/assets/site.js"></script>' + ('<script src="/assets/signs.js"></script><script src="/assets/zodiac.js"></script>' if zodiac else "") + "".join(f'<script src="{j}"></script>' for j in js)
+    scripts = f'<script src="{v("/assets/site.js")}"></script>' + (f'<script src="{v("/assets/signs.js")}"></script><script src="{v("/assets/zodiac.js")}"></script>' if zodiac else "") + "".join(f'<script src="{v(j)}"></script>' for j in js)
     html = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -88,7 +95,7 @@ def page(path, title, desc, active, body, *, data_page="", data_sign=None, og_im
 <script>try{{var t=localStorage.getItem("ndz-theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("ndz-calm")==="1")document.documentElement.setAttribute("data-calm","")}}catch(e){{}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">{extra_head}
+<link rel="stylesheet" href="{v("/assets/site.css")}">{extra_head}
 </head>
 <body{attrs}>
 {nav(active)}
@@ -163,8 +170,7 @@ def soon(h, p):
 def sel(i, label):
     return f'<label class="sr" for="{i}">{label}</label><select id="{i}"></select>'
 compat = f'''{sh("Compatibility", "Your stars set the scene. Your spice levels change the plot.", tag="h1")}
-<section class="pad band c-pick"><p class="c-sentence">I'm <span id="c-art1">an</span> {sel("c-al", "Your spice level")} {sel("c-as", "Your sign")} <span class="c-and">and they're <span id="c-art2">an</span></span> {sel("c-bl", "Their spice level")} {sel("c-bs", "Their sign")} <button class="c-swap" id="c-swap" aria-label="Swap the two people"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h13l-4-4M17 13H4l4 4" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>Swap</span></button></p>
-<article class="card c-out" id="c-out" aria-live="polite"></article></section>'''
+<section class="pad band"><article class="card c-card"><div class="c-bar" role="group" aria-label="Choose the pairing"><div class="c-lab c-lab1">I'm <span id="c-art1">an</span></div><div class="c-cell c-l1">{sel("c-al", "Your spice level")}</div><div class="c-cell c-s1">{sel("c-as", "Your sign")}</div><div class="c-lab c-lab2">and they're <span id="c-art2">an</span></div><div class="c-cell c-l2">{sel("c-bl", "Their spice level")}</div><div class="c-cell c-s2">{sel("c-bs", "Their sign")}</div><button class="c-swap" id="c-swap" aria-label="Swap the two people"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h13l-4-4M17 13H4l4 4" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>Swap</span></button></div><div class="c-out" id="c-out" aria-live="polite"></div></article></section>'''
 page("/compatibility/", "Compatibility \u00b7 The Unmasked Zodiac", "Neurodivergent zodiac compatibility: pick two signs and two spice levels, ADHD, Autism or AuDHD, and see where you click, where you clash, and a tiny tip for each of you. For fun, not diagnosis.", "compat", compat, data_page="compat", js=("/assets/signs.js", "/assets/compat-data.js", "/assets/compat.js"))
 page("/shop/", "Shop (coming soon) \u00b7 The Unmasked Zodiac", "The Unmasked Zodiac shop is coming soon.", "shop", soon("The shop is coming.", "Things for your sign and your spice level. Sign up for the weekly email to hear first."), data_page="soon")
 
