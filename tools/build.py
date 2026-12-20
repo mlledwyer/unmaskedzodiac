@@ -3,7 +3,7 @@
 Run after changing layout, copy, the FAQ, or sign profiles:
   python3 tools/build.py
 Weekly forecast runs don't need this: the pages load weeks/*.json themselves.
-Writes index.html, signs/, signs/<sign>/, week/, faq/, compatibility/, shop/.
+Writes index.html, signs/, signs/<sign>/, big-three/, week/, faq/, compatibility/, shop/.
 """
 import json, os, re, subprocess
 from html import escape
@@ -22,7 +22,7 @@ def signs():
 
 
 S = signs()
-NAV = [("signs", "/signs/", "Signs"), ("week", "/week/", "This week"), ("compat", "/compatibility/", "Compatibility"), ("shop", "/shop/", "Shop"), ("faq", "/faq/", "FAQ")]
+NAV = [("signs", "/signs/", "Signs"), ("big3", "/big-three/", "Big Three"), ("week", "/week/", "This week"), ("compat", "/compatibility/", "Compatibility"), ("shop", "/shop/", "Shop"), ("faq", "/faq/", "FAQ")]
 ICON_CALM = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8c3-3 5 3 8 0s5 3 8 0M2 13c3-3 5 3 8 0s5 3 8 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
 ICON_MODE = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg>'
 ICON_MENU = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2"/></svg>'
@@ -33,6 +33,7 @@ FAQ = [
     ("Can this tell me if I have ADHD or autism?", ["No. The Unmasked Zodiac is for fun, not diagnosis. Your sign can't tell you anything about how your brain works, and nothing here is medical or psychological advice.", "If you're wondering whether you're neurodivergent, a qualified clinician is the right person to talk to."]),
     ("What do the spice levels mean?", ["Every sign comes in three versions: ADHD, Autism, and AuDHD, which is both at once. Pick the one that feels most like you. You can switch any time and read all three."]),
     ("Do I need a diagnosis to use this?", ["Not at all. Diagnosed, self-identified, still figuring it out, or here because someone you love sent you the link: you're welcome here."]),
+    ("What are the Big Three?", ["Your Sun, Rising and Moon signs. Your Sun sign is your core self. Your Rising sign is the mask: how people read you before they know you. Your Moon sign is what's underneath: what you need, what overwhelm feels like and how you recharge. If you know your Rising and Moon, pick them on the Big Three page. You can find them with any birth chart calculator, using your birth date, time and place."]),
     ("What is the social battery?", ["A playful 1 to 5 reading of how much social energy the day might ask of you. 5 means you're good to go. 1 means protect your quiet. It's a nudge for planning, not a prediction."]),
     ("What is a tiny win?", ["One small, doable thing for the day. Not a goal and not a test. If you skip it, nothing bad happens."]),
     ("When do new forecasts come out?", ["Every Friday. Each forecast week runs Friday to Thursday, by US Pacific time."]),
@@ -56,8 +57,8 @@ def footer():
     a, b = (escape(x) for x in REVEAL)
     return f'''<footer class="foot">
 <div class="fcols">
-<div><h3>Explore</h3><ul><li><a href="/">Home</a></li><li><a href="/signs/">Signs</a></li><li><a href="/week/">This week</a></li><li><a href="/compatibility/">Compatibility</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
-<div><h3>Coming soon</h3><ul><li><a href="/shop/">Shop</a></li><li>Rising and moon signs</li></ul></div>
+<div><h3>Explore</h3><ul><li><a href="/">Home</a></li><li><a href="/signs/">Signs</a></li><li><a href="/big-three/">Big Three</a></li><li><a href="/week/">This week</a></li><li><a href="/compatibility/">Compatibility</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
+<div><h3>Coming soon</h3><ul><li><a href="/shop/">Shop</a></li><li>Big Three calculator</li></ul></div>
 <div><h3>Follow</h3><ul><li><a href="{INSTAGRAM}">Instagram</a></li><li><a href="#newsletter">Weekly email</a></li></ul></div>
 <div><h3>Fine print</h3><p style="margin:0;font-size:14px">Made for fun, not diagnosis. Neurodivergence shows up differently in every person, and so do the stars.</p></div>
 <div class="news"><h3>Your week, every Friday</h3><p>Get the new forecast for your sign in your inbox. One email a week, nothing else.</p><form id="newsletter" data-user="{escape(BUTTONDOWN_USER)}"><label class="sr" for="nl-email">Email address</label><input id="nl-email" type="email" name="email" placeholder="Your email" required autocomplete="email"><button type="submit">Sign up</button></form><small></small></div>
@@ -136,6 +137,7 @@ home = f'''<section class="hero pad band"><h1>A neurodivergent take on the stars
 <section id="start">{sh("Your sign today", "Pick your sign and spice level once. The site remembers them on this device.")}
 <div class="pad band"><div id="picker">{SPICE}<div class="pickwrap"><div class="grid pick" id="pickgrid"></div></div></div><div id="today" class="today" hidden></div></div></section>
 <section class="inv panel pad band"><p class="mono">New</p><h2>Compatibility, unmasked.</h2><p>Your stars set the scene. Your spice levels change the plot. Pick two signs and two spice levels and see where you click, where you clash, and one tiny tip for each of you.</p><a class="btn" href="/compatibility/">Try it</a></section>
+<section class="panel pad band"><p class="mono">New</p><h2>Your Big Three, unmasked.</h2><p>Your Rising sign is the mask people see first. Your Moon sign is what's underneath. Add them to your Sun and see the whole picture at your spice level.</p><a class="btn" href="/big-three/">Find yours</a></section>
 <section>{GRID}</section>
 <section>{sh("Questions", "The short version: it's for fun, not diagnosis.")}{faq_html(FAQ[:3])}<div class="pad band" style="padding-top:24px"><a class="btn" href="/faq/">All questions</a></div></section>
 <script>if(location.hash==="#this-week")location.replace("/week/")</script>'''
@@ -172,6 +174,9 @@ def sel(i, label):
 compat = f'''{sh("Compatibility", "Your stars set the scene. Your spice levels change the plot.", tag="h1")}
 <section class="pad band"><article class="card c-card"><div class="c-bar" role="group" aria-label="Choose the pairing"><div class="c-lab c-lab1">I'm <span id="c-art1">an</span></div><div class="c-cell c-l1">{sel("c-al", "Your spice level")}</div><div class="c-cell c-s1">{sel("c-as", "Your sign")}</div><div class="c-lab c-lab2">and they're <span id="c-art2">an</span></div><div class="c-cell c-l2">{sel("c-bl", "Their spice level")}</div><div class="c-cell c-s2">{sel("c-bs", "Their sign")}</div><button class="c-swap" id="c-clear" aria-label="Clear all choices and start over"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>Clear</span></button></div><div class="c-out" id="c-out" aria-live="polite"></div></article></section>'''
 page("/compatibility/", "Compatibility \u00b7 The Unmasked Zodiac", "Neurodivergent zodiac compatibility: pick two signs and two spice levels, ADHD, Autism or AuDHD, and see where you click, where you clash, and a tiny tip for each of you. For fun, not diagnosis.", "compat", compat, data_page="compat", js=("/assets/signs.js", "/assets/compat-data.js", "/assets/compat.js"))
+b3 = f'''{sh("Your Big Three", "The mask, the core and what's underneath.", tag="h1")}
+<section class="pad band"><article class="card c-card"><div class="b-bar" role="group" aria-label="Choose your Big Three"><label class="c-cell b-cell"><span class="b-k">Spice level</span><select id="b-l"></select></label><label class="c-cell b-cell"><span class="b-k">Sun</span><select id="b-s"></select></label><label class="c-cell b-cell"><span class="b-k">Rising</span><select id="b-r"></select></label><label class="c-cell b-cell"><span class="b-k">Moon</span><select id="b-m"></select></label><button class="c-swap" id="b-clear" aria-label="Clear all choices and start over"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>Clear</span></button></div><div class="c-out" id="b-out" aria-live="polite"></div></article></section>'''
+page("/big-three/", "Your Big Three \u00b7 The Unmasked Zodiac", "Your Sun, Rising and Moon signs, unmasked: the mask you show, the core you are and what's underneath, at your spice level, ADHD, Autism or AuDHD. For fun, not diagnosis.", "big3", b3, data_page="big3", js=("/assets/signs.js", "/assets/big3-data.js", "/assets/big3.js"))
 page("/shop/", "Shop (coming soon) \u00b7 The Unmasked Zodiac", "The Unmasked Zodiac shop is coming soon.", "shop", soon("The shop is coming.", "Things for your sign and your spice level. Sign up for the weekly email to hear first."), data_page="soon")
 
 page("/404.html", "Page not found \u00b7 The Unmasked Zodiac", "That page doesn't exist.", "", '''<section class="inv panel pad band soon"><p class="mono">404</p><h1>This page wandered off.</h1><p>It happens to the best of us. Try one of these instead.</p><div class="pnav" style="justify-content:flex-start"><a class="btn" href="/">Home</a><a class="btn" href="/signs/">Signs</a><a class="btn" href="/week/">This week</a></div></section>''', data_page="soon")

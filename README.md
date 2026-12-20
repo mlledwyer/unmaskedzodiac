@@ -7,7 +7,7 @@ Live at unmaskedzodiac.com. For fun, not diagnosis.
 ## What's here
 
 - `tools/build.py`: generates every page (home, signs, sign pages, this week, FAQ, coming-soon pages, 404).
-- `assets/`: shared styles, scripts and sign profiles. Compatibility content lives in `assets/compat-data.js` (sign pairings plus the six spice pairings).
+- `assets/`: shared styles, scripts and sign profiles. Compatibility content lives in `assets/compat-data.js` (all 78 sign pairings plus the ten spice pairings, including Neurotypical). Rising and Moon profiles for the Big Three page live in `assets/big3-data.js`.
 - `weeks/`: one JSON file per forecast week, named by its Friday start date, and `index.json` listing them. The site shows the latest week that has started.
 - `social/template.html`: social graphic templates in the site's style.
 - `graphics/`: compressed light-mode graphics behind the site's Save buttons (dark versions are made in the browser).
