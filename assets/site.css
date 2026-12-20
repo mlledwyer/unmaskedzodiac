@@ -348,33 +348,32 @@ main>.sh:first-child{border-top:0}
   .b-go .btn{width:100%}
 }
 
-/* Birth sky dialog: always a night sky, whatever the site theme */
-.sky{--bg:#000;--ink:#fff;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:#fff;overflow:auto}
-.sky::backdrop{background:#000}
+/* Birth sky dialog: the sky is always night, the frame follows the site theme */
+.sky{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink);overflow:auto}
+.sky::backdrop{background:var(--bg)}
 html.sky-open{overflow:hidden}
-.sky-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--pad);border-bottom:var(--rule) solid #fff;background:#000}
-.sky-top h2{margin:0;font-size:clamp(20px,2.4vw,32px)}
+.sky-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;padding:10px var(--pad);border-bottom:var(--rule) solid var(--ink);background:var(--bg)}
+.sky-top h2{margin:0;font-size:clamp(20px,2.4vw,34px)}
+.sky-top h2:focus{outline:none}
 .sky-acts{display:flex;gap:10px}
-.sky .btn{background:#000;color:#fff;border-color:#fff}
-.sky .btn:hover{background:#fff;color:#000}
-.sky-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,380px);min-height:calc(100% - 70px)}
-.sky-chart{display:flex;align-items:center;justify-content:center;padding:12px;height:calc(100vh - 70px);height:calc(100dvh - 70px)}
+.sky-acts .btn i{font-style:normal}
+.sky-body{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,32vw,620px);min-height:calc(100% - 72px)}
+.sky-chart{display:flex;align-items:center;justify-content:center;padding:clamp(12px,2vw,32px);background:#000;height:calc(100vh - 72px);height:calc(100dvh - 72px)}
 .sky-chart canvas{display:block}
-.sky-side{border-left:var(--rule) solid #fff;padding:24px clamp(16px,2vw,28px);overflow:auto;max-height:calc(100dvh - 70px)}
-.sky-side p{margin:0 0 14px}
-.sky-lead{font:400 clamp(20px,1.9vw,26px)/1.2 "Archivo Black",Impact,sans-serif;text-transform:uppercase}
-.sky-keys{margin:0 0 16px;padding:0;list-style:none}
-.sky-keys li{padding:10px 0;border-top:1px solid rgba(255,255,255,.35)}
-.sky-how,.sky-note{font-size:14px;opacity:.85}
-.sky-note{border:1px solid rgba(255,255,255,.5);padding:12px 14px}
+.sky-side{border-left:var(--rule) solid var(--ink);padding:clamp(22px,2.4vw,44px) clamp(18px,2.4vw,44px);overflow:auto;max-height:calc(100dvh - 72px);font-size:clamp(15px,1.05vw,18px)}
+.sky-side p{margin:0 0 16px}
+.sky-lead{font:400 clamp(22px,2.1vw,38px)/1.12 "Archivo Black",Impact,sans-serif;text-transform:uppercase}
+.sky-keys{margin:0 0 18px;padding:0;list-style:none;border-top:var(--rule) solid var(--ink)}
+.sky-keys li{padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 35%,var(--bg))}
+.sky-how,.sky-note{font-size:.9em}
+.sky-note{border:var(--rule) solid var(--ink);padding:14px 16px}
+.sky-credit{font-size:12px;opacity:.65;margin-top:22px}
 @media(max-width:900px){
   .sky-body{grid-template-columns:minmax(0,1fr)}
   .sky-chart{height:auto;aspect-ratio:1/1;padding:8px}
-  .sky-side{border-left:0;border-top:var(--rule) solid #fff;max-height:none}
+  .sky-side{border-left:0;border-top:var(--rule) solid var(--ink);max-height:none}
 }
-.sky-acts .btn i{font-style:normal}
-@media(max-width:520px){.sky-top{padding:10px 14px}.sky-acts{gap:8px}.sky-acts .btn{padding:0 12px;min-height:42px;font-size:13px}.sky-acts .btn i{display:none}.sky-top h2{font-size:17px;white-space:nowrap}}
+@media(max-width:520px){.sky-top{padding:10px 14px;min-height:64px}.sky-acts{gap:8px}.sky-acts .btn{padding:0 12px;min-height:42px;font-size:13px}.sky-acts .btn i{display:none}.sky-top h2{font-size:17px;white-space:nowrap}}
 #b-list li::before{content:none;display:none}
 #b-list li{padding-left:12px;margin:0}
 .card .b-msg{max-width:none;margin:0}
-.sky-credit{font-size:12px;opacity:.6;margin-top:18px}

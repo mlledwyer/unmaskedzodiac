@@ -174,7 +174,7 @@ function draw(x, m, cx, cy, R){
 /* ---------- Dialog ---------- */
 function build(){
   dlg = document.createElement("dialog"); dlg.className = "sky"; dlg.setAttribute("aria-labelledby", "sky-h");
-  dlg.innerHTML = '<div class="sky-top"><h2 id="sky-h">Your birth sky</h2><div class="sky-acts"><button class="btn" id="sky-save"><span>Save<i> as Story</i></span></button><button class="btn" id="sky-close"><span>Close</span></button></div></div><div class="sky-body"><div class="sky-chart" id="sky-wrap"><canvas id="sky-cv" role="img"></canvas></div><aside class="sky-side" id="sky-side"></aside></div>';
+  dlg.innerHTML = '<div class="sky-top"><h2 id="sky-h" tabindex="-1">Your birth sky</h2><div class="sky-acts"><button class="btn" id="sky-save"><span>Save<i> as Story</i></span></button><button class="btn" id="sky-close"><span>Close</span></button></div></div><div class="sky-body"><div class="sky-chart" id="sky-wrap"><canvas id="sky-cv" role="img"></canvas></div><aside class="sky-side" id="sky-side"></aside></div>';
   document.body.appendChild(dlg);
   cv = dlg.querySelector("#sky-cv"); side = dlg.querySelector("#sky-side");
   dlg.querySelector("#sky-close").addEventListener("click", () => dlg.close());
@@ -183,8 +183,9 @@ function build(){
   window.addEventListener("resize", () => {if(dlg.open) paint()});
 }
 function paint(){
-  const wrap = dlg.querySelector("#sky-wrap"), box = wrap.getBoundingClientRect();
-  const size = Math.max(260, Math.floor(Math.min(box.width, box.height || box.width)));
+  const wrap = dlg.querySelector("#sky-wrap"), cs = getComputedStyle(wrap);
+  const iw = wrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), ih = wrap.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  const size = Math.max(240, Math.floor(Math.min(iw, ih > 0 ? ih : iw)));
   const dpr = Math.min(window.devicePixelRatio || 1, 3);
   cv.style.width = cv.style.height = size+"px"; cv.width = cv.height = Math.round(size * dpr);
   const x = cv.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, size, size);
@@ -222,6 +223,7 @@ async function open(calc){
   lastFocus = document.activeElement;
   await fonts();
   dlg.showModal(); document.documentElement.classList.add("sky-open");
+  dlg.querySelector("#sky-h").focus();
   paint();
 }
 
@@ -231,26 +233,47 @@ async function save(){
   btn.disabled = true; lab.textContent = "Preparing...";
   try{
     await fonts();
+    const dark = window.NDZ && window.NDZ.isDark ? window.NDZ.isDark() : false;
+    const BG = dark ? "#000" : "#fff", INK = dark ? "#fff" : "#000";
     const c = document.createElement("canvas"); c.width = 1080; c.height = 1920;
-    const x = c.getContext("2d"), m = model;
-    x.fillStyle = "#000"; x.fillRect(0, 0, 1080, 1920);
-    x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "alphabetic";
-    x.font = "92px "+F.head; x.fillText("MY BIRTH SKY", 540, 210);
-    const parts = [];
-    if(m.sky.asc) parts.push(C.SIGNS[C.signOf(m.sky.asc.lon)]+" Rising");
-    parts.push(C.SIGNS[C.signOf(m.sky.sunLon)]+" Sun", C.SIGNS[C.signOf(m.sky.moonLon)]+" Moon");
-    let fs = 34, sub = parts.join("  \u00b7  ").toUpperCase();
-    do{x.font = "500 "+fs+"px "+F.mono; fs -= 2}while(x.measureText(sub).width > 980 && fs > 18);
-    x.fillText(sub, 540, 290);
-    draw(x, m, 540, 880, 500);
+    const x = c.getContext("2d"), m = model, L = 56, RW = 6;
+    x.fillStyle = BG; x.fillRect(0, 0, 1080, 1920);
+    /* top bar, like the other graphics */
+    x.fillStyle = INK; x.fillRect(0, 0, 1080, 96);
+    x.fillStyle = BG; x.textBaseline = "middle"; x.font = "500 26px "+F.mono;
+    x.textAlign = "left"; x.fillText("THE UNMASKED ZODIAC", L, 49); x.textAlign = "right"; x.fillText("BIRTH SKY", 1080 - L, 49);
+    /* title */
+    x.fillStyle = INK; x.textAlign = "left"; x.textBaseline = "alphabetic"; x.font = "118px "+F.head; x.fillText("MY BIRTH SKY", L - 4, 250);
+    /* Big Three row, boxed like the spice row */
+    const cells = [["RISING", m.sky.asc ? C.SIGNS[C.signOf(m.sky.asc.lon)] : "Unknown"], ["SUN", C.SIGNS[C.signOf(m.sky.sunLon)]], ["MOON", C.SIGNS[C.signOf(m.sky.moonLon)]]];
+    const rx = L - 2, ry = 296, rw = 1080 - 2 * rx, rh = 150, cw = (rw - RW * 4) / 3;
+    x.fillStyle = INK; x.fillRect(rx, ry, rw, rh);
+    let cfs = 44; x.font = cfs+"px "+F.head;
+    while(cells.some(([, v]) => x.measureText(v.toUpperCase()).width > cw - 52) && cfs > 24){cfs -= 2; x.font = cfs+"px "+F.head}
+    cells.forEach(([k, v], n) => {
+      const cx0 = rx + RW + n * (cw + RW);
+      x.fillStyle = BG; x.fillRect(cx0, ry + RW, cw, rh - 2 * RW);
+      x.fillStyle = INK; x.textAlign = "left";
+      x.font = "500 24px "+F.mono; x.fillText(k, cx0 + 26, ry + 58);
+      x.font = cfs+"px "+F.head;
+      x.fillText(v.toUpperCase(), cx0 + 26, ry + 116);
+    });
+    /* the sky, always night */
+    const sy = 486, ss = 1080 - 2 * rx;
+    x.fillStyle = "#000"; x.fillRect(rx, sy, ss, ss);
+    if(!dark){x.strokeStyle = INK; x.lineWidth = RW; x.strokeRect(rx + RW / 2, sy + RW / 2, ss - RW, ss - RW)}
+    draw(x, m, 540, sy + ss / 2, ss / 2 - 34);
+    /* the headline fact */
     const {lead, extra} = facts(m);
-    x.font = "40px "+F.sans; x.textAlign = "center";
-    const wrap = (t, y, lh) => {const w = t.split(" "); let line = ""; for(const word of w){const tr = line ? line+" "+word : word; if(x.measureText(tr).width > 900){x.fillText(line, 540, y); y += lh; line = word} else line = tr} if(line){x.fillText(line, 540, y); y += lh} return y};
-    let y = wrap(lead, 1510, 54);
-    if(extra){x.font = "32px "+F.sans; x.fillStyle = "rgba(255,255,255,.8)"; wrap(extra, y + 14, 44)}
-    x.fillStyle = "#fff"; x.font = "500 28px "+F.mono; x.fillText("UNMASKEDZODIAC.COM", 540, 1840);
+    const wrap = (t, y, lh, maxw) => {const w = t.split(" "); let line = ""; for(const word of w){const tr = line ? line+" "+word : word; if(x.measureText(tr).width > maxw){x.fillText(line, L, y); y += lh; line = word} else line = tr} if(line){x.fillText(line, L, y); y += lh} return y};
+    x.fillStyle = INK; x.textAlign = "left"; x.font = "48px "+F.head;
+    let y = wrap(lead.toUpperCase(), sy + ss + 84, 56, 968);
+    if(extra){x.font = "34px "+F.sans; wrap(extra, y + 10, 46, 968)}
+    /* footer */
+    x.font = "500 26px "+F.mono; x.textAlign = "left"; x.fillText("UNMASKEDZODIAC.COM", L, 1868);
+    x.textAlign = "right"; x.fillText("FOR FUN, NOT DIAGNOSIS", 1080 - L, 1868);
     const blob = await new Promise(r => c.toBlob(r, "image/png"));
-    const file = new File([blob], "my-birth-sky.png", {type:"image/png"});
+    const file = new File([blob], dark ? "my-birth-sky-dark.png" : "my-birth-sky.png", {type:"image/png"});
     if(matchMedia("(pointer:coarse)").matches && navigator.canShare && navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){}}
     else{const a = document.createElement("a"), u = URL.createObjectURL(file); a.href = u; a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000)}
     lab.innerHTML = old;
