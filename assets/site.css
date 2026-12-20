@@ -333,8 +333,8 @@ main>.sh:first-child{border-top:0}
 #b-list li:hover,#b-list li.on{background:var(--ink);color:var(--bg)}
 #b-list li.b-none{cursor:default;opacity:.7}
 #b-list li.b-none:hover{background:none;color:inherit}
-.b-skybtn{background:var(--ink);color:var(--bg)}
-.b-skybtn:hover{background:var(--bg);color:var(--ink)}
+.pnav .b-skybtn{background:var(--ink);color:var(--bg)}
+.pnav .b-skybtn:hover{background:var(--bg);color:var(--ink)}
 @media(max-width:900px){
   .b-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .b-f:nth-child(2){border-right:0}
