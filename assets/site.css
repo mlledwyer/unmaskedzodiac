@@ -229,6 +229,11 @@ main>.sh:first-child{border-top:0}
 .c-swap:hover{background:var(--bg);color:var(--ink)}
 .c-swap svg{width:20px;height:20px;flex:none}
 .c-out{padding:clamp(20px,3vw,40px)}
+.c-cell select.empty{color:color-mix(in srgb,var(--ink) 45%,var(--bg))}
+.c-cell:hover select.empty{color:var(--bg)}
+.c-empty{padding:clamp(12px,3vw,40px) 0;min-height:260px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.c-empty h2{font-size:clamp(30px,4.4vw,56px);line-height:1;margin:0 0 14px}
+.c-empty p{max-width:56ch;margin:0 0 22px;font-size:18px}
 .c-out h2{font-size:clamp(30px,4.4vw,56px);line-height:1;margin:10px 0 22px}
 .c-block{border-top:var(--rule) solid var(--ink);padding:16px 0 4px}
 .c-block h3{font-size:18px;margin-bottom:8px}

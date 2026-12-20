@@ -10,11 +10,12 @@ const an = w => /^[AEIOU]/i.test(w) ? "an" : "a";
 const els = {as:$("c-as"), al:$("c-al"), bs:$("c-bs"), bl:$("c-bl")};
 const out = $("c-out");
 
-for(const k of ["as","bs"]) els[k].innerHTML = S.map((s,i) => '<option value="'+i+'">'+s.n+'</option>').join("");
-for(const k of ["al","bl"]) els[k].innerHTML = LV.map(([v,n]) => '<option value="'+v+'">'+n+'</option>').join("");
+for(const k of ["as","bs"]) els[k].innerHTML = '<option value="">Sign</option>'+S.map((s,i) => '<option value="'+i+'">'+s.n+'</option>').join("");
+for(const k of ["al","bl"]) els[k].innerHTML = '<option value="">Level</option>'+LV.map(([v,n]) => '<option value="'+v+'">'+n+'</option>').join("");
+const EX = {a:{s:8, l:"audhd"}, b:{s:3, l:"adhd"}};
 
 /* Defaults: a shared link wins, then the visitor's own sign, then the starter pair */
-let a = {s:8, l:"audhd"}, b = {s:3, l:"adhd"};
+let a = {s:"", l:""}, b = {s:"", l:""};
 try{const v = JSON.parse(store.get("ndz") || "null"); if(v && v.c){a = {s:(v.s|0) % 12, l:LV[Math.min(2, v.l|0)][0]}}}catch(e){}
 function fromHash(){
   const m = decodeURIComponent(location.hash.slice(1)).match(/^([a-z]+)-(adhd|autism|audhd)\+([a-z]+)-(adhd|autism|audhd)$/);
@@ -31,9 +32,15 @@ const key = (x, y) => [x, y].sort().join("+");
 const P = t => '<p>'+t+'</p>';
 
 function render(scroll){
-  a = {s:+els.as.value, l:els.al.value}; b = {s:+els.bs.value, l:els.bl.value};
-  $("c-art1").textContent = an(LV.find(x => x[0] === a.l)[1]);
-  $("c-art2").textContent = an(LV.find(x => x[0] === b.l)[1]);
+  a = {s:els.as.value, l:els.al.value}; b = {s:els.bs.value, l:els.bl.value};
+  for(const k in els) els[k].classList.toggle("empty", els[k].value === "");
+  if(a.s === "" || a.l === "" || b.s === "" || b.l === ""){
+    out.innerHTML = '<div class="c-empty"><h2>Who\'s in this pairing?</h2><p>Choose a spice level and a sign for each of you. Your match shows up here as soon as all four are picked.</p><button class="btn" id="c-example">See an example</button></div>';
+    try{history.replaceState(null, "", location.pathname)}catch(e){}
+    document.title = "Compatibility \u00b7 The Unmasked Zodiac";
+    return;
+  }
+  a.s = +a.s; b.s = +b.s;
   const sa = S[a.s], sb = S[b.s];
   const who = x => ADJ[x.l]+" "+S[x.s].n;
   const sign = SIGN_PAIRS[key(slug(a.s), slug(b.s))];
@@ -59,7 +66,8 @@ function render(scroll){
   if(scroll && matchMedia("(max-width:820px)").matches) out.scrollIntoView({behavior:"smooth", block:"start"});
 }
 for(const k in els) els[k].addEventListener("change", () => render(true));
-$("c-swap").addEventListener("click", () => {[a, b] = [{s:+els.bs.value, l:els.bl.value}, {s:+els.as.value, l:els.al.value}]; setSelects(); render(false)});
+$("c-clear").addEventListener("click", () => {a = {s:"", l:""}; b = {s:"", l:""}; setSelects(); render(false); els.al.focus()});
+out.addEventListener("click", e => {if(e.target.closest("#c-example")){a = {...EX.a}; b = {...EX.b}; setSelects(); render(false)}});
 window.addEventListener("hashchange", () => {if(fromHash()){setSelects(); render(false)}});
 out.addEventListener("click", async e => {
   const btn = e.target.closest("#c-copy"); if(!btn) return;
