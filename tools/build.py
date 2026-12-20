@@ -56,8 +56,8 @@ def footer():
     a, b = (escape(x) for x in REVEAL)
     return f'''<footer class="foot">
 <div class="fcols">
-<div><h3>Explore</h3><ul><li><a href="/">Home</a></li><li><a href="/signs/">Signs</a></li><li><a href="/week/">This week</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
-<div><h3>Coming soon</h3><ul><li><a href="/compatibility/">Compatibility</a></li><li><a href="/shop/">Shop</a></li><li>Rising and moon signs</li></ul></div>
+<div><h3>Explore</h3><ul><li><a href="/">Home</a></li><li><a href="/signs/">Signs</a></li><li><a href="/week/">This week</a></li><li><a href="/compatibility/">Compatibility</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
+<div><h3>Coming soon</h3><ul><li><a href="/shop/">Shop</a></li><li>Rising and moon signs</li></ul></div>
 <div><h3>Follow</h3><ul><li><a href="{INSTAGRAM}">Instagram</a></li><li><a href="#newsletter">Weekly email</a></li></ul></div>
 <div><h3>Fine print</h3><p style="margin:0;font-size:14px">Made for fun, not diagnosis. Neurodivergence shows up differently in every person, and so do the stars.</p></div>
 <div class="news"><h3>Your week, every Friday</h3><p>Get the new forecast for your sign in your inbox. One email a week, nothing else.</p><form id="newsletter" data-user="{escape(BUTTONDOWN_USER)}"><label class="sr" for="nl-email">Email address</label><input id="nl-email" type="email" name="email" placeholder="Your email" required autocomplete="email"><button type="submit">Sign up</button></form><small></small></div>
@@ -68,13 +68,13 @@ def footer():
 </footer>'''
 
 
-def page(path, title, desc, active, body, *, data_page="", data_sign=None, og_image="", zodiac=False, extra_head=""):
+def page(path, title, desc, active, body, *, data_page="", data_sign=None, og_image="", zodiac=False, extra_head="", js=()):
     attrs = f' data-page="{data_page}"' if data_page else ""
     if data_sign is not None:
         attrs += f' data-sign="{data_sign}"'
     url = SITE + path
     og = f'<meta property="og:image" content="{SITE}{og_image}">' if og_image else ""
-    scripts = '<script src="/assets/site.js"></script>' + ('<script src="/assets/signs.js"></script><script src="/assets/zodiac.js"></script>' if zodiac else "")
+    scripts = '<script src="/assets/site.js"></script>' + ('<script src="/assets/signs.js"></script><script src="/assets/zodiac.js"></script>' if zodiac else "") + "".join(f'<script src="{j}"></script>' for j in js)
     html = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -128,7 +128,7 @@ home = f'''<section class="hero pad band"><h1>A neurodivergent take on the stars
 {MARQUEE}
 <section id="start">{sh("Your sign today", "Pick your sign and spice level once. The site remembers them on this device.")}
 <div class="pad band"><div id="picker">{SPICE}<div class="pickwrap"><div class="grid pick" id="pickgrid"></div></div></div><div id="today" class="today" hidden></div></div></section>
-<section class="inv panel pad band"><p class="mono">Coming soon</p><h2>Compatibility, unmasked.</h2><p>Pick two signs and two spice levels and see where you click, where you clash, and one tiny tip for each of you.</p><a class="btn" href="/compatibility/">Learn more</a></section>
+<section class="inv panel pad band"><p class="mono">New</p><h2>Compatibility, unmasked.</h2><p>Your stars set the scene. Your spice levels change the plot. Pick two signs and two spice levels and see where you click, where you clash, and one tiny tip for each of you.</p><a class="btn" href="/compatibility/">Try it</a></section>
 <section>{GRID}</section>
 <section>{sh("Questions", "The short version: it's for fun, not diagnosis.")}{faq_html(FAQ[:3])}<div class="pad band" style="padding-top:24px"><a class="btn" href="/faq/">All questions</a></div></section>
 <script>if(location.hash==="#this-week")location.replace("/week/")</script>'''
@@ -160,7 +160,12 @@ page("/faq/", "FAQ \u00b7 The Unmasked Zodiac", "Questions about The Unmasked Zo
 def soon(h, p):
     return f'''<section class="inv panel pad band soon"><p class="mono">Coming soon</p><h1>{h}</h1><p>{p}</p><div class="pnav" style="justify-content:flex-start"><a class="btn" href="#newsletter">Get the weekly email</a><a class="btn" href="/signs/">Explore the signs</a></div></section>'''
 
-page("/compatibility/", "Compatibility (coming soon) \u00b7 The Unmasked Zodiac", "Neurodivergent zodiac compatibility is coming soon.", "compat", soon("Compatibility, unmasked.", "Pick two signs and two spice levels and see where you click, where you clash, and one tiny tip for each of you. It's on its way."), data_page="soon")
+def sel(i, label):
+    return f'<label class="sr" for="{i}">{label}</label><select id="{i}"></select>'
+compat = f'''{sh("Compatibility", "Your stars set the scene. Your spice levels change the plot.", tag="h1")}
+<section class="pad band c-pick"><p class="c-sentence">I'm <span id="c-art1">an</span> {sel("c-al", "Your spice level")} {sel("c-as", "Your sign")} <span class="c-and">and they're <span id="c-art2">an</span></span> {sel("c-bl", "Their spice level")} {sel("c-bs", "Their sign")} <button class="c-swap" id="c-swap" aria-label="Swap the two people"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h13l-4-4M17 13H4l4 4" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>Swap</span></button></p>
+<article class="card c-out" id="c-out" aria-live="polite"></article></section>'''
+page("/compatibility/", "Compatibility \u00b7 The Unmasked Zodiac", "Neurodivergent zodiac compatibility: pick two signs and two spice levels, ADHD, Autism or AuDHD, and see where you click, where you clash, and a tiny tip for each of you. For fun, not diagnosis.", "compat", compat, data_page="compat", js=("/assets/signs.js", "/assets/compat-data.js", "/assets/compat.js"))
 page("/shop/", "Shop (coming soon) \u00b7 The Unmasked Zodiac", "The Unmasked Zodiac shop is coming soon.", "shop", soon("The shop is coming.", "Things for your sign and your spice level. Sign up for the weekly email to hear first."), data_page="soon")
 
 page("/404.html", "Page not found \u00b7 The Unmasked Zodiac", "That page doesn't exist.", "", '''<section class="inv panel pad band soon"><p class="mono">404</p><h1>This page wandered off.</h1><p>It happens to the best of us. Try one of these instead.</p><div class="pnav" style="justify-content:flex-start"><a class="btn" href="/">Home</a><a class="btn" href="/signs/">Signs</a><a class="btn" href="/week/">This week</a></div></section>''', data_page="soon")

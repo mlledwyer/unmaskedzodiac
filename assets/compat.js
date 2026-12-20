@@ -1,0 +1,71 @@
+/* Compatibility page: a sentence of four dropdowns, result shown instantly below.
+   Needs assets/signs.js (S), assets/compat-data.js and assets/site.js (NDZ). */
+{
+const {store} = window.NDZ;
+const $ = id => document.getElementById(id);
+const LV = [["adhd","ADHD"],["autism","Autistic"],["audhd","AuDHD"]];
+const ADJ = {adhd:"ADHD", autism:"Autistic", audhd:"AuDHD"};
+const slug = i => S[i].n.toLowerCase();
+const an = w => /^[AEIOU]/i.test(w) ? "an" : "a";
+const els = {as:$("c-as"), al:$("c-al"), bs:$("c-bs"), bl:$("c-bl")};
+const out = $("c-out");
+
+for(const k of ["as","bs"]) els[k].innerHTML = S.map((s,i) => '<option value="'+i+'">'+s.n+'</option>').join("");
+for(const k of ["al","bl"]) els[k].innerHTML = LV.map(([v,n]) => '<option value="'+v+'">'+n+'</option>').join("");
+
+/* Defaults: a shared link wins, then the visitor's own sign, then the starter pair */
+let a = {s:8, l:"audhd"}, b = {s:3, l:"adhd"};
+try{const v = JSON.parse(store.get("ndz") || "null"); if(v && v.c){a = {s:(v.s|0) % 12, l:LV[Math.min(2, v.l|0)][0]}}}catch(e){}
+function fromHash(){
+  const m = decodeURIComponent(location.hash.slice(1)).match(/^([a-z]+)-(adhd|autism|audhd)\+([a-z]+)-(adhd|autism|audhd)$/);
+  if(!m) return false;
+  const ia = S.findIndex(x => x.n.toLowerCase() === m[1]), ib = S.findIndex(x => x.n.toLowerCase() === m[3]);
+  if(ia < 0 || ib < 0) return false;
+  a = {s:ia, l:m[2]}; b = {s:ib, l:m[4]}; return true;
+}
+fromHash();
+function setSelects(){els.as.value = a.s; els.al.value = a.l; els.bs.value = b.s; els.bl.value = b.l}
+setSelects();
+
+const key = (x, y) => [x, y].sort().join("+");
+const P = t => '<p>'+t+'</p>';
+
+function render(scroll){
+  a = {s:+els.as.value, l:els.al.value}; b = {s:+els.bs.value, l:els.bl.value};
+  $("c-art1").textContent = an(LV.find(x => x[0] === a.l)[1]);
+  $("c-art2").textContent = an(LV.find(x => x[0] === b.l)[1]);
+  const sa = S[a.s], sb = S[b.s];
+  const who = x => ADJ[x.l]+" "+S[x.s].n;
+  const sign = SIGN_PAIRS[key(slug(a.s), slug(b.s))];
+  const spice = SPICE_PAIRS[key(a.l, b.l)];
+  let h = '<div class="mono">'+who(a)+' + '+who(b)+'</div>';
+  if(sign){
+    h += '<h2>'+sign.name+'</h2>';
+    h += '<div class="c-block"><h3>The classic take</h3>'+P(sign.classic)+'</div>';
+    h += '<div class="c-two"><div class="c-block"><h3>Where you click</h3>'+P(sign.click)+'</div><div class="c-block"><h3>Where you clash</h3>'+P(sign.clash)+'</div></div>';
+  } else {
+    h += '<h2>'+sa.n+' + '+sb.n+'</h2><div class="c-block c-soon"><h3>The classic take</h3>'+P('We\'re still writing the '+sa.n+' and '+sb.n+' pairing. The spice side is ready below.')+'</div>';
+  }
+  h += '<div class="c-block c-spice"><h3>The unmasked take: '+spice.name+'</h3>'+P(spice.share)+'</div>';
+  const t = spice.tips;
+  h += '<div class="c-block"><h3>Tiny tips</h3>';
+  if(t.both) h += '<p><b>For both of you:</b> '+t.both+'</p>';
+  else h += '<p><b>For the '+who(a)+':</b> '+t[a.l]+'</p><p><b>For the '+who(b)+':</b> '+t[b.l]+'</p>';
+  h += '</div><div class="pnav" style="justify-content:flex-start"><button class="dl" id="c-copy"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2h8v8H6zM2 6h4M2 6v8h8v-4" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copy link to this pairing</span></button></div>';
+  out.innerHTML = h;
+  const hash = "#"+slug(a.s)+"-"+a.l+"+"+slug(b.s)+"-"+b.l;
+  try{history.replaceState(null, "", hash)}catch(e){}
+  document.title = who(a)+" + "+who(b)+" \u00b7 Compatibility \u00b7 The Unmasked Zodiac";
+  if(scroll && matchMedia("(max-width:820px)").matches) out.scrollIntoView({behavior:"smooth", block:"start"});
+}
+for(const k in els) els[k].addEventListener("change", () => render(true));
+$("c-swap").addEventListener("click", () => {[a, b] = [{s:+els.bs.value, l:els.bl.value}, {s:+els.as.value, l:els.al.value}]; setSelects(); render(false)});
+window.addEventListener("hashchange", () => {if(fromHash()){setSelects(); render(false)}});
+out.addEventListener("click", async e => {
+  const btn = e.target.closest("#c-copy"); if(!btn) return;
+  const lab = btn.querySelector("span"), old = lab.textContent;
+  try{await navigator.clipboard.writeText(location.href); lab.textContent = "Link copied"}catch(err){lab.textContent = "Copy the address bar link"}
+  setTimeout(() => {lab.textContent = old}, 2200);
+});
+render(false);
+}
