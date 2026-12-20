@@ -5,6 +5,7 @@
    SPICE_PAIRS: keyed by the two spice levels in alphabetical order ("adhd", "audhd", "autism").
      name, share: how the two brains share space.
      tips: one tiny tip per level; same-level pairs use "both".
+   Compatibility also offers "neurotypical" (sorts last), so a partner, friend or family member can be included.
    No em dashes. Kind, specific, never shaming, never clinical advice. */
 const SIGN_PAIRS = {
 "cancer+sagittarius": {
@@ -45,5 +46,25 @@ const SPICE_PAIRS = {
   name: "Quiet Understanding",
   share: "Two autistic people often share a relief: no small talk, no hidden meanings, no explaining why the tag on a shirt matters. The challenge is that two different routines and two different sets of sensory needs can collide, and neither of you may want to bend first. Say what you need directly. You'll both appreciate it.",
   tips: {both: "Write down your non-negotiables and compare them, so nothing has to be guessed."}
+},
+"adhd+neurotypical": {
+  name: "The Spark and the Steady Clock",
+  share: "The neurotypical partner often brings a natural sense of time and follow-through, and the ADHD partner brings energy, ideas and spontaneity. Friction shows up when forgetfulness or lateness gets read as not caring. It isn't. Naming how ADHD works out loud turns a lot of hurt feelings into shared problem-solving.",
+  tips: {adhd: "Tell them what helps you remember, so they're not guessing.", neurotypical: "Treat a missed detail as a brain thing, not a heart thing."}
+},
+"audhd+neurotypical": {
+  name: "Building Your Own Language",
+  share: "The AuDHD partner lives with a constant pull between craving new things and needing the same things, and from the outside that can be hard to see. Moments that seem small, like a changed plan or a loud restaurant, can cost the AuDHD partner a lot. When the neurotypical partner asks instead of assuming, and the AuDHD partner explains what's happening inside, you build a language that's just yours.",
+  tips: {audhd: "Once you've recovered, tell them what a hard moment felt like from the inside.", neurotypical: "When plans change, ask what would make it easier instead of assuming it's fine."}
+},
+"autism+neurotypical": {
+  name: "Say What You Mean",
+  share: "The autistic partner values directness, routine and honesty, while the neurotypical partner may communicate through hints, tone and small talk. Neither way is wrong, but they can miss each other completely. Agree that clear words win: say the actual thing, and trust that it was meant kindly.",
+  tips: {autism: "Let them know you'd rather be told directly than hinted at.", neurotypical: "Say the actual request instead of hinting at it."}
+},
+"neurotypical+neurotypical": {
+  name: "The Control Group",
+  share: "Two neurotypical partners on a neurodivergent site? Welcome. You probably share similar rhythms around time, plans and social energy, so your sign pairing is doing most of the work here.",
+  tips: {both: "Ask each other what drains you and what recharges you. The answers may surprise you."}
 }
 };

@@ -3,8 +3,8 @@
 {
 const {store} = window.NDZ;
 const $ = id => document.getElementById(id);
-const LV = [["adhd","ADHD"],["autism","Autistic"],["audhd","AuDHD"]];
-const ADJ = {adhd:"ADHD", autism:"Autistic", audhd:"AuDHD"};
+const LV = [["adhd","ADHD"],["autism","Autistic"],["audhd","AuDHD"],["neurotypical","Neurotypical"]];
+const ADJ = {adhd:"ADHD", autism:"Autistic", audhd:"AuDHD", neurotypical:"Neurotypical"};
 const slug = i => S[i].n.toLowerCase();
 const an = w => /^[AEIOU]/i.test(w) ? "an" : "a";
 const els = {as:$("c-as"), al:$("c-al"), bs:$("c-bs"), bl:$("c-bl")};
@@ -18,7 +18,7 @@ const EX = {a:{s:8, l:"audhd"}, b:{s:3, l:"adhd"}};
 let a = {s:"", l:""}, b = {s:"", l:""};
 try{const v = JSON.parse(store.get("ndz") || "null"); if(v && v.c){a = {s:(v.s|0) % 12, l:LV[Math.min(2, v.l|0)][0]}}}catch(e){}
 function fromHash(){
-  const m = decodeURIComponent(location.hash.slice(1)).match(/^([a-z]+)-(adhd|autism|audhd)\+([a-z]+)-(adhd|autism|audhd)$/);
+  const m = decodeURIComponent(location.hash.slice(1)).match(/^([a-z]+)-(adhd|autism|audhd|neurotypical)\+([a-z]+)-(adhd|autism|audhd|neurotypical)$/);
   if(!m) return false;
   const ia = S.findIndex(x => x.n.toLowerCase() === m[1]), ib = S.findIndex(x => x.n.toLowerCase() === m[3]);
   if(ia < 0 || ib < 0) return false;
@@ -34,6 +34,8 @@ const P = t => '<p>'+t+'</p>';
 function render(scroll){
   a = {s:els.as.value, l:els.al.value}; b = {s:els.bs.value, l:els.bl.value};
   for(const k in els) els[k].classList.toggle("empty", els[k].value === "");
+  const lab = l => (LV.find(x => x[0] === l) || [,"AuDHD"])[1];
+  $("c-art1").textContent = an(lab(a.l)); $("c-art2").textContent = an(lab(b.l));
   if(a.s === "" || a.l === "" || b.s === "" || b.l === ""){
     out.innerHTML = '<div class="c-empty"><h2>Who\'s in this pairing?</h2><p>Choose a spice level and a sign for each of you. Your match shows up here as soon as all four are picked.</p><button class="btn" id="c-example">See an example</button></div>';
     try{history.replaceState(null, "", location.pathname)}catch(e){}
