@@ -1,4 +1,4 @@
-/* Big Three page: pick a spice level, Sun, Rising and Moon. Each part shows as soon
+/* Big Three page: pick a spice level, Sun, Moon and Rising. Each part shows as soon
    as its sign is chosen. Needs assets/signs.js (S), assets/big3-data.js and assets/site.js (NDZ). */
 {
 const {store} = window.NDZ;
@@ -45,19 +45,19 @@ function render(user){
   if(user) save();
   const any = st.s !== "" || st.r !== "" || st.m !== "";
   if(st.l === "" || !any){
-    out.innerHTML = '<div class="c-empty"><h2>The mask, the core and what\'s underneath.</h2><p>Choose your spice level, then any signs you know. Your Sun is your core self. Your Rising is the mask people see first. Your Moon is what\'s underneath. Don\'t know your Rising or Moon? Pick what you have, and the rest can wait.</p><button class="btn" id="b-example">See an example</button></div>';
+    out.innerHTML = '<div class="c-empty"><h2>The core, what\'s underneath and the mask.</h2><p>Choose your spice level, then any signs you know. Your Sun is your core self. Your Moon is what\'s underneath. Your Rising is the mask people see first. Don\'t know your Moon or Rising? Pick what you have, and the rest can wait.</p><button class="btn" id="b-example">See an example</button></div>';
     try{history.replaceState(null, "", location.pathname)}catch(e){}
     document.title = "Your Big Three \u00b7 The Unmasked Zodiac";
     return;
   }
   const lv = LV.find(x => x[0] === st.l), k = lv[2];
   const parts = [], bits = [lv[1]];
-  if(st.r !== ""){parts.push(part("Rising", "The mask", S[st.r].n+" Rising", RISING[slug(st.r)][k])); bits.push(S[st.r].n+" Rising")}
-  else parts.push(hole("Rising", "The mask", "Rising"));
   if(st.s !== ""){parts.push(part("Sun", "The core", S[st.s].n+" Sun", S[st.s][k], '<a class="b-more" href="/signs/'+slug(st.s)+'/">Full '+S[st.s].n+' profile</a>')); bits.push(S[st.s].n+" Sun")}
   else parts.push(hole("Sun", "The core", "Sun"));
   if(st.m !== ""){parts.push(part("Moon", "What's underneath", S[st.m].n+" Moon", MOON[slug(st.m)][k])); bits.push(S[st.m].n+" Moon")}
   else parts.push(hole("Moon", "What's underneath", "Moon"));
+  if(st.r !== ""){parts.push(part("Rising", "The mask", S[st.r].n+" Rising", RISING[slug(st.r)][k])); bits.push(S[st.r].n+" Rising")}
+  else parts.push(hole("Rising", "The mask", "Rising"));
   let h = '<div class="mono">'+esc(bits.join(" \u00b7 "))+'</div>';
   if(st.r !== "" && st.m !== "") h += '<h2 class="b-gap">People meet <span>'+esc(RISING[slug(st.r)][k][0])+'</span>. Underneath lives <span>'+esc(MOON[slug(st.m)][k][0])+'</span>.</h2>';
   else h += '<h2 class="b-gap">Your Big Three, so far.</h2>';
@@ -133,7 +133,7 @@ form.addEventListener("submit", async e => {
   els.s.value = r.sun; els.r.value = calc.rising; els.m.value = calc.moon;
   const N = i => S[i].n;
   let t;
-  if(r.known) t = "Your Big Three: "+(r.rising == null ? "no Rising (that far north or south, the zodiac can skip the horizon)" : N(r.rising)+" Rising")+", "+N(r.sun)+" Sun, "+N(r.moon)+" Moon.";
+  if(r.known) t = "Your Big Three: "+N(r.sun)+" Sun, "+N(r.moon)+" Moon, "+(r.rising == null ? "and no Rising (that far north or south, the zodiac can skip the horizon)." : N(r.rising)+" Rising.");
   else{
     t = "Your Big Three so far: "+N(r.sun)+" Sun"+(r.sunAlt.length > 1 ? " (the Sun changed signs that day, so it could be "+N(r.sunAlt[1])+")" : "");
     t += r.moon != null ? ", "+N(r.moon)+" Moon." : ". Your Moon changed signs that day: it was in "+N(r.moonAlt[0])+" or "+N(r.moonAlt[1])+". A birth time would settle it.";

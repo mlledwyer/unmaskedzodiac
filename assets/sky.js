@@ -201,9 +201,10 @@ function sideHTML(m){
   const sunSign = C.SIGNS[C.signOf(m.sky.sunLon)], moonSign = C.SIGNS[C.signOf(m.sky.moonLon)];
   let h = '<p class="mono">'+esc(when)+' \u00b7 '+esc(placeName)+'</p><p class="sky-lead">'+esc(lead)+'</p>'+(extra ? '<p>'+esc(extra)+'</p>' : '');
   h += '<ul class="sky-keys">';
-  if(rise) h += '<li><b>'+rise+' Rising.</b> The part of the zodiac coming up over the eastern horizon. It\'s marked with the solid arrow on the edge.</li>';
   h += '<li><b>'+sunSign+' Sun.</b> The Sun was '+esc(where(m.sky.sun))+'.</li>';
-  h += '<li><b>'+moonSign+' Moon.</b> The Moon was '+esc(where(m.sky.moon))+'.</li></ul>';
+  h += '<li><b>'+moonSign+' Moon.</b> The Moon was '+esc(where(m.sky.moon))+'.</li>';
+  if(rise) h += '<li><b>'+rise+' Rising.</b> The part of the zodiac coming up over the eastern horizon. It\'s marked with the solid arrow on the edge.</li>';
+  h += '</ul>';
   h += '<p class="sky-how">How to read it: this is the whole sky, as if you were lying on your back. The edge is the horizon and the center is straight overhead. North is at the top and east is on the left. The dashed line is the Sun\'s path, where the zodiac signs sit.'+(m.sky.sun.alt > 0 ? ' The stars are drawn even though it was daytime, as if the sky were dark.' : '')+'</p>';
   if(m.sky.sun.con && m.sky.sun.con !== conOf(sunSign)){
     h += '<p class="sky-note"><b>Why does it say '+esc(m.sky.sun.con)+'?</b> Astrology\'s signs are tied to the seasons. The constellations behind them have slowly drifted about 24\u00b0 over the last 2,000 years, so on your birthday the Sun sat in front of '+esc(m.sky.sun.con)+', even though your sign is '+sunSign+'. Both are true: your sign comes from the season, and the constellation comes from the stars behind the Sun.</p>';
@@ -218,8 +219,8 @@ async function open(calc){
   if(!dlg) build();
   model = makeModel(calc);
   side.innerHTML = sideHTML(model);
-  const rise = model.sky.asc ? C.SIGNS[C.signOf(model.sky.asc.lon)]+" Rising, " : "";
-  cv.setAttribute("aria-label", "Sky chart for your birth: "+rise+facts(model).lead);
+  const rise = model.sky.asc ? ", "+C.SIGNS[C.signOf(model.sky.asc.lon)]+" Rising" : "";
+  cv.setAttribute("aria-label", "Sky chart for your birth: "+C.SIGNS[C.signOf(model.sky.sunLon)]+" Sun, "+C.SIGNS[C.signOf(model.sky.moonLon)]+" Moon"+rise+". "+facts(model).lead);
   lastFocus = document.activeElement;
   await fonts();
   dlg.showModal(); document.documentElement.classList.add("sky-open");
@@ -245,7 +246,7 @@ async function save(){
     /* title */
     x.fillStyle = INK; x.textAlign = "left"; x.textBaseline = "alphabetic"; x.font = "118px "+F.head; x.fillText("MY BIRTH SKY", L - 4, 250);
     /* Big Three row, boxed like the spice row */
-    const cells = [["RISING", m.sky.asc ? C.SIGNS[C.signOf(m.sky.asc.lon)] : "Unknown"], ["SUN", C.SIGNS[C.signOf(m.sky.sunLon)]], ["MOON", C.SIGNS[C.signOf(m.sky.moonLon)]]];
+    const cells = [["SUN", C.SIGNS[C.signOf(m.sky.sunLon)]], ["MOON", C.SIGNS[C.signOf(m.sky.moonLon)]], ["RISING", m.sky.asc ? C.SIGNS[C.signOf(m.sky.asc.lon)] : "Unknown"]];
     const rx = L - 2, ry = 296, rw = 1080 - 2 * rx, rh = 150, cw = (rw - RW * 4) / 3;
     x.fillStyle = INK; x.fillRect(rx, ry, rw, rh);
     let cfs = 44; x.font = cfs+"px "+F.head;
