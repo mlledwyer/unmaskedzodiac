@@ -28,6 +28,7 @@ The run never posts to social media and never announces dates or launches on Sha
 - **No em dashes anywhere.** Use commas, colons, periods or parentheses.
 - Plain words. No "delve", "journey", "unlock", "embrace", "navigate", "energy is shifting" filler.
 - Second person ("you"). Present or near-future tense.
+- **Affirm, never ask people to disclose.** Never ask anyone to comment, share or tag their spice level (ADHD, Autism, AuDHD) or neurotype. Light questions are fine; the goal is for people to feel seen and loved without having to be vulnerable to take part.
 
 ## Each day, for each sign
 

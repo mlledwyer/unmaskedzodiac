@@ -4,7 +4,7 @@ Usage:
   python3 tools/render.py week 2026-12-18 [--signs sagittarius,aries] [--dark]
       -> out/2026-12-18/<sign>-week.png and <sign>-story-<n>.png for each sign in that week's data
   python3 tools/render.py profiles [--signs ...] [--dark]
-      -> out/profiles/<sign>-1-cover.png ... <sign>-5-prompt.png (evergreen carousels)
+      -> out/profiles/<sign>-1-cover.png ... <sign>-4-audhd.png (evergreen carousels)
 
 Add --site to write compressed light-mode files into graphics/ for the website's
 download buttons (graphics/profiles/ and graphics/weeks/<date>/). The site makes
@@ -78,7 +78,6 @@ async def main():
                 await shoot(page, "cover", base, f"{out}/{k}-1-cover{sfx}.png", dark)
                 for lv in range(3):
                     await shoot(page, "level", {**base, "level": lv}, f"{out}/{k}-{lv + 2}-{['adhd','autism','audhd'][lv]}{sfx}.png", dark)
-                await shoot(page, "prompt", base, f"{out}/{k}-5-prompt{sfx}.png", dark)
         elif mode == "week":
             date = sys.argv[2]
             week = json.load(open(os.path.join(ROOT, "weeks", f"{date}.json")))

@@ -59,8 +59,8 @@ POSTS = {
   post("Spice level 3", label_row("Spice level 3", flames(3)) +
        box("AuDHD", "Both at once: craving the new and needing the same, often in the same hour.",
            ["Spontaneous, with an exit plan", "Bored and overwhelmed at the same time", "Wired twice, in opposite directions"], 120), "Swipe"),
-  post("Your turn", h("Which spice level are you?", 124) + RULE +
-       lead("Comment ADHD, AUTISM or AUDHD.<br>Then find your sign at the link in bio.", 46) +
+  post("You belong here", h("Whichever one you are, you belong here.", 112) + RULE +
+       lead("Every sign, written with your brain in mind.<br>Find yours at the link in bio.", 46) +
        lead("For fun, not diagnosis.", 30, "opacity:.75"), "Link in bio"),
  ],
  "3-big-three": [
