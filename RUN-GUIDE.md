@@ -42,7 +42,7 @@ The run never posts to social media and never announces dates or launches on Sha
 
 Each forecast should give the reader something to do or notice, not only a description.
 
-Stay true to each sign's archetypes in `index.html` (the `S` array): use the sign's element, ruler and traits. Across the 12 signs, avoid repeating the same title, joke or tiny win in the same week.
+Stay true to each sign's archetypes in `assets/signs.js` (the `S` array): use the sign's element, ruler and traits. Across the 12 signs, avoid repeating the same title, joke or tiny win in the same week.
 
 ## Real sky
 
@@ -75,8 +75,7 @@ The pages (home, signs, one page per sign, Big Three, this week, FAQ, compatibil
 
 ## Delivery
 
-- **Site:** commit the new week file and the updated `weeks/index.json` to the site's repository (once GitHub is connected). Until then, republish the claude.ai artifact.
-- **Graphics:** put `out/YYYY-MM-DD/` in the agreed folder (to be decided with Shannon), light and dark versions.
-- Profile carousels are evergreen. Re-render them only when `index.html` profiles change: `python3 tools/render.py profiles --site` (website, committed) and `python3 tools/render.py profiles` (for Shannon).
-- Never render `--site` with `--dark`: the website makes dark versions by inverting the light files in the visitor's browser.
-- Site stories are stored with no spice level highlighted; the browser highlights the visitor's level using the spice row coordinates noted in `social/template.html`. If the story layout changes, update those coordinates in both `social/template.html` and `index.html`.
+- **Site:** commit the new week file, the updated `weeks/index.json` and the new `graphics/weeks/YYYY-MM-DD/` folder, plus any graphics `prune.py` removed, then push to `main` of `mlledwyer/unmaskedzodiac` (`git -c push.negotiate=true push origin HEAD:main`). Pushing to `main` publishes the site.
+- **Graphics for Shannon:** zip `out/YYYY-MM-DD/` (light and dark) as `unmasked-zodiac-YYYY-MM-DD.zip` and send it to her with the file-sending tool, with a one-line caption.
+- **Newsletter:** don't send or draft anything in Buttondown. Shannon handles the newsletter herself.
+- Profile graphics don't change week to week. Re-render them only when `assets/signs.js` changes: `python3 tools/render.py profiles --site` (website, committed) and `python3 tools/render.py profiles` (for Shannon).
