@@ -13,7 +13,7 @@ SITE = "https://unmaskedzodiac.com"
 INSTAGRAM = "https://www.instagram.com/unmaskedzodiac/"
 BUTTONDOWN_USER = "unmaskedzodiac"  # Buttondown username for the weekly email sign-ups
 YEAR = "2026"
-REVEAL = ("You were never", "too much.")
+REVEAL = ("Unmasked looks", "good on you.")
 
 
 def signs():
