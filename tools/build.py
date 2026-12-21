@@ -157,7 +157,7 @@ def signs_body(i=None):
 page("/signs/", "The signs: every zodiac sign in ADHD, Autism and AuDHD", "Pick your zodiac sign and spice level to read its neurodivergent archetype: ADHD, Autism or AuDHD. For fun, not diagnosis.", "signs", signs_body(), data_page="signs", zodiac=True)
 for i, s in enumerate(S):
     k = s["n"].lower()
-    names = ", ".join(f'{lv} {s["n"]}: {s[key][0]}' for lv, key in [("ADHD", "adhd"), ("Autistic", "aut"), ("AuDHD", "aud")])
+    names = ", ".join(f'{lv} {s["n"]}: {s[key][0]}' for lv, key in [("ADHD", "adhd"), ("Autism", "aut"), ("AuDHD", "aud")])
     page(f"/signs/{k}/", f'{s["n"]}: ADHD, Autism and AuDHD \u00b7 The Unmasked Zodiac', f'{names}. The neurodivergent {s["n"]} in three spice levels. For fun, not diagnosis.', "signs", signs_body(i), data_page="signs", data_sign=i, og_image=f"/graphics/profiles/{k}-1-cover.png", zodiac=True)
 
 # This week

@@ -3,7 +3,7 @@
 {
 const {store} = window.NDZ;
 const $ = id => document.getElementById(id);
-const LV = [["adhd","ADHD","adhd"],["autism","Autistic","aut"],["audhd","AuDHD","aud"]];
+const LV = [["adhd","ADHD","adhd"],["autism","Autism","aut"],["audhd","AuDHD","aud"]];
 const els = {l:$("b-l"), s:$("b-s"), r:$("b-r"), m:$("b-m")};
 const out = $("b-out");
 const slug = i => S[i].n.toLowerCase();

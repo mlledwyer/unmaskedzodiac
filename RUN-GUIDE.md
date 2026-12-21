@@ -28,6 +28,7 @@ The run never posts to social media and never announces dates or launches on Sha
 - **No em dashes anywhere.** Use commas, colons, periods or parentheses.
 - Plain words. No "delve", "journey", "unlock", "embrace", "navigate", "energy is shifting" filler.
 - Second person ("you"). Present or near-future tense.
+- Name the spice levels ADHD, Autism and AuDHD, always as the name of the level ("Autism Leo", "the Autism version"), never "Autistic Leo".
 - **Affirm, never ask people to disclose.** Never ask anyone to comment, share or tag their spice level (ADHD, Autism, AuDHD) or neurotype. Light questions are fine; the goal is for people to feel seen and loved without having to be vulnerable to take part.
 
 ## Each day, for each sign
@@ -37,7 +38,7 @@ The run never posts to social media and never announces dates or launches on Sha
 | `title` | 2 to 5 words, title case, shared by all three spice levels. Sign-specific where possible ("The Overbooked Archer"). |
 | `battery` | Social battery, whole number 1 to 5. Shapes the week: not all high, not all low. Usually two to four low days (2 or below). |
 | `adhd` | 1 to 3 sentences, 10 to 45 words. ADHD lens: novelty, time blindness, impulsivity, hyperfocus, rejection sensitivity, interest-based motivation. |
-| `autism` | Same length. Autistic lens: routine, sensory load, directness, special interests, social energy, transitions, justice sensitivity. |
+| `autism` | Same length. Autism lens: routine, sensory load, directness, special interests, social energy, transitions, justice sensitivity. |
 | `audhd` | Same length. Must be about the **tension between both sides**, not a list of both. |
 | `win` | The tiny win: one small, concrete, doable action, under 15 words. Never a goal, never "try to", never shaming. |
 
