@@ -3,8 +3,8 @@
 {
 const {store} = window.NDZ;
 const $ = id => document.getElementById(id);
-const LV = [["adhd","ADHD"],["autism","Autism"],["audhd","AuDHD"],["neurotypical","Neurotypical"]];
-const ADJ = {adhd:"ADHD", autism:"Autism", audhd:"AuDHD", neurotypical:"Neurotypical"};
+const LV = [["adhd","ADHD"],["autism","Autistic"],["audhd","AuDHD"],["neurotypical","Neurotypical"]];
+const ADJ = {adhd:"ADHD", autism:"Autistic", audhd:"AuDHD", neurotypical:"Neurotypical"};
 const slug = i => S[i].n.toLowerCase();
 const an = w => /^[AEIOU]/i.test(w) ? "an" : "a";
 const els = {as:$("c-as"), al:$("c-al"), bs:$("c-bs"), bl:$("c-bl")};

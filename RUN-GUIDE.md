@@ -28,7 +28,7 @@ The run never posts to social media and never announces dates or launches on Sha
 - **No em dashes anywhere.** Use commas, colons, periods or parentheses.
 - Plain words. No "delve", "journey", "unlock", "embrace", "navigate", "energy is shifting" filler.
 - Second person ("you"). Present or near-future tense.
-- Name the spice levels ADHD, Autism and AuDHD, always as the name of the level ("Autism Leo", "the Autism version"), never "Autistic Leo".
+- When naming a spice level as a label or heading, use ADHD, Autism and AuDHD ("Autism: The Precise Processor", "Spice level: Autism"). In regular sentences, "autistic" is natural and correct ("the autistic Virgo", "the autistic partner").
 - **Affirm, never ask people to disclose.** Never ask anyone to comment, share or tag their spice level (ADHD, Autism, AuDHD) or neurotype. Light questions are fine; the goal is for people to feel seen and loved without having to be vulnerable to take part.
 
 ## Each day, for each sign

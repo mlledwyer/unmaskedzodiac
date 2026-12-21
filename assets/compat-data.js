@@ -486,12 +486,12 @@ const SPICE_PAIRS = {
 },
 "adhd+audhd": {
   name: "Spark Meets Spark With a Plan",
-  share: "You share the same restless spark, so the ADHD partner rarely has to explain the urge to start something new. But the AuDHD partner also has an Autism side that needs warning before plans change, and spontaneity can hit that side hard. When the ADHD partner gives a heads up and the AuDHD partner names when they need a beat, you get adventure with a soft landing.",
+  share: "You share the same restless spark, so the ADHD partner rarely has to explain the urge to start something new. But the AuDHD partner also has an autistic side that needs warning before plans change, and spontaneity can hit that side hard. When the ADHD partner gives a heads up and the AuDHD partner names when they need a beat, you get adventure with a soft landing.",
   tips: {adhd: "Give a heads up before changing plans, even small ones.", audhd: "Say when you need a minute to switch gears, before overwhelm says it for you."}
 },
 "adhd+autism": {
   name: "The Spark and the Map",
-  share: "One of you brings novelty, the other brings structure, and each has what the other is missing. The friction comes from the same place: a surprise that feels fun to the ADHD partner can feel like the floor dropping out for the Autism partner, and a routine that feels safe to one can feel like a cage to the other. Agree on which parts of life stay fixed and which are open to chaos.",
+  share: "One of you brings novelty, the other brings structure, and each has what the other is missing. The friction comes from the same place: a surprise that feels fun to the ADHD partner can feel like the floor dropping out for the autistic partner, and a routine that feels safe to one can feel like a cage to the other. Agree on which parts of life stay fixed and which are open to chaos.",
   tips: {adhd: "Protect their routines like they're yours. Some of them quietly hold you up too.", autism: "Leave one open slot in the week for their spontaneous idea."}
 },
 "audhd+audhd": {
@@ -501,12 +501,12 @@ const SPICE_PAIRS = {
 },
 "audhd+autism": {
   name: "Shared Ground, Different Speeds",
-  share: "The Autism partner understands the AuDHD partner's need for sameness, sensory care and honesty without being told. Where you differ is pace: the AuDHD partner's ADHD side wants to switch tracks and chase new things faster than the Autism partner may be comfortable with. Let one of you lead with stability and the other with spark, and trade roles when it helps.",
+  share: "The autistic partner understands the AuDHD partner's need for sameness, sensory care and honesty without being told. Where you differ is pace: the AuDHD partner's ADHD side wants to switch tracks and chase new things faster than the autistic partner may be comfortable with. Let one of you lead with stability and the other with spark, and trade roles when it helps.",
   tips: {audhd: "Pitch new ideas with a little lead time instead of on the spot.", autism: "Ask what the new idea is really about before deciding it's a no."}
 },
 "autism+autism": {
   name: "Quiet Understanding",
-  share: "Two Autism partners often share a relief: no small talk, no hidden meanings, no explaining why the tag on a shirt matters. The challenge is that two different routines and two different sets of sensory needs can collide, and neither of you may want to bend first. Say what you need directly. You'll both appreciate it.",
+  share: "Two autistic people often share a relief: no small talk, no hidden meanings, no explaining why the tag on a shirt matters. The challenge is that two different routines and two different sets of sensory needs can collide, and neither of you may want to bend first. Say what you need directly. You'll both appreciate it.",
   tips: {both: "Write down your non-negotiables and compare them, so nothing has to be guessed."}
 },
 "adhd+neurotypical": {
@@ -521,7 +521,7 @@ const SPICE_PAIRS = {
 },
 "autism+neurotypical": {
   name: "Say What You Mean",
-  share: "The Autism partner values directness, routine and honesty, while the neurotypical partner may communicate through hints, tone and small talk. Neither way is wrong, but they can miss each other completely. Agree that clear words win: say the actual thing, and trust that it was meant kindly.",
+  share: "The autistic partner values directness, routine and honesty, while the neurotypical partner may communicate through hints, tone and small talk. Neither way is wrong, but they can miss each other completely. Agree that clear words win: say the actual thing, and trust that it was meant kindly.",
   tips: {autism: "Let them know you'd rather be told directly than hinted at.", neurotypical: "Say the actual request instead of hinting at it."}
 },
 "neurotypical+neurotypical": {
