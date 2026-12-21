@@ -201,10 +201,10 @@ def three(item):
     return '<div class="b-three">' + "".join(cols) + "</div>"
 
 def chart_index(kind, h, p, intro, items, path):
-    cards = "".join(f'<a class="p-card" href="{path}{x["k"]}/"><span class="mono">{escape(x["sub"])}</span><b>{escape(x["n"])}</b></a>' for x in items)
+    cards = "".join(f'<a class="p-card" data-kind="{kind}" data-k="{x["k"]}" href="{path}{x["k"]}/"><span class="mono">{escape(x["sub"])}</span><b>{escape(x["n"])}</b></a>' for x in items)
     return f'''{sh(h, p, tag="h1")}
 {chart_tabs(kind)}
-<section class="pad band"><p class="p-intro">{intro}</p><div class="p-grid">{cards}</div></section>'''
+<section class="pad band"><p class="p-intro">{intro}</p><div class="yours" data-kind="{kind}" data-k="" hidden></div><div class="p-grid">{cards}</div></section>'''
 
 def chart_detail(kind, items, i, path, label):
     x = items[i]; prv = items[i - 1]; nxt = items[(i + 1) % len(items)]

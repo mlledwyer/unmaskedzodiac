@@ -422,3 +422,5 @@ html.sky-open{overflow:hidden}
   .fc-list li>.fc-h{grid-column:1/-1;border-left:0;border-top:1px dashed color-mix(in srgb,var(--ink) 30%,var(--bg));flex-direction:row;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
   .fc-head>div:last-child{display:none}
 }
+.p-yours{font:500 13px/1.35 "IBM Plex Mono",monospace;letter-spacing:.02em;border-top:1px solid currentColor;padding-top:10px;margin-top:-4px}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}

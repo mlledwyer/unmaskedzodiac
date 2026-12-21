@@ -18,6 +18,25 @@
   const NAME = {sun:"Sun", moon:"Moon", mercury:"Mercury", venus:"Venus", mars:"Mars", jupiter:"Jupiter", saturn:"Saturn", uranus:"Uranus", neptune:"Neptune", pluto:"Pluto", chiron:"Chiron"};
   const link = (h, t) => '<a href="'+h+'">'+t+'</a>';
   let html = "";
+  const cards = document.querySelectorAll(".p-card");
+  if(!box.dataset.k){
+    /* overview page: put each placement on its card */
+    cards.forEach(card => {
+      let t = "";
+      if(card.dataset.kind === "planets"){
+        const p = c.p.find(x => x.k === card.dataset.k);
+        if(p) t = (p.s == null ? "Sign needs a birth time" : SIGNS[p.s])+(p.h ? " \u00b7 "+ORD(p.h)+" house" : "");
+      }else if(c.known){
+        const here = c.p.filter(x => String(x.h) === card.dataset.k).map(x => NAME[x.k]);
+        t = here.length ? here.join(", ") : "No planets here";
+      }
+      if(t){const el = document.createElement("span"); el.className = "p-yours"; el.textContent = "Yours: "+t; card.appendChild(el)}
+    });
+    box.innerHTML = '<p class="mono">Your chart</p><p>Your placements are showing on each card below. <button type="button" class="linkbtn" id="yours-forget">Forget my chart</button></p>';
+    box.hidden = false;
+    box.querySelector("#yours-forget").addEventListener("click", () => {store.set("ndz-chart", ""); location.reload()});
+    return;
+  }
   if(box.dataset.kind === "planets"){
     const p = c.p.find(x => x.k === box.dataset.k);
     if(!p) return;
