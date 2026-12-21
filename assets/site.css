@@ -442,3 +442,10 @@ html.sky-open{overflow:hidden}
 .wheel-chart .w-deg{font:500 11px "IBM Plex Mono",monospace;opacity:.75}
 .wheel-chart figcaption{text-align:center;font-size:13px;opacity:.8;margin-top:8px}
 .wheel-chart .w-pl,.wheel-chart .w-deg,.wheel-chart .w-house{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+
+/* Chart reading */
+.reading{margin-top:var(--space);border:var(--rule) solid var(--ink);padding:clamp(18px,2.4vw,36px)}
+.reading h2{margin:6px 0 16px}
+.reading p{max-width:68ch;font-size:clamp(16px,1.2vw,19px);margin:0 0 14px}
+.reading .rd-close{font:400 clamp(18px,1.6vw,24px)/1.25 "Archivo Black",Impact,sans-serif;text-transform:uppercase;margin-top:20px}
+.reading .fc-note{font-size:13px}

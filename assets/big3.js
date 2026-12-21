@@ -63,7 +63,7 @@ function render(user){
   else h += '<h2 class="b-gap">Your Big Three, so far.</h2>';
   const calcOk = calc && st.s === calc.sun && st.r === calc.rising && st.m === calc.moon, skyOk = calcOk && calc.known;
   h += '<div class="b-three">'+parts.join("")+'</div><div class="pnav" style="justify-content:flex-start">'+(skyOk ? '<button class="btn b-skybtn" id="b-sky">See your birth sky</button>' : '')+'<button class="btn" id="b-copy">Copy link</button></div>';
-  if(calcOk && calc.chart) h += chartHTML(calc.chart, k);
+  if(calcOk && calc.chart) h += readingHTML(calc.chart, k) + chartHTML(calc.chart, k);
   out.innerHTML = h;
   const nm = i => i === "" ? "-" : slug(i);
   try{history.replaceState(null, "", "#"+st.l+"/"+nm(st.s)+"/"+nm(st.r)+"/"+nm(st.m))}catch(e){}
@@ -129,6 +129,67 @@ function wheelSVG(c){
   const title = "Chart wheel: "+c.planets.map(p => p.n+" in "+S[p.sign].n+(p.house ? ", house "+p.house : "")).join("; ");
   return '<figure class="wheel-chart"><svg viewBox="-40 -40 '+(W + 80)+' '+(W + 80)+'" role="img" aria-label="'+esc(title)+'">'+g+'</svg>'
     +'<figcaption>'+(c.houses ? 'Your Rising (ASC) is on the left and your Midheaven (MC) is near the top. The numbers inside are your houses.' : 'Without a birth time there are no houses, so Aries sits on the left.')+'</figcaption></figure>';
+}
+/* The reading: assembled from the chart's patterns and the visitor's spice level */
+const ELEM = ["fire","earth","air","water"], MODE = ["cardinal","fixed","mutable"];
+const MODE_WORD = {cardinal:"starting", fixed:"steady", mutable:"adapting"};
+const WEIGHT = {sun:2, moon:2, mercury:1, venus:1, mars:1, jupiter:1, saturn:1, uranus:.5, neptune:.5, pluto:.5, chiron:.5};
+const noThe = t => t.replace(/^The /, "");
+function titleFor(p, k){
+  if(p.k === "sun") return S[p.sign][k][0];
+  if(p.k === "moon") return MOON[slug(p.sign)][k][0];
+  const P = PL[p.k]; if(!P) return "";
+  const ins = P.inSign && P.inSign[slug(p.sign)] && P.inSign[slug(p.sign)][k];
+  return (ins || P[k])[0];
+}
+const NUM = ["no","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"];
+const listAnd = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ")+" and "+a[a.length - 1];
+function readingHTML(c, k){
+  if(typeof READING === "undefined") return "";
+  const by = id => c.planets.find(p => p.k === id);
+  /* element and mode, weighted toward the personal points; the Rising counts when known */
+  const ew = [0,0,0,0], mw = [0,0,0], ec = [0,0,0,0], mc = [0,0,0];
+  for(const p of c.planets){if(p.maybe) continue; const w = WEIGHT[p.k] || .5; ew[p.sign % 4] += w; mw[p.sign % 3] += w; ec[p.sign % 4]++; mc[p.sign % 3]++}
+  if(c.houses){const a = NDZCALC.signOf(c.houses.asc); ew[a % 4] += 2; mw[a % 3] += 2}
+  const eo = [0,1,2,3].sort((a, b) => ew[b] - ew[a]), mo = [0,1,2].sort((a, b) => mw[b] - mw[a]);
+  const balanced = ew[eo[0]] - ew[eo[1]] < 1;
+  const parts = [];
+  /* opening: the Big Three in one breath */
+  const sun = by("sun"), moon = by("moon");
+  let open = "At your core you're "+titleFor(sun, k);
+  if(!moon.maybe) open += (c.houses ? ", underneath lives " : " and underneath lives ")+titleFor(moon, k);
+  if(c.houses){const r = NDZCALC.signOf(c.houses.asc); open += ", and people meet "+RISING[slug(r)][k][0]}
+  parts.push(open+".");
+  /* shape */
+  const E = ELEM[eo[0]], M = MODE[mo[0]];
+  let shape = balanced ? READING.element.balanced[k] : "Your chart runs on "+E+": "+NUM[ec[eo[0]]]+" placement"+(ec[eo[0]] === 1 ? "" : "s")+" in "+E+" signs. "+READING.element[E][k];
+  const mn = mc[mo[0]], mt = READING.mode[M][k];
+  shape += " "+(mn === 1 ? "One placement" : NUM[mn].charAt(0).toUpperCase()+NUM[mn].slice(1)+" placements")+" in "+MODE_WORD[M]+" signs mean"+(mn === 1 ? "s" : "")+" "+mt;
+  parts.push(shape);
+  /* where energy gathers */
+  let gather = "";
+  if(c.houses){
+    const cnt = {}; c.planets.forEach(p => {if(p.house) (cnt[p.house] = cnt[p.house] || []).push(p)});
+    const top = Object.keys(cnt).sort((a, b) => cnt[b].length - cnt[a].length)[0];
+    if(top && cnt[top].length >= 3){
+      const H = HO[top];
+      gather = "Your energy gathers in the "+ORD(+top)+" house: "+listAnd(cnt[top].map(p => p.n))+" all live in "+H[k][0]+". "+H.about.replace(/^The \d+\w+ house is /, "That's ").replace(/\.$/, ".")+" "+READING.gather[k];
+    }
+  }
+  if(!gather){
+    const cnt = {}; c.planets.forEach(p => {if(!p.maybe && !["uranus","neptune","pluto","chiron"].includes(p.k)) (cnt[p.sign] = cnt[p.sign] || []).push(p)});
+    const top = Object.keys(cnt).sort((a, b) => cnt[b].length - cnt[a].length)[0];
+    gather = top != null && cnt[top].length >= 3 ? "Your energy gathers in "+S[top].n+": "+listAnd(cnt[top].map(p => p.n))+" all share its style. "+READING.gather[k] : READING.spread[k];
+  }
+  parts.push(gather);
+  /* mind, heart, drive; growth edge */
+  const mer = by("mercury"), ven = by("venus"), mar = by("mars"), sat = by("saturn"), chi = by("chiron");
+  parts.push("Your mind is "+titleFor(mer, k)+", your heart is "+titleFor(ven, k)+", and your drive is "+titleFor(mar, k)+"."
+    +" Your growth edge is Saturn's "+noThe(titleFor(sat, k))+(chi ? ", and Chiron makes you "+titleFor(chi, k)+"." : "."));
+  parts.push(READING.close[k]);
+  return '<section class="reading" aria-labelledby="rd-h"><p class="mono">'+esc(LV.find(x => x[2] === k)[1])+' reading</p><h2 id="rd-h">Your reading</h2>'
+    + parts.map((t, i) => '<p'+(i === parts.length - 1 ? ' class="rd-close"' : '')+'>'+esc(t)+'</p>').join("")
+    + '<p class="fc-note">Assembled from your chart and your spice level, right here on your device. For fun, not diagnosis.</p></section>';
 }
 function chartHTML(c, k){
   const rows = c.planets.map(p => {
