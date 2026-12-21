@@ -130,6 +130,66 @@ function wheelSVG(c){
   return '<figure class="wheel-chart"><svg viewBox="-40 -40 '+(W + 80)+' '+(W + 80)+'" role="img" aria-label="'+esc(title)+'">'+g+'</svg>'
     +'<figcaption>'+(c.houses ? 'Your Rising (ASC) is on the left and your Midheaven (MC) is near the top. The numbers inside are your houses.' : 'Without a birth time there are no houses, so Aries sits on the left.')+'</figcaption></figure>';
 }
+let lastReading = null;
+/* Save the reading as a 1080x1920 Story, in the visitor's light or dark mode. No birth details on it. */
+async function saveReading(btn){
+  const r = lastReading; if(!r) return;
+  const lab = btn.querySelector("span"), old = lab.textContent; btn.disabled = true; lab.textContent = "Preparing...";
+  try{
+    try{await Promise.all(['500 12px "IBM Plex Mono"', '12px "IBM Plex Sans"', '12px "Archivo Black"'].map(f => document.fonts.load(f)))}catch(e){}
+    const dark = window.NDZ && window.NDZ.isDark ? window.NDZ.isDark() : false;
+    const BG = dark ? "#000" : "#fff", INK = dark ? "#fff" : "#000", L = 56, RW = 6;
+    const HEAD = '"Archivo Black", Impact, sans-serif', MONO = '"IBM Plex Mono", monospace', SANS = '"IBM Plex Sans", sans-serif';
+    const cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1920;
+    const x = cv.getContext("2d");
+    x.fillStyle = BG; x.fillRect(0, 0, 1080, 1920);
+    x.fillStyle = INK; x.fillRect(0, 0, 1080, 96);
+    x.fillStyle = BG; x.textBaseline = "middle"; x.font = "500 26px "+MONO;
+    const lvName = LV.find(v => v[2] === r.k)[1];
+    x.textAlign = "left"; x.fillText("THE UNMASKED ZODIAC", L, 49); x.textAlign = "right"; x.fillText((lvName+" reading").toUpperCase(), 1080 - L, 49);
+    x.fillStyle = INK; x.textAlign = "left"; x.textBaseline = "alphabetic";
+    x.font = "104px "+HEAD; x.fillText("MY CHART,", L - 4, 232); x.fillText("UNMASKED.", L - 4, 336);
+    const wrap = (t, y, lh, maxw, draw = true) => {const w = t.split(" "); let line = "", n = 0; for(const word of w){const tr = line ? line+" "+word : word; if(x.measureText(tr).width > maxw){if(draw) x.fillText(line, L, y + n * lh); n++; line = word} else line = tr} if(line){if(draw) x.fillText(line, L, y + n * lh); n++} return y + n * lh};
+    /* a boxed row of three cells, like the spice row */
+    const row = (cells, y, h) => {
+      const rx = L - 2, rw = 1080 - 2 * rx, cw = (rw - RW * 4) / 3;
+      x.fillStyle = INK; x.fillRect(rx, y, rw, h);
+      let fs = 40; x.font = fs+"px "+HEAD;
+      while(cells.some(([, v]) => x.measureText(v.toUpperCase()).width > cw - 48) && fs > 22){fs -= 2; x.font = fs+"px "+HEAD}
+      cells.forEach(([k2, v], n) => {
+        const cx0 = rx + RW + n * (cw + RW);
+        x.fillStyle = BG; x.fillRect(cx0, y + RW, cw, h - 2 * RW);
+        x.fillStyle = INK; x.textAlign = "left"; x.font = "500 22px "+MONO; x.fillText(k2.toUpperCase(), cx0 + 24, y + 50);
+        x.font = fs+"px "+HEAD; x.fillText(v.toUpperCase(), cx0 + 24, y + 104);
+      });
+    };
+    row(r.big, 386, 138);
+    x.fillStyle = INK; x.font = "40px "+SANS; x.textAlign = "left";
+    let y = wrap(r.open, 610, 54, 968);
+    row([["Element", r.element], ["Mode", r.mode], ["Gathers in", r.focus]], y + 18, 138);
+    y += 18 + 138 + 34;
+    /* mind, heart, drive... as ruled rows */
+    x.fillStyle = INK; x.fillRect(L, y, 968, RW); y += RW;
+    for(const [k2, v] of r.rows){
+      x.font = "500 24px "+MONO; x.fillText(k2.toUpperCase(), L, y + 62);
+      let fs = 36; x.font = fs+"px "+HEAD; while(x.measureText(v.toUpperCase()).width > 760 && fs > 22){fs -= 2; x.font = fs+"px "+HEAD}
+      x.fillText(v.toUpperCase(), L + 208, y + 64);
+      y += 104; x.fillRect(L, y - 2, 968, 2);
+    }
+    /* closing */
+    x.font = "46px "+HEAD;
+    const closeLines = r.close.toUpperCase();
+    let cs = 46; while(wrap(closeLines, 0, cs * 1.18, 968, false) > 1810 - (y + 70) && cs > 30){cs -= 2; x.font = cs+"px "+HEAD}
+    wrap(closeLines, Math.max(y + 90, 1830 - wrap(closeLines, 0, cs * 1.18, 968, false) - 40), cs * 1.18, 968);
+    x.font = "500 26px "+MONO; x.textAlign = "left"; x.fillText("UNMASKEDZODIAC.COM", L, 1872); x.textAlign = "right"; x.fillText("FOR FUN, NOT DIAGNOSIS", 1080 - L, 1872);
+    const blob = await new Promise(res => cv.toBlob(res, "image/png"));
+    const file = new File([blob], dark ? "my-chart-reading-dark.png" : "my-chart-reading.png", {type:"image/png"});
+    if(matchMedia("(pointer:coarse)").matches && navigator.canShare && navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){}}
+    else{const a = document.createElement("a"), u = URL.createObjectURL(file); a.href = u; a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000)}
+    lab.textContent = old;
+  }catch(e){lab.textContent = "Couldn't save"; setTimeout(() => lab.textContent = old, 2500)}
+  btn.disabled = false;
+}
 /* The reading: assembled from the chart's patterns and the visitor's spice level */
 const ELEM = ["fire","earth","air","water"], MODE = ["cardinal","fixed","mutable"];
 const MODE_WORD = {cardinal:"starting", fixed:"steady", mutable:"adapting"};
@@ -187,8 +247,16 @@ function readingHTML(c, k){
   parts.push("Your mind is "+titleFor(mer, k)+", your heart is "+titleFor(ven, k)+", and your drive is "+titleFor(mar, k)+"."
     +" Your growth edge is Saturn's "+noThe(titleFor(sat, k))+(chi ? ", and Chiron makes you "+titleFor(chi, k)+"." : "."));
   parts.push(READING.close[k]);
+  const hc = {}; if(c.houses) c.planets.forEach(p => {if(p.house) (hc[p.house] = hc[p.house] || 0, hc[p.house]++)});
+  const topH = Object.keys(hc).sort((a, b) => hc[b] - hc[a])[0];
+  lastReading = {k, open:parts[0], close:READING.close[k],
+    element:balanced ? "Balanced" : E.charAt(0).toUpperCase()+E.slice(1), mode:MODE_WORD[M].charAt(0).toUpperCase()+MODE_WORD[M].slice(1),
+    focus:topH && hc[topH] >= 3 ? ORD(+topH)+" house" : "Spread out",
+    rows:[["Mind", titleFor(mer, k)], ["Heart", titleFor(ven, k)], ["Drive", titleFor(mar, k)], ["Growth", "Saturn's "+noThe(titleFor(sat, k))]].concat(chi ? [["Healing", titleFor(chi, k)]] : []),
+    big:[["Sun", S[sun.sign].n], ["Moon", moon.maybe ? "Unknown" : S[moon.sign].n], ["Rising", c.houses ? S[NDZCALC.signOf(c.houses.asc)].n : "Unknown"]]};
   return '<section class="reading" aria-labelledby="rd-h"><p class="mono">'+esc(LV.find(x => x[2] === k)[1])+' reading</p><h2 id="rd-h">Your reading</h2>'
     + parts.map((t, i) => '<p'+(i === parts.length - 1 ? ' class="rd-close"' : '')+'>'+esc(t)+'</p>').join("")
+    + '<div class="pnav" style="justify-content:flex-start"><button class="btn" id="rd-save"><span>Save my reading</span></button></div>'
     + '<p class="fc-note">Assembled from your chart and your spice level, right here on your device. For fun, not diagnosis.</p></section>';
 }
 function chartHTML(c, k){
@@ -210,6 +278,7 @@ function chartHTML(c, k){
     +'<p class="fc-note">That button keeps only which sign and house each planet is in, on this device, never your birth details. Your birth details stay in this tab for this visit only. <button type="button" class="linkbtn" data-forget>Forget them now</button></p></section>';
 }
 out.addEventListener("click", e => {
+  const rs = e.target.closest("#rd-save"); if(rs) saveReading(rs);
   if(e.target.id === "fc-save" && calc && calc.chart){
     try{store.set("ndz-chart", JSON.stringify({v:1, known:calc.chart.known, p:calc.chart.planets.map(p => ({k:p.k, s:p.maybe ? null : p.sign, h:p.house || null}))})); e.target.textContent = "Saved. Your placements now show on the Planets and Houses pages."}catch(err){}
   }

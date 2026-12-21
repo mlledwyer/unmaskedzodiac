@@ -47,7 +47,7 @@ const READING = {
   aut: "Your planets spread out across your chart, so your strengths show up in many areas of life.",
   aud: "Your planets spread out across your chart, giving each side of you plenty of places to thrive."},
  close: {
-  adhd: "Every spark in this chart is yours to follow. You were never too much.",
-  aut: "Every detail in this chart fits exactly where it is, and so do you. You were never too much.",
-  aud: "Both sides of you belong here. You were never too much."}
+  adhd: "Every spark in this chart is yours to follow. Wired this way, written in the stars.",
+  aut: "Every detail in this chart fits exactly where it is, and so do you. Wired this way, written in the stars.",
+  aud: "Both sides of you belong here. Wired this way, written in the stars."}
 };
