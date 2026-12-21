@@ -30,7 +30,7 @@ const wd = (i,o) => {const b = pd(WEEK.start); return new Date(b.getFullYear(), 
 const sp = $("spice");
 if(sp){
   sp.insertAdjacentHTML("beforeend", LV.map((l,i) => '<button data-l="'+i+'"><span>'+l.n+'</span>'+flame(l.f)+'</button>').join(""));
-  sp.addEventListener("click", e => {const b = e.target.closest("button[data-l]"); if(!b) return; li = +b.dataset.l; chosen = true; render()});
+  sp.addEventListener("click", e => {const b = e.target.closest("button[data-l]"); if(!b) return; li = +b.dataset.l; if(!sp.closest("#picker")) chosen = true; render()});
 }
 
 /* Wheel */
@@ -68,7 +68,8 @@ document.addEventListener("click", e => {
   else {const i = (+b.dataset.i)+1; saveImg(b, base+"-story-"+i+".png", "unmasked-zodiac-"+k+"-"+WEEK.start+"-day-"+i+"-"+LVN[li]+".png", li)}
 });
 document.addEventListener("click", e => {const g = e.target.closest("[data-go]"); if(g){e.preventDefault(); pick(+g.dataset.go)}});
-document.addEventListener("click", e => {const c = e.target.closest("[data-change]"); if(c){e.preventDefault(); chosen = false; render()}});
+document.addEventListener("click", e => {const c = e.target.closest("[data-change]"); if(c){e.preventDefault(); chosen = false; render()}
+  const t = e.target.closest("[data-tl]"); if(t){li = +t.dataset.tl; render()}});
 
 function dayHTML(d, i){
   const n = Math.max(0, Math.min(5, Number(d.battery) || 0));
@@ -106,7 +107,8 @@ function render(){
 
   const today = $("today");
   if(today){
-    const pickBox = $("picker");
+    const pickBox = $("picker"), sub = $("todaySub");
+    if(sub) sub.textContent = chosen ? "Your "+l.n+" "+s.n+" forecast for today. Switch your spice level or sign any time." : "Pick your spice level, then your sign. The site remembers both on this device.";
     if(!chosen){
       today.hidden = true; if(pickBox) pickBox.hidden = false;
     } else {
@@ -120,7 +122,7 @@ function render(){
         const d = days[i];
         body = '<div class="mono">'+l.n+' '+s.n+' \u00b7 '+esc(wd(i,{weekday:"long", month:"long", day:"numeric"}))+'</div>'+dayHTML(d, i);
       } else body = comingSoon();
-      today.innerHTML = '<div class="today-head"><span class="g">'+s.g+'\uFE0E</span><h2>Your '+s.n+' today</h2></div>'+body+'<div class="pnav"><a class="btn" href="/week/">See the whole week</a><button class="btn" data-change>Change sign</button></div>';
+      today.innerHTML = '<div class="today-head"><span class="g">'+s.g+'\uFE0E</span><h2>Your '+s.n+' today</h2><div class="today-lv" role="group" aria-label="Spice level">'+LV.map((x, i) => '<button type="button" data-tl="'+i+'" aria-pressed="'+(i === li)+'">'+x.n+'</button>').join("")+'</div></div>'+body+'<div class="pnav"><a class="btn" href="/week/">See the whole week</a><button class="btn" data-change>Change sign</button></div>';
     }
   }
 

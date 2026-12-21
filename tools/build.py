@@ -139,7 +139,7 @@ def faq_html(items):
 # Home
 home = f'''<section class="hero pad band"><h1>A neurodivergent take on the stars.</h1><p class="lede">Every sign in three spice levels: ADHD, Autism, and the full AuDHD heat. Find yours, then check your week.</p><div class="pnav" style="justify-content:flex-start"><a class="btn solid" href="#start">Find your sign</a><a class="btn" href="/week/">This week</a></div></section>
 {MARQUEE}
-<section id="start">{sh("Your sign today", "Pick your sign and spice level once. The site remembers them on this device.")}
+<section id="start"><div class="sh"><h2>Your sign today</h2><p id="todaySub">Pick your spice level, then your sign. The site remembers both on this device.</p></div>
 <div class="pad band"><div id="picker">{SPICE}<div class="pickwrap"><div class="grid pick" id="pickgrid"></div></div></div><div id="today" class="today" hidden></div></div></section>
 <section class="inv panel pad band"><p class="mono">New</p><h2>Compatibility, unmasked.</h2><p>Your stars set the scene. Your spice levels change the plot. Pick two signs and two spice levels and see where you click, where you clash, and one tiny tip for each of you.</p><a class="btn" href="/compatibility/">Try it</a></section>
 <section class="panel pad band"><p class="mono">New</p><h2>Your Big Three, unmasked.</h2><p>Your Rising sign is the mask people see first. Your Moon sign is what's underneath. Add them to your Sun and see the whole picture at your spice level.</p><a class="btn" href="/big-three/">Find yours</a></section>
