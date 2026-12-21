@@ -85,6 +85,51 @@ out.addEventListener("click", e => {
 const ORD = n => n+(n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th");
 const PL = {}, HO = {};
 if(typeof CHART !== "undefined"){CHART.planets.forEach(p => PL[p.k] = p); CHART.houses.forEach(x => HO[x.k] = x)}
+/* The chart wheel: zodiac ring outside, houses inside, planets at their degrees.
+   Rising sits on the left (no birth time: 0 Aries on the left), signs run counterclockwise. */
+const ABBR = {sun:"SUN", moon:"MOON", mercury:"MER", venus:"VEN", mars:"MARS", jupiter:"JUP", saturn:"SAT", uranus:"URA", neptune:"NEP", pluto:"PLU", chiron:"CHI"};
+function wheelSVG(c){
+  const W = 640, cx = W / 2, cy = W / 2, R1 = 300, R2 = 254, R3 = 216, R4 = 70;
+  const base = c.houses ? c.houses.asc : 0;
+  const ang = lon => Math.PI + (lon - base) * Math.PI / 180;
+  const pt = (lon, r) => [cx + r * Math.cos(ang(lon)), cy - r * Math.sin(ang(lon))];
+  const f = n => n.toFixed(1);
+  let g = '<circle cx="'+cx+'" cy="'+cy+'" r="'+R1+'" class="w-ln w-thick"/><circle cx="'+cx+'" cy="'+cy+'" r="'+R2+'" class="w-ln w-thick"/><circle cx="'+cx+'" cy="'+cy+'" r="'+R4+'" class="w-ln"/>';
+  for(let i = 0; i < 12; i++){
+    const [x1, y1] = pt(i * 30, R2), [x2, y2] = pt(i * 30, R1);
+    g += '<line x1="'+f(x1)+'" y1="'+f(y1)+'" x2="'+f(x2)+'" y2="'+f(y2)+'" class="w-ln"/>';
+    const [tx, ty] = pt(i * 30 + 15, (R1 + R2) / 2);
+    g += '<text x="'+f(tx)+'" y="'+f(ty)+'" class="w-sign">'+S[i].n.slice(0, 3).toUpperCase()+'</text>';
+  }
+  for(let d = 0; d < 360; d += 5){const [x1, y1] = pt(d, R2), [x2, y2] = pt(d, R2 + (d % 10 ? 5 : 9)); g += '<line x1="'+f(x1)+'" y1="'+f(y1)+'" x2="'+f(x2)+'" y2="'+f(y2)+'" class="w-ln w-thin"/>'}
+  if(c.houses){
+    const cu = c.houses.cusps;
+    for(let i = 0; i < 12; i++){
+      const axis = i % 3 === 0, [x1, y1] = pt(cu[i], R4), [x2, y2] = pt(cu[i], R2);
+      g += '<line x1="'+f(x1)+'" y1="'+f(y1)+'" x2="'+f(x2)+'" y2="'+f(y2)+'" class="w-ln'+(axis ? ' w-axis' : '')+'"/>';
+      if(axis){const [ox1, oy1] = pt(cu[i], R1), [ox2, oy2] = pt(cu[i], R1 + 12); g += '<line x1="'+f(ox1)+'" y1="'+f(oy1)+'" x2="'+f(ox2)+'" y2="'+f(oy2)+'" class="w-ln w-axis"/>'}
+      const mid = cu[i] + (((cu[(i + 1) % 12] - cu[i] + 360) % 360) / 2), [hx, hy] = pt(mid, R4 + 16);
+      g += '<text x="'+f(hx)+'" y="'+f(hy)+'" class="w-house">'+(i + 1)+'</text>';
+    }
+    for(const [lab, lon] of [["ASC", c.houses.asc], ["MC", c.houses.mc], ["DSC", c.houses.asc + 180], ["IC", c.houses.mc + 180]]){
+      const [x, y] = pt(lon, R1 + 26); g += '<text x="'+f(x)+'" y="'+f(y)+'" class="w-axlab">'+lab+'</text>';
+    }
+  }
+  /* planets: spread labels that sit close together onto inner tiers */
+  const ps = c.planets.slice().sort((a, b) => a.lon - b.lon), tiers = [];
+  ps.forEach(p => {
+    let t = 0; while(tiers.some(q => q.t === t && Math.abs(((q.lon - p.lon + 540) % 360) - 180) < 12 + q.t * 3)) t++;
+    tiers.push({lon:p.lon, t}); p.t = t;
+  });
+  ps.forEach(p => {
+    const r = R3 - p.t * 32, [x, y] = pt(p.lon, r), [mx, my] = pt(p.lon, R2), [ix, iy] = pt(p.lon, R2 - 10);
+    g += '<line x1="'+f(mx)+'" y1="'+f(my)+'" x2="'+f(ix)+'" y2="'+f(iy)+'" class="w-ln w-tick"/><circle cx="'+f(mx)+'" cy="'+f(my)+'" r="3.5" class="w-dot"/>';
+    g += '<text x="'+f(x)+'" y="'+f(y - 5)+'" class="w-pl">'+ABBR[p.k]+'</text><text x="'+f(x)+'" y="'+f(y + 9)+'" class="w-deg">'+p.deg+'\u00b0</text>';
+  });
+  const title = "Chart wheel: "+c.planets.map(p => p.n+" in "+S[p.sign].n+(p.house ? ", house "+p.house : "")).join("; ");
+  return '<figure class="wheel-chart"><svg viewBox="-40 -40 '+(W + 80)+' '+(W + 80)+'" role="img" aria-label="'+esc(title)+'">'+g+'</svg>'
+    +'<figcaption>'+(c.houses ? 'Your Rising (ASC) is on the left and your Midheaven (MC) is near the top. The numbers inside are your houses.' : 'Without a birth time there are no houses, so Aries sits on the left.')+'</figcaption></figure>';
+}
 function chartHTML(c, k){
   const rows = c.planets.map(p => {
     const sign = S[p.sign].n, deg = p.deg+"\u00b0";
@@ -98,10 +143,10 @@ function chartHTML(c, k){
   }).join("");
   let saved = false; try{saved = !!store.get("ndz-chart")}catch(e){}
   return '<section class="fc" aria-labelledby="fc-h"><h2 id="fc-h">Your full chart</h2><p>Each planet is a part of you. Its sign is the style, and its house is the room of your life where it shows up. Tap any planet or house to read it at your spice level.'+(c.known ? '' : ' Houses need a birth time, so they\'re left out.')+'</p>'
-    +'<ul class="fc-list"><li class="fc-head" aria-hidden="true"><div>Planet</div><div>Sign</div><div>House</div></li>'+rows+'</ul>'
+    +wheelSVG(c)+'<ul class="fc-list"><li class="fc-head" aria-hidden="true"><div>Planet</div><div>Sign</div><div>House</div></li>'+rows+'</ul>'
     +(c.houses && c.houses.system !== "Placidus" ? '<p class="fc-note">Placidus houses can\'t be drawn this far north or south, so these are Porphyry houses.</p>' : '')
     +'<div class="pnav" style="justify-content:flex-start"><button class="btn" id="fc-save">'+(saved ? "Update my placements on the Planets and Houses pages" : "Show my placements on the Planets and Houses pages")+'</button>'+(saved ? '<button class="btn" id="fc-forget">Forget my chart</button>' : '')+'</div>'
-    +'<p class="fc-note">This keeps only which sign and house each planet is in, on this device. Never your birth details.</p></section>';
+    +'<p class="fc-note">That button keeps only which sign and house each planet is in, on this device, never your birth details. Your birth details stay in this tab for this visit only. <button type="button" class="linkbtn" data-forget>Forget them now</button></p></section>';
 }
 out.addEventListener("click", e => {
   if(e.target.id === "fc-save" && calc && calc.chart){
@@ -148,19 +193,18 @@ city.addEventListener("keydown", e => {
 list.addEventListener("mousedown", e => {const li = e.target.closest("li[data-i]"); if(li){e.preventDefault(); pick(+li.dataset.i)}});
 city.addEventListener("blur", () => setTimeout(() => {list.hidden = true; city.setAttribute("aria-expanded", "false")}, 150));
 
-form.addEventListener("submit", async e => {
-  e.preventDefault();
-  const say = t => {msg.textContent = t; msg.classList.add("on")};
-  const d = $("b-date").value;
-  if(!d){say("Add your birth date first."); $("b-date").focus(); return}
-  if(!notime.checked && !tIn.value){say("Add your birth time, or tick \"I don't know my birth time\"."); tIn.focus(); return}
-  if(!place){say("Pick your birthplace from the list."); city.focus(); return}
-  try{await needCalc()}catch(err){say("The calculator didn't load. Check your connection and try again."); return}
+/* Birth details live in this tab's session memory only: they survive moving around the
+   site and are gone when the tab closes. Nothing is sent anywhere. */
+const SESS = "ndz-birth";
+const sess = {get(){try{return JSON.parse(sessionStorage.getItem(SESS) || "null")}catch(e){return null}}, set(v){try{sessionStorage.setItem(SESS, JSON.stringify(v))}catch(e){}}, clear(){try{sessionStorage.removeItem(SESS)}catch(e){}}};
+const say = (t, extra) => {msg.textContent = t; msg.classList.add("on"); if(extra) msg.insertAdjacentHTML("beforeend", extra)};
+const FORGET = ' <button type="button" class="linkbtn" data-forget>Forget my birth details now</button>';
+
+function compute(d, tval, pl){
   const [y, mo, da] = d.split("-").map(Number);
-  let hh = null, mm = null; if(!notime.checked) [hh, mm] = tIn.value.split(":").map(Number);
-  const r = NDZCALC.bigThree(y, mo, da, hh, mm, place);
-  calc = {known:r.known, sun:r.sun, rising:r.rising == null ? "" : r.rising, moon:r.moon == null ? "" : r.moon, date:r.date, place, y, mo, da, hh, mm, chart:NDZCALC.fullChart(y, mo, da, hh, mm, place)};
-  els.s.value = r.sun; els.r.value = calc.rising; els.m.value = calc.moon;
+  let hh = null, mm = null; if(tval) [hh, mm] = tval.split(":").map(Number);
+  const r = NDZCALC.bigThree(y, mo, da, hh, mm, pl);
+  calc = {known:r.known, sun:r.sun, rising:r.rising == null ? "" : r.rising, moon:r.moon == null ? "" : r.moon, date:r.date, place:pl, y, mo, da, hh, mm, chart:NDZCALC.fullChart(y, mo, da, hh, mm, pl)};
   const N = i => S[i].n;
   let t;
   if(r.known) t = "Your Big Three: "+N(r.sun)+" Sun, "+N(r.moon)+" Moon, "+(r.rising == null ? "and no Rising (that far north or south, the zodiac can skip the horizon)." : N(r.rising)+" Rising.");
@@ -169,11 +213,44 @@ form.addEventListener("submit", async e => {
     t += r.moon != null ? ", "+N(r.moon)+" Moon." : ". Your Moon changed signs that day: it was in "+N(r.moonAlt[0])+" or "+N(r.moonAlt[1])+". A birth time would settle it.";
     t += " Your Rising needs a birth time.";
   }
+  return t;
+}
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const d = $("b-date").value;
+  if(!d){say("Add your birth date first."); $("b-date").focus(); return}
+  if(!notime.checked && !tIn.value){say("Add your birth time, or tick \"I don't know my birth time\"."); tIn.focus(); return}
+  if(!place){say("Pick your birthplace from the list."); city.focus(); return}
+  try{await needCalc()}catch(err){say("The calculator didn't load. Check your connection and try again."); return}
+  const tval = notime.checked ? null : tIn.value;
+  let t = compute(d, tval, place);
+  sess.set({d, t:tval, place});
+  els.s.value = calc.sun; els.r.value = calc.rising; els.m.value = calc.moon;
   if(els.l.value === "") t += " Now pick your spice level.";
-  say(t);
+  say(t+" Your birth details stay in this tab for this visit only.", FORGET);
   render(true);
   if(els.l.value === "") els.l.focus(); else out.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
 });
+document.addEventListener("click", e => {
+  if(e.target.closest("[data-forget]")){
+    sess.clear(); calc = null; form.reset(); tIn.disabled = false; place = null;
+    say("Done. Your birth details are gone from this tab."); render();
+  }
+});
+/* Coming back during the same visit: rebuild the calculation quietly */
+(async () => {
+  const b = sess.get();
+  if(!b || !b.d || !b.place || location.hash) return;
+  try{await needCalc()}catch(err){return}
+  $("b-date").value = b.d;
+  if(b.t) tIn.value = b.t; else {notime.checked = true; tIn.disabled = true}
+  place = b.place; city.value = label(b.place);
+  const t = compute(b.d, b.t, b.place);
+  for(const [k, v] of [["s", calc.sun], ["r", calc.rising], ["m", calc.moon]]) if(els[k].value === "") els[k].value = v;
+  say(t+" Restored from earlier in this visit.", FORGET);
+  render();
+})();
 
 async function openSky(){
   const btn = $("b-sky"); if(btn){btn.disabled = true; btn.textContent = "Loading the sky..."}

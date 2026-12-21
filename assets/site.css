@@ -424,3 +424,21 @@ html.sky-open{overflow:hidden}
 }
 .p-yours{font:500 13px/1.35 "IBM Plex Mono",monospace;letter-spacing:.02em;border-top:1px solid currentColor;padding-top:10px;margin-top:-4px}
 .linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+
+/* Chart wheel */
+.wheel-chart{margin:24px auto 10px;max-width:640px}
+.wheel-chart svg{display:block;width:100%;height:auto}
+.wheel-chart .w-ln{fill:none;stroke:var(--ink);stroke-width:1.2}
+.wheel-chart .w-thick{stroke-width:3}
+.wheel-chart .w-thin{stroke-width:1}
+.wheel-chart .w-axis{stroke-width:2.6}
+.wheel-chart .w-tick{stroke-width:1.6}
+.wheel-chart .w-dot{fill:var(--ink)}
+.wheel-chart text{fill:var(--ink);text-anchor:middle;dominant-baseline:middle}
+.wheel-chart .w-sign{font:400 15px "Archivo Black",Impact,sans-serif}
+.wheel-chart .w-house{font:500 13px "IBM Plex Mono",monospace}
+.wheel-chart .w-axlab{font:400 14px "Archivo Black",Impact,sans-serif}
+.wheel-chart .w-pl{font:600 13px "IBM Plex Sans",sans-serif}
+.wheel-chart .w-deg{font:500 11px "IBM Plex Mono",monospace;opacity:.75}
+.wheel-chart figcaption{text-align:center;font-size:13px;opacity:.8;margin-top:8px}
+.wheel-chart .w-pl,.wheel-chart .w-deg,.wheel-chart .w-house{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
