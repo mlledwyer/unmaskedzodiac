@@ -22,7 +22,7 @@ def signs():
 
 
 S = signs()
-NAV = [("signs", "/signs/", "Signs"), ("big3", "/big-three/", "Big Three"), ("week", "/week/", "This week"), ("compat", "/compatibility/", "Compatibility"), ("shop", "/shop/", "Shop"), ("faq", "/faq/", "FAQ")]
+NAV = [("signs", "/signs/", "Signs"), ("big3", "/big-three/", "Your Chart"), ("week", "/week/", "This week"), ("compat", "/compatibility/", "Compatibility"), ("shop", "/shop/", "Shop"), ("faq", "/faq/", "FAQ")]
 ICON_CALM = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8c3-3 5 3 8 0s5 3 8 0M2 13c3-3 5 3 8 0s5 3 8 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
 ICON_MODE = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg>'
 ICON_MENU = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2"/></svg>'
@@ -34,6 +34,7 @@ FAQ = [
     ("What do the spice levels mean?", ["Every sign comes in three versions: ADHD, Autism, and AuDHD, which is both at once. Pick the one that feels most like you. You can switch any time and read all three."]),
     ("Do I need a diagnosis to use this?", ["Not at all. Diagnosed, self-identified, still figuring it out, or here because someone you love sent you the link: you're welcome here."]),
     ("What are the Big Three?", ["Your Sun, Moon and Rising signs. Your Sun sign is your core self. Your Moon sign is what's underneath: what you need, what overwhelm feels like and how you recharge. Your Rising sign is the mask: how people read you before they know you. On the Big Three page you can pick the signs you know, or calculate all three from your birth date, time and place. With a birth time, you can also see the night sky as it was when you were born."]),
+    ("What are planets and houses?", ["Planets are the parts of you: Mercury is how you think, Venus is what you love, Mars is your drive and so on. Houses are the rooms of your life, like home, work, friendship and rest. In a birth chart, every planet sits in a sign (its style) and a house (where it shows up). The Planets and Houses pages show how each one looks at every spice level."]),
     ("How does the Big Three calculator work?", ["It does the astronomy right in your browser, using the open-source Astronomy Engine, so your birth details never leave your device and aren't saved. Signs use the tropical zodiac, the one Western astrology uses. Your Rising needs a birth time, since it changes about every two hours. Without a time, you'll still get your Sun and, most days, your Moon.", "The birth sky uses stars from the Hipparcos catalog (via d3-celestial) and places from GeoNames."]),
     ("Why does my birth sky show a different constellation than my sign?", ["Astrology's signs are tied to the seasons, while the constellations behind them have slowly drifted about 24° over the last 2,000 years. So the Sun usually sits in front of a different constellation than its sign. Both are true: your sign comes from the season, and the constellation comes from the stars behind the Sun."]),
     ("What is the social battery?", ["A playful 1 to 5 reading of how much social energy the day might ask of you. 5 means you're good to go. 1 means protect your quiet. It's a nudge for planning, not a prediction."]),
@@ -62,7 +63,7 @@ def footer():
     return f'''<footer class="foot">
 <div class="marquee fine" aria-hidden="true"><div class="track">{one}{one}</div></div><p class="sr">Fine print: {". ".join(fine)}.</p>
 <div class="fcols">
-<div><h3>Explore</h3><ul><li><a href="/">Home</a></li><li><a href="/signs/">Signs</a></li><li><a href="/big-three/">Big Three</a></li><li><a href="/week/">This week</a></li><li><a href="/compatibility/">Compatibility</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
+<div><h3>Explore</h3><ul><li><a href="/">Home</a></li><li><a href="/signs/">Signs</a></li><li><a href="/big-three/">Big Three</a></li><li><a href="/planets/">Planets</a></li><li><a href="/houses/">Houses</a></li><li><a href="/week/">This week</a></li><li><a href="/compatibility/">Compatibility</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
 <div><h3>Coming soon</h3><ul><li><a href="/shop/">Shop</a></li></ul></div>
 <div><h3>Follow</h3><ul><li><a href="{INSTAGRAM}">Instagram</a></li><li><a href="#newsletter">Weekly email</a></li></ul></div>
 <div class="news"><h3>Your week, every Friday</h3><p>Get the new forecast for your sign in your inbox. One email a week, nothing else.</p><form id="newsletter" data-user="{escape(BUTTONDOWN_USER)}"><label class="sr" for="nl-email">Email address</label><input id="nl-email" type="email" name="email" placeholder="Your email" required autocomplete="email"><button type="submit">Sign up</button></form><small></small></div>
@@ -178,9 +179,52 @@ def sel(i, label):
 compat = f'''{sh("Compatibility", "Your stars set the scene. Your spice levels change the plot.", tag="h1")}
 <section class="pad band"><article class="card c-card"><div class="c-bar" role="group" aria-label="Choose the pairing"><div class="c-lab c-lab1">I'm <span id="c-art1">an</span></div><div class="c-cell c-l1">{sel("c-al", "Your spice level")}</div><div class="c-cell c-s1">{sel("c-as", "Your sign")}</div><div class="c-lab c-lab2">and they're <span id="c-art2">an</span></div><div class="c-cell c-l2">{sel("c-bl", "Their spice level")}</div><div class="c-cell c-s2">{sel("c-bs", "Their sign")}</div><button class="c-swap" id="c-clear" aria-label="Clear all choices and start over"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>Clear</span></button></div><div class="c-out" id="c-out" aria-live="polite"></div></article></section>'''
 page("/compatibility/", "Compatibility \u00b7 The Unmasked Zodiac", "Neurodivergent zodiac compatibility: pick two signs and two spice levels, ADHD, Autism or AuDHD, and see where you click, where you clash, and a tiny tip for each of you. For fun, not diagnosis.", "compat", compat, data_page="compat", js=("/assets/signs.js", "/assets/compat-data.js", "/assets/compat.js"))
+def chart_tabs(active):
+    t = [("big3", "/big-three/", "Big Three"), ("planets", "/planets/", "Planets"), ("houses", "/houses/", "Houses")]
+    return '<nav class="ctabs pad" aria-label="Your chart">' + "".join(f'<a href="{h}"' + (' aria-current="page"' if k == active else "") + f'>{n}</a>' for k, h, n in t) + "</nav>"
+
+
 b3 = f'''{sh("Your Big Three", "The core, what's underneath and the mask.", tag="h1")}
+{chart_tabs("big3")}
 <section class="pad band"><article class="card c-card"><details class="b-calc" id="b-calc" data-src="{v("/assets/vendor/astronomy.min.js")} {v("/assets/big3-calc.js")}" data-sky="{v("/assets/sky-data.js")} {v("/assets/sky.js")}" data-cities="{v("/assets/cities.txt")}"><summary><span>Don't know your Moon or Rising? Calculate them from your birth details.</span><b aria-hidden="true"></b></summary><form id="b-form" class="b-form" novalidate><div class="b-f"><label for="b-date">Birth date</label><input id="b-date" type="date" min="1900-01-01" max="2030-12-31" required></div><div class="b-f"><label for="b-time">Birth time</label><input id="b-time" type="time"><label class="b-chk"><input type="checkbox" id="b-notime"> I don't know my birth time</label></div><div class="b-f b-place"><label for="b-city">Birthplace</label><input id="b-city" type="text" autocomplete="off" placeholder="Start typing a city" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="b-list"><ul id="b-list" role="listbox" hidden></ul></div><div class="b-f b-go"><button class="btn" type="submit">Calculate</button></div><p class="b-msg" id="b-msg" aria-live="polite">Your birth details stay on this device. They aren't saved or sent anywhere. Not on the list? Pick the nearest city.</p></form></details><div class="b-bar" role="group" aria-label="Choose your Big Three"><label class="c-cell b-cell"><span class="b-k">Spice level</span><select id="b-l"></select></label><label class="c-cell b-cell"><span class="b-k">Sun</span><select id="b-s"></select></label><label class="c-cell b-cell"><span class="b-k">Moon</span><select id="b-m"></select></label><label class="c-cell b-cell"><span class="b-k">Rising</span><select id="b-r"></select></label><button class="c-swap" id="b-clear" aria-label="Clear all choices and start over"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>Clear</span></button></div><div class="c-out" id="b-out" aria-live="polite"></div></article></section>'''
 page("/big-three/", "Your Big Three \u00b7 The Unmasked Zodiac", "Your Sun, Moon and Rising signs, unmasked: the core you are, what's underneath and the mask you show, at your spice level, ADHD, Autism or AuDHD. For fun, not diagnosis.", "big3", b3, data_page="big3", js=("/assets/signs.js", "/assets/big3-data.js", "/assets/big3.js"))
+
+# ---------- Planets and houses ----------
+CHART = json.loads(open(os.path.join(ROOT, "assets", "chart-data.js")).read().split("const CHART = ", 1)[1].rstrip().rstrip(";"))
+LVLS = [("adhd", "ADHD"), ("aut", "Autism"), ("aud", "AuDHD")]
+
+def three(item):
+    cols = []
+    for k, name in LVLS:
+        t, txt, tr = item[k]
+        cols.append(f'<div class="b-part" data-lv="{k}"><p class="mono">{name}<span class="mine-tag"> \u00b7 Your spice level</span></p><h3>{escape(t)}</h3><p>{escape(txt)}</p><ul>' + "".join(f"<li>{escape(x)}</li>" for x in tr) + "</ul></div>")
+    return '<div class="b-three">' + "".join(cols) + "</div>"
+
+def chart_index(kind, h, p, intro, items, path):
+    cards = "".join(f'<a class="p-card" href="{path}{x["k"]}/"><span class="mono">{escape(x["sub"])}</span><b>{escape(x["n"])}</b></a>' for x in items)
+    return f'''{sh(h, p, tag="h1")}
+{chart_tabs(kind)}
+<section class="pad band"><p class="p-intro">{intro}</p><div class="p-grid">{cards}</div></section>'''
+
+def chart_detail(kind, items, i, path, label):
+    x = items[i]; prv = items[i - 1]; nxt = items[(i + 1) % len(items)]
+    return f'''{sh(escape(x["n"]), escape(x["sub"]), tag="h1")}
+{chart_tabs(kind)}
+<section class="pad band"><p class="p-intro">{escape(x["about"])}</p>{three(x)}
+<div class="pnav"><a class="btn" href="{path}{prv["k"]}/">&larr; {escape(prv["n"])}</a><a class="btn" href="{path}">All {label}</a><a class="btn" href="{path}{nxt["k"]}/">{escape(nxt["n"])} &rarr;</a></div></section>'''
+
+PL, HO = CHART["planets"], CHART["houses"]
+page("/planets/", "Planets \u00b7 The Unmasked Zodiac", "The planets in astrology at every spice level: how Mercury, Venus, Mars and the rest show up for ADHD, Autism and AuDHD. For fun, not diagnosis.", "big3",
+     chart_index("planets", "Planets", "The parts of you, at every spice level.", "Each planet is a part of you: how you think, love, act and grow. Your sign shows its style, and your house shows where in life it shows up. Your Sun and Moon live in your <a href=\"/big-three/\">Big Three</a>.", PL, "/planets/"), data_page="chart", js=("/assets/chart.js",))
+for i, x in enumerate(PL):
+    page(f"/planets/{x['k']}/", f"{x['n']}: {x['sub']} \u00b7 The Unmasked Zodiac", f"{x['n']} in astrology, unmasked: {x['sub'].lower()}, at every spice level. " + ", ".join(f"{n}: {x[k][0]}" for k, n in LVLS) + ". For fun, not diagnosis.", "big3",
+         chart_detail("planets", PL, i, "/planets/", "planets"), data_page="chart", js=("/assets/chart.js",))
+page("/houses/", "Houses \u00b7 The Unmasked Zodiac", "The twelve astrology houses as the rooms of your life, at every spice level: ADHD, Autism and AuDHD. For fun, not diagnosis.", "big3",
+     chart_index("houses", "Houses", "The rooms of your life, at every spice level.", "The twelve houses are the rooms of your life: home, work, friendship, rest and more. Each planet sits in one of them in your chart, which shows where its energy shows up. Your Rising sign opens the 1st house.", HO, "/houses/"), data_page="chart", js=("/assets/chart.js",))
+for i, x in enumerate(HO):
+    page(f"/houses/{x['k']}/", f"{x['n']}: {x['sub']} \u00b7 The Unmasked Zodiac", f"{x['n']} in astrology, unmasked: {x['sub'].lower()}, at every spice level. " + ", ".join(f"{n}: {x[k][0]}" for k, n in LVLS) + ". For fun, not diagnosis.", "big3",
+         chart_detail("houses", HO, i, "/houses/", "houses"), data_page="chart", js=("/assets/chart.js",))
+
 page("/shop/", "Shop (coming soon) \u00b7 The Unmasked Zodiac", "The Unmasked Zodiac shop is coming soon.", "shop", soon("The shop is coming.", "Things for your sign and your spice level. Sign up for the weekly email to hear first."), data_page="soon")
 
 page("/404.html", "Page not found \u00b7 The Unmasked Zodiac", "That page doesn't exist.", "", '''<section class="inv panel pad band soon"><p class="mono">404</p><h1>This page wandered off.</h1><p>It happens to the best of us. Try one of these instead.</p><div class="pnav" style="justify-content:flex-start"><a class="btn" href="/">Home</a><a class="btn" href="/signs/">Signs</a><a class="btn" href="/week/">This week</a></div></section>''', data_page="soon")
