@@ -97,6 +97,97 @@ function skyAt(date, place){
   };
 }
 
-const api = {SIGNS, signOf, localToUTC, tzOffset, bigThree, skyAt};
+/* ---------- Full chart: planets, Chiron and houses ---------- */
+const BODIES = ["Sun","Moon","Mercury","Venus","Mars","Jupiter","Saturn","Uranus","Neptune","Pluto"];
+const rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI;
+/* Geocentric apparent longitude on the true ecliptic of date (tropical zodiac) */
+function bodyLon(name, t){
+  if(name === "Sun") return sunLon(t);
+  if(name === "Moon") return moonLon(t);
+  const v = A.GeoVector(A.Body[name], t, true);
+  const eqd = A.RotateVector(A.Rotation_EQJ_EQD(t), v);
+  const ect = A.RotateVector(A.Rotation_EQD_ECT(t), eqd);
+  return norm(deg(Math.atan2(ect.y, ect.x)));
+}
+/* Chiron from the precomputed table (assets/chiron.js), cubic interpolation */
+let chironTab = null;
+function chironLon(t){
+  const C = root.CHIRON || (typeof CHIRON !== "undefined" ? CHIRON : null);
+  if(!C) return null;
+  if(!chironTab){let v = 0; chironTab = C.d.map((d, i) => (v = i ? v + d : d) / 100)}
+  const jd = t.ut + 2451545.0, x = (jd - C.jd0) / C.step, i = Math.floor(x), f = x - i;
+  if(i < 1 || i + 2 >= chironTab.length) return null;
+  const [p0, p1, p2, p3] = [chironTab[i-1], chironTab[i], chironTab[i+1], chironTab[i+2]];
+  const v = p1 + .5 * f * (p2 - p0 + f * (2*p0 - 5*p1 + 4*p2 - p3 + f * (3*(p1 - p2) + p3 - p0)));
+  return norm(v);
+}
+/* Placidus houses, with Porphyry when Placidus can't be drawn (beyond the polar circles) */
+function houses(t, lat, lon){
+  const eps = A.e_tilt(t).tobl, e = rad(eps), phi = rad(lat);
+  const ramc = norm(A.SiderealTime(t) * 15 + lon);
+  const raToLon = ra => norm(deg(Math.atan2(Math.sin(rad(ra)), Math.cos(rad(ra)) * Math.cos(e))));
+  const mc = raToLon(ramc);
+  const obs = new A.Observer(lat, lon, 0), asc = ascendant(t, obs).lon;
+  let cusps = new Array(12);
+  cusps[0] = asc; cusps[9] = mc; cusps[6] = norm(asc + 180); cusps[3] = norm(mc + 180);
+  let system = "Placidus";
+  const plac = (f, above) => {
+    /* f: fraction of the semi-arc from the meridian. above: east of MC (houses 11, 12) */
+    let lam = norm(mc + (above ? 1 : -1) * f * 90);
+    for(let k = 0; k < 60; k++){
+      const dec = Math.asin(Math.sin(e) * Math.sin(rad(lam)));
+      const x = Math.tan(phi) * Math.tan(dec);
+      if(Math.abs(x) >= 1) return null;
+      const dsa = 90 + deg(Math.asin(x));
+      const ra = norm(ramc + (above ? 1 : -1) * f * dsa);
+      const nl = raToLon(ra);
+      if(Math.abs(((nl - lam + 540) % 360) - 180) < 1e-7){lam = nl; break}
+      lam = nl;
+    }
+    return lam;
+  };
+  const c11 = plac(1/3, true), c12 = plac(2/3, true), c9 = plac(1/3, false), c8 = plac(2/3, false);
+  if([c11, c12, c9, c8].some(v => v == null)){
+    system = "Porphyry";
+    const arcMA = (asc - mc + 360) % 360, arcAI = (norm(mc + 180) - asc + 360) % 360;
+    cusps[10] = norm(mc + arcMA / 3); cusps[11] = norm(mc + 2 * arcMA / 3);
+    cusps[1] = norm(asc + arcAI / 3); cusps[2] = norm(asc + 2 * arcAI / 3);
+  }else{
+    cusps[10] = c11; cusps[11] = c12; cusps[8] = c9; cusps[7] = c8;
+    cusps[2] = norm(c9 + 180); cusps[1] = norm(c8 + 180);
+  }
+  cusps[4] = norm(cusps[10] + 180); cusps[5] = norm(cusps[11] + 180);
+  cusps[7] = norm(cusps[1] + 180); cusps[8] = norm(cusps[2] + 180);
+  return {cusps, asc, mc, system};
+}
+function houseOf(lon, cusps){
+  for(let i = 0; i < 12; i++){
+    const a = cusps[i], b = cusps[(i + 1) % 12], span = (b - a + 360) % 360, d = (lon - a + 360) % 360;
+    if(d < span) return i + 1;
+  }
+  return 1;
+}
+/* Everything for the chart. With no birth time: signs at local noon, no houses. */
+function fullChart(y, mo, d, h, mi, place){
+  const known = h != null && mi != null;
+  const date = localToUTC(y, mo, d, known ? h : 12, known ? mi : 0, place.tz), t = A.MakeTime(date);
+  const hs = known ? houses(t, place.lat, place.lon) : null;
+  const list = BODIES.map(n => ({k:n.toLowerCase(), n, lon:bodyLon(n, t)}));
+  const ch = chironLon(t); if(ch != null) list.push({k:"chiron", n:"Chiron", lon:ch});
+  /* without a time, flag anything that changed sign during that local day */
+  let t0, t1;
+  if(!known){t0 = A.MakeTime(localToUTC(y, mo, d, 0, 0, place.tz)); t1 = A.MakeTime(localToUTC(y, mo, d, 23, 59, place.tz))}
+  for(const p of list){
+    p.sign = signOf(p.lon); p.deg = Math.floor(norm(p.lon) % 30);
+    if(hs) p.house = houseOf(p.lon, hs.cusps);
+    if(!known){
+      const a = p.k === "chiron" ? chironLon(t0) : bodyLon(p.n, t0), b = p.k === "chiron" ? chironLon(t1) : bodyLon(p.n, t1);
+      if(a != null && b != null && signOf(a) !== signOf(b)) p.maybe = [signOf(a), signOf(b)];
+    }
+  }
+  return {known, date, planets:list, houses:hs};
+}
+
+const api = {SIGNS, signOf, localToUTC, tzOffset, bigThree, skyAt, fullChart, houses, bodyLon, chironLon};
 if(typeof module !== "undefined" && module.exports) module.exports = api; else root.NDZCALC = api;
 })(typeof window !== "undefined" ? window : globalThis);

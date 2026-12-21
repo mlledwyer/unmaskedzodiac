@@ -61,8 +61,9 @@ function render(user){
   let h = '<div class="mono">'+esc(bits.join(" \u00b7 "))+'</div>';
   if(st.r !== "" && st.m !== "") h += '<h2 class="b-gap">People meet <span>'+esc(RISING[slug(st.r)][k][0])+'</span>. Underneath lives <span>'+esc(MOON[slug(st.m)][k][0])+'</span>.</h2>';
   else h += '<h2 class="b-gap">Your Big Three, so far.</h2>';
-  const skyOk = calc && calc.known && st.s === calc.sun && st.r === calc.rising && st.m === calc.moon;
+  const calcOk = calc && st.s === calc.sun && st.r === calc.rising && st.m === calc.moon, skyOk = calcOk && calc.known;
   h += '<div class="b-three">'+parts.join("")+'</div><div class="pnav" style="justify-content:flex-start">'+(skyOk ? '<button class="btn b-skybtn" id="b-sky">See your birth sky</button>' : '')+'<button class="btn" id="b-copy">Copy link</button></div>';
+  if(calcOk && calc.chart) h += chartHTML(calc.chart, k);
   out.innerHTML = h;
   const nm = i => i === "" ? "-" : slug(i);
   try{history.replaceState(null, "", "#"+st.l+"/"+nm(st.s)+"/"+nm(st.r)+"/"+nm(st.m))}catch(e){}
@@ -80,6 +81,35 @@ out.addEventListener("click", e => {
     if(navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, () => {});
   }
 });
+/* ---------- Full chart ---------- */
+const ORD = n => n+(n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th");
+const PL = {}, HO = {};
+if(typeof CHART !== "undefined"){CHART.planets.forEach(p => PL[p.k] = p); CHART.houses.forEach(x => HO[x.k] = x)}
+function chartHTML(c, k){
+  const rows = c.planets.map(p => {
+    const sign = S[p.sign].n, deg = p.deg+"\u00b0";
+    let title, href, sub;
+    if(p.k === "sun"){title = S[p.sign][k][0]; href = "/signs/"+slug(p.sign)+"/"; sub = "The core"}
+    else if(p.k === "moon"){title = MOON[slug(p.sign)][k][0]; href = "/big-three/"; sub = "What's underneath"}
+    else{const P = PL[p.k]; if(!P) return ""; const ins = P.inSign && P.inSign[slug(p.sign)] && P.inSign[slug(p.sign)][k]; title = (ins || P[k])[0]; href = "/planets/"+p.k+"/"; sub = P.sub}
+    const signTxt = p.maybe ? S[p.maybe[0]].n+" or "+S[p.maybe[1]].n : sign+" "+deg;
+    const house = p.house ? '<a href="/houses/'+p.house+'/">'+ORD(p.house)+' house</a><span>'+esc(HO[p.house] ? HO[p.house][k][0] : "")+'</span>' : '<span class="fc-dim">Needs a birth time</span>';
+    return '<li><div class="fc-p"><a href="'+href+'">'+esc(p.n)+'</a><span>'+esc(sub)+'</span></div><div class="fc-s"><b>'+esc(signTxt)+'</b><span>'+esc(title)+'</span></div><div class="fc-h">'+house+'</div></li>';
+  }).join("");
+  let saved = false; try{saved = !!store.get("ndz-chart")}catch(e){}
+  return '<section class="fc" aria-labelledby="fc-h"><h2 id="fc-h">Your full chart</h2><p>Each planet is a part of you. Its sign is the style, and its house is the room of your life where it shows up. Tap any planet or house to read it at your spice level.'+(c.known ? '' : ' Houses need a birth time, so they\'re left out.')+'</p>'
+    +'<ul class="fc-list"><li class="fc-head" aria-hidden="true"><div>Planet</div><div>Sign</div><div>House</div></li>'+rows+'</ul>'
+    +(c.houses && c.houses.system !== "Placidus" ? '<p class="fc-note">Placidus houses can\'t be drawn this far north or south, so these are Porphyry houses.</p>' : '')
+    +'<div class="pnav" style="justify-content:flex-start"><button class="btn" id="fc-save">'+(saved ? "Update my placements on the Planets and Houses pages" : "Show my placements on the Planets and Houses pages")+'</button>'+(saved ? '<button class="btn" id="fc-forget">Forget my chart</button>' : '')+'</div>'
+    +'<p class="fc-note">This keeps only which sign and house each planet is in, on this device. Never your birth details.</p></section>';
+}
+out.addEventListener("click", e => {
+  if(e.target.id === "fc-save" && calc && calc.chart){
+    try{store.set("ndz-chart", JSON.stringify({v:1, known:calc.chart.known, p:calc.chart.planets.map(p => ({k:p.k, s:p.maybe ? null : p.sign, h:p.house || null}))})); e.target.textContent = "Saved. Your placements now show on the Planets and Houses pages."}catch(err){}
+  }
+  if(e.target.id === "fc-forget"){try{store.set("ndz-chart", "")}catch(err){} render()}
+});
+
 /* ---------- Calculator ---------- */
 const box = $("b-calc"), form = $("b-form"), msg = $("b-msg"), city = $("b-city"), list = $("b-list"), notime = $("b-notime"), tIn = $("b-time");
 const loadJS = src => new Promise((ok, no) => {const x = document.createElement("script"); x.src = src; x.onload = ok; x.onerror = no; document.head.appendChild(x)});
@@ -129,7 +159,7 @@ form.addEventListener("submit", async e => {
   const [y, mo, da] = d.split("-").map(Number);
   let hh = null, mm = null; if(!notime.checked) [hh, mm] = tIn.value.split(":").map(Number);
   const r = NDZCALC.bigThree(y, mo, da, hh, mm, place);
-  calc = {known:r.known, sun:r.sun, rising:r.rising == null ? "" : r.rising, moon:r.moon == null ? "" : r.moon, date:r.date, place, y, mo, da, hh, mm};
+  calc = {known:r.known, sun:r.sun, rising:r.rising == null ? "" : r.rising, moon:r.moon == null ? "" : r.moon, date:r.date, place, y, mo, da, hh, mm, chart:NDZCALC.fullChart(y, mo, da, hh, mm, place)};
   els.s.value = r.sun; els.r.value = calc.rising; els.m.value = calc.moon;
   const N = i => S[i].n;
   let t;
