@@ -29,3 +29,9 @@ Never commit these, paste them into the site or send them to the browser.
 - `/health` shows whether Printful accepts the token, whether the Stripe secrets are set, the start of the publishable key, whether test orders are set up, and the code version (2 = embedded checkout with live shipping).
 - `/products?fresh=1` skips the cache.
 - The site's checkout button stays off until `"checkout": true` in `assets/shop.json`. The shop stays out of the menu, footer, FAQ and search until `SHOP_OPEN = True` in `tools/build.py`.
+
+## Contact form
+The Contact page (`/contact/`) posts to `/contact`. The Worker checks Cloudflare Turnstile, then emails the message through Resend to `CONTACT_TO` (default hello@unmaskedzodiac.com) with reply-to set to the sender, so no address appears on the site.
+- Secrets: `RESEND_API_KEY`, `TURNSTILE_SECRET`.
+- Variables (optional): `CONTACT_TO`, `CONTACT_FROM` (default `Unmasked Zodiac <contact@unmaskedzodiac.com>`, which needs unmaskedzodiac.com verified in Resend).
+- The Turnstile site key (public) goes in `TURNSTILE_SITEKEY` in `tools/build.py`. Until it's set, the page says the form opens soon.

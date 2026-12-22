@@ -20,6 +20,8 @@ REVEAL = ("Unmasked looks", "good on you.")
 # The shop is live at /shop/ but hidden: no menu, footer or FAQ links, and no search indexing.
 # Set to True to open it to everyone.
 SHOP_OPEN = False
+# Cloudflare Turnstile site key for the contact form (public). Empty = the form says it's coming soon.
+TURNSTILE_SITEKEY = ""
 
 
 def signs():
@@ -69,7 +71,7 @@ def nav(active):
 def footer():
     SHOP_COL = '<div><h3>Shop</h3><ul><li><a href="/shop/">Shop</a></li><li><a href="/shop/bag/">Your bag</a></li><li><a href="mailto:orders@unmaskedzodiac.com">Order questions</a></li></ul></div>' if SHOP_OPEN else ''
     SHIP = '<li><a href="/shop/policies/">Shipping and returns</a></li>' if SHOP_OPEN else ''
-    SUPPORT = f'<div><h3>Support</h3><ul><li><a href="/faq/">FAQ</a></li>{SHIP}<li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Use</a></li></ul></div>'
+    SUPPORT = f'<div><h3>Support</h3><ul><li><a href="/faq/">FAQ</a></li>{SHIP}<li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Use</a></li><li><a href="/contact/">Contact</a></li></ul></div>'
     NCOLS = 4 if SHOP_OPEN else 3
     a, b = (escape(x) for x in REVEAL)
     fine = ["Made for fun, not diagnosis", "Neurodivergence shows up differently in every person, and so do the stars"]
@@ -321,7 +323,7 @@ page("/shop/policies/", "Shipping and returns \u00b7 The Unmasked Zodiac Shop", 
 
 # ---------- Privacy Policy and Terms of Use ----------
 LEGAL_DATE = "December 22, 2026"
-HELLO = '<a href="mailto:hello@unmaskedzodiac.com">hello@unmaskedzodiac.com</a>'
+HELLO = 'us through our <a href="/contact/">contact form</a>'
 SHIPLINK = '<a href="/shop/policies/">Shipping and returns</a>'
 
 
@@ -350,6 +352,8 @@ legal_page("/privacy/", "Privacy Policy", "What we collect, why, and what we nev
         "We keep order records for as long as we need them for your order, customer service, and our tax and accounting records."]),
      ("Emails about your order", [
         "You'll get a receipt from Stripe when you pay and a tracking email when your order ships. We won't add you to any mailing list because you ordered. The weekly email is only for people who sign up for it."]),
+     ("The contact form", [
+        "When you write to us through the contact form, we receive your name, email address, topic and message, delivered to our inbox by our email service, Resend, so we can reply. Cloudflare Turnstile checks that the form is sent by a person and not a bot. We keep messages only as long as we need them to help you."]),
      ("What we never do", [
         "We never sell or rent your information. We don't run ads or share your information for advertising. We only share it with the services named on this page, so they can do their part, or when the law requires it."]),
      ("Your choices and rights", [
@@ -386,7 +390,22 @@ legal_page("/terms/", "Terms of Use", "The ground rules for using the site and t
      ("Governing law", [
         "These terms are governed by the laws of California, in the United States."]),
      ("Questions", [
-        f"Write to {HELLO}. For order questions, write to <a href=\"mailto:orders@unmaskedzodiac.com\">orders@unmaskedzodiac.com</a>."])],
+        f"Write to {HELLO}. For order questions, you can also write to <a href=\"mailto:orders@unmaskedzodiac.com\">orders@unmaskedzodiac.com</a>."])],
     "The terms for using The Unmasked Zodiac and its shop: for fun not diagnosis, sharing our graphics, and how orders work.")
+
+# ---------- Contact ----------
+CONTACT_TOPICS = ["Order question", "Something on the site", "Collabs and press", "Just saying hi"]
+contact_body = (sh("Contact", "Questions, ideas or just saying hi. A real person reads every message.", tag="h1")
+    + f'''<section class="pad band"><form class="card cform" id="cform" data-worker="{SHOP["worker"]}" data-sitekey="{escape(TURNSTILE_SITEKEY)}" novalidate>
+<div class="cf-row"><label for="cf-name">Your name</label><input id="cf-name" name="name" autocomplete="name" maxlength="100" required></div>
+<div class="cf-row"><label for="cf-email">Your email</label><input id="cf-email" name="email" type="email" autocomplete="email" maxlength="200" required><small>So we can write back. We won't add you to any list.</small></div>
+<div class="cf-row"><label for="cf-topic">Topic</label><select id="cf-topic" name="topic" required><option value="">Choose one</option>{"".join(f'<option>{escape(t)}</option>' for t in CONTACT_TOPICS)}</select><small id="cf-hint" hidden>Your order number helps. It's in your receipt email.</small></div>
+<div class="cf-row"><label for="cf-msg">Message</label><textarea id="cf-msg" name="message" rows="7" maxlength="5000" required></textarea></div>
+<div class="cf-hp" aria-hidden="true"><label for="cf-web">Leave this empty</label><input id="cf-web" name="website" tabindex="-1" autocomplete="off"></div>
+<div class="cf-ts" id="cf-ts"></div>
+<button class="btn solid" type="submit" id="cf-send">Send message</button>
+<p class="pdp-msg" id="cf-status" role="status" aria-live="polite"></p>
+</form></section>''')
+page("/contact/", "Contact \u00b7 The Unmasked Zodiac", "Write to The Unmasked Zodiac: order questions, ideas, collabs or just saying hi.", "", contact_body, data_page="contact", js=("/assets/contact.js",))
 
 page("/404.html", "Page not found \u00b7 The Unmasked Zodiac", "That page doesn't exist.", "", '''<section class="inv panel pad band soon"><p class="mono">404</p><h1>This page wandered off.</h1><p>It happens to the best of us. Try one of these instead.</p><div class="pnav" style="justify-content:flex-start"><a class="btn" href="/">Home</a><a class="btn" href="/signs/">Signs</a><a class="btn" href="/week/">This week</a></div></section>''', data_page="soon")

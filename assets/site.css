@@ -583,3 +583,16 @@ html.sky-open{overflow:hidden}
 .sp-empty{max-width:760px}
 .sp-empty h2{font-size:clamp(28px,3.4vw,44px);line-height:1;margin:14px 0 14px}
 .card.sp-empty p:not(.sp-tag){font-size:18px}
+/* Contact form */
+.cform{max-width:760px}
+.cf-row{display:flex;flex-direction:column;gap:8px;margin:0 0 20px}
+.cf-row label{font:500 14px/1.2 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.04em}
+.cf-row input,.cf-row select,.cf-row textarea{width:100%;padding:14px 14px;border:var(--rule) solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink);font:400 17px/1.4 "IBM Plex Sans",system-ui,sans-serif}
+.cf-row textarea{resize:vertical;min-height:160px}
+.cf-row input:focus-visible,.cf-row select:focus-visible,.cf-row textarea:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.cf-row small{font-size:14px}
+.cf-row small[hidden]{display:none}
+.cf-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cf-ts{margin:0 0 18px;min-height:65px}
+.cform .btn{min-width:220px}
+.cform h2{font-size:clamp(26px,3vw,38px);margin:10px 0 12px}

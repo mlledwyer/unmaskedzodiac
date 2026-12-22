@@ -9,6 +9,8 @@
 //   POST /shipping        Called by the checkout page when the customer finishes their address.
 //                         Asks Printful what shipping costs for that address and bag, and gives
 //                         Stripe those options (live shipping rates).
+//   POST /contact         The site's contact form. Checks Cloudflare Turnstile (spam protection),
+//                         then emails the message through Resend, with reply-to set to the sender.
 //   POST /stripe-webhook  Stripe calls this after a payment. It checks Stripe's signature,
 //                         then sends the order to Printful with the shipping method chosen.
 //
@@ -17,12 +19,17 @@
 //   PRINTFUL_TOKEN         Printful private token (orders, store products, webhooks).
 //   STRIPE_SECRET_KEY      Stripe secret key (sk_test_... while testing, sk_live_... when live).
 //   STRIPE_WEBHOOK_SECRET  Signing secret of the Stripe webhook (whsec_...).
+//   RESEND_API_KEY         Resend API key, for the contact form.
+//   TURNSTILE_SECRET       Secret key of the Cloudflare Turnstile widget on the contact page.
 //   Optional, for test orders with ?test=1 on the bag page: STRIPE_TEST_SECRET_KEY and
 //   STRIPE_TEST_WEBHOOK_SECRET from the Stripe sandbox. Test orders always reach Printful as drafts.
 //
 // Settings (plain text variables, all optional)
 //   PRINTFUL_CONFIRM   "1" sends paid orders straight to production. Anything else (the default)
 //                      makes them drafts that you confirm in the Printful dashboard.
+//   CONTACT_TO         Where contact form messages go. Default hello@unmaskedzodiac.com.
+//   CONTACT_FROM       Sender for those emails. Default "Unmasked Zodiac <contact@unmaskedzodiac.com>"
+//                      (needs the domain verified in Resend).
 //   STRIPE_PUBLISHABLE_KEY       Stripe publishable key (pk_live_...). Public, shown to the browser.
 //   STRIPE_TEST_PUBLISHABLE_KEY  Sandbox publishable key (pk_test_...), for ?test=1 orders.
 //   SHIP_COUNTRIES     Countries you ship to, comma separated. Default "US".
@@ -62,6 +69,10 @@ export default {
         if (!ALLOWED.includes(origin)) return send({ type: "error", message: "Shipping only works from unmaskedzodiac.com" }, 403);
         return shipping(request, env, send);
       }
+      if (url.pathname === "/contact" && request.method === "POST") {
+        if (!ALLOWED.includes(origin)) return send({ ok: false, error: "The form only works on unmaskedzodiac.com" }, 403);
+        return contact(request, env, send);
+      }
       if (url.pathname === "/stripe-webhook" && request.method === "POST") return webhook(request, env);
       return send({ ok: true, service: "unmasked-shop" });
     } catch (e) {
@@ -81,7 +92,7 @@ async function pf(env, path, init = {}) {
 async function health(env, send) {
   const r = await pf(env, "/store/products?limit=1");
   if (!r.ok) return send({ ok: false, printfulStatus: r.status, error: (r.body.error && r.body.error.message) || r.body.result || "Printful said no" }, 502);
-  return send({ ok: true, printfulStatus: r.status, products: r.body.paging ? r.body.paging.total : (r.body.result || []).length, stripe: !!env.STRIPE_SECRET_KEY, webhook: !!env.STRIPE_WEBHOOK_SECRET, publishable: (env.STRIPE_PUBLISHABLE_KEY || "").slice(0, 8), test: !!(env.STRIPE_TEST_SECRET_KEY && env.STRIPE_TEST_WEBHOOK_SECRET && env.STRIPE_TEST_PUBLISHABLE_KEY), confirm: env.PRINTFUL_CONFIRM === "1", version: 2 });
+  return send({ ok: true, printfulStatus: r.status, products: r.body.paging ? r.body.paging.total : (r.body.result || []).length, stripe: !!env.STRIPE_SECRET_KEY, webhook: !!env.STRIPE_WEBHOOK_SECRET, publishable: (env.STRIPE_PUBLISHABLE_KEY || "").slice(0, 8), test: !!(env.STRIPE_TEST_SECRET_KEY && env.STRIPE_TEST_WEBHOOK_SECRET && env.STRIPE_TEST_PUBLISHABLE_KEY), confirm: env.PRINTFUL_CONFIRM === "1", contact: !!(env.RESEND_API_KEY && env.TURNSTILE_SECRET), version: 3 });
 }
 
 // All products with their variants, trimmed to what the shop pages need.
@@ -308,4 +319,36 @@ async function webhook(request, env) {
   if (r.ok || (r.status === 400 && msg.includes("external") && msg.includes("exist"))) return new Response("Order sent to Printful", { status: 200 });
   // Anything else: tell Stripe it failed, so Stripe retries and the dashboard shows the error.
   return new Response("Printful order failed: " + r.status + " " + JSON.stringify(r.body).slice(0, 500), { status: 500 });
+}
+
+// ---------- Contact form ----------
+const TOPICS = ["Order question", "Something on the site", "Collabs and press", "Just saying hi"];
+async function contact(request, env, send) {
+  const b = await request.json().catch(() => ({}));
+  const clean = (v, n) => String(v == null ? "" : v).replace(/\r/g, "").trim().slice(0, n);
+  const name = clean(b.name, 100), email = clean(b.email, 200), topic = clean(b.topic, 60), message = clean(b.message, 5000);
+  // Hidden field that people never see; bots fill it in. Pretend it worked.
+  if (clean(b.website, 200)) return send({ ok: true });
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || message.length < 2 || !TOPICS.includes(topic))
+    return send({ ok: false, error: "Please fill in your name, a valid email, a topic and your message." }, 400);
+  if (!env.TURNSTILE_SECRET || !env.RESEND_API_KEY) return send({ ok: false, error: "The contact form isn't set up yet. Please try again soon." }, 503);
+
+  const v = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ secret: env.TURNSTILE_SECRET, response: String(b.token || ""), remoteip: request.headers.get("CF-Connecting-IP") || undefined })
+  }).then(r => r.json()).catch(() => ({ success: false }));
+  if (!v.success) return send({ ok: false, error: "We couldn't confirm you're a person. Please try the check again." }, 400);
+
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST", headers: { Authorization: "Bearer " + env.RESEND_API_KEY, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: env.CONTACT_FROM || "Unmasked Zodiac <contact@unmaskedzodiac.com>",
+      to: [env.CONTACT_TO || "hello@unmaskedzodiac.com"],
+      reply_to: email,
+      subject: `[Contact] ${topic}: ${name}`.slice(0, 200),
+      text: `${message}\n\n---\nFrom: ${name} <${email}>\nTopic: ${topic}\nSent from the contact form at unmaskedzodiac.com. Reply to this email to answer them.`
+    })
+  });
+  if (!r.ok) return send({ ok: false, error: "Your message didn't send. Please try again in a few minutes." }, 502);
+  return send({ ok: true });
 }
