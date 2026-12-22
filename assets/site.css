@@ -37,7 +37,7 @@ button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
 .nav a.link:hover{background:var(--ink);color:var(--bg)}
 .nav .tools{gap:0;padding:0}
 .tbtn{height:100%;min-width:64px;padding:0 16px;border:0;border-left:var(--rule) solid var(--ink);background:var(--bg);display:flex;align-items:center;justify-content:center;gap:8px;font:500 12px/1 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em}
-.tbtn:first-child{border-left:0}
+.tbtn:first-child,.bag-btn[hidden]+.tbtn{border-left:0}
 .tbtn:hover,.tbtn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .tbtn svg{width:18px;height:18px;flex:none}
 .menu-btn{display:none}
