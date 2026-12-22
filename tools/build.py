@@ -28,9 +28,10 @@ def signs():
 
 
 S = signs()
-NAV = [("signs", "/signs/", "Signs"), ("big3", "/big-three/", "Your Chart"), ("week", "/week/", "This week"), ("compat", "/compatibility/", "Compatibility")] + ([("shop", "/shop/", "Shop")] if SHOP_OPEN else []) + [("faq", "/faq/", "FAQ")]
+NAV = [("signs", "/signs/", "Signs"), ("big3", "/big-three/", "Your Chart"), ("week", "/week/", "This week"), ("compat", "/compatibility/", "Compatibility")] + ([("shop", "/shop/", "Shop")] if SHOP_OPEN else [])
 ICON_CALM = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8c3-3 5 3 8 0s5 3 8 0M2 13c3-3 5 3 8 0s5 3 8 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
 ICON_MODE = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg>'
+ICON_BAG = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13l-1 11h-11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/><path d="M7 9V5.5a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
 ICON_MENU = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2"/></svg>'
 DL = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9M4 6l4 4 4-4M2 14h12" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>'
 
@@ -60,20 +61,25 @@ def nav(active):
     links = "".join(f'<a class="link" href="{h}"{" aria-current=\"page\"" if k == active else ""}>{t}</a>' for k, h, t in NAV)
     drawer = "".join(f'<a href="{h}"{" aria-current=\"page\"" if k == active else ""}>{t}</a>' for k, h, t in [("home", "/", "Home")] + NAV)
     return f'''<a class="skip" href="#main">Skip to content</a>
-<header class="nav" style="--links:{len(NAV)}"><a class="brand" href="/" aria-label="The Unmasked Zodiac home"><img src="/logo.svg" alt="The Unmasked Zodiac" width="1082" height="387"></a>{links}<div class="tools"><button class="tbtn" id="calm" aria-pressed="false" title="Calm mode">{ICON_CALM}<span>Calm</span></button><button class="tbtn" id="mode" aria-pressed="false" title="Light or dark">{ICON_MODE}<span>Dark</span></button><button class="tbtn menu-btn" id="menu" aria-expanded="false" aria-controls="drawer" aria-pressed="false">{ICON_MENU}<span>Menu</span></button></div></header>
-<nav class="drawer" id="drawer" aria-label="Menu">{drawer}</nav>'''
+<header class="nav" style="--links:{len(NAV)}"><a class="brand" href="/" aria-label="The Unmasked Zodiac home"><img src="/logo.svg" alt="The Unmasked Zodiac" width="1082" height="387"></a>{links}<div class="tools"><button class="tbtn bag-btn" id="bagbtn" aria-expanded="false" aria-controls="minibag" data-open="{1 if SHOP_OPEN else 0}"{'' if SHOP_OPEN else ' hidden'}>{ICON_BAG}<span>Bag</span><b class="bagcount" hidden></b></button><button class="tbtn" id="calm" aria-pressed="false" title="Calm mode">{ICON_CALM}<span>Calm</span></button><button class="tbtn" id="mode" aria-pressed="false" title="Light or dark">{ICON_MODE}<span>Dark</span></button><button class="tbtn menu-btn" id="menu" aria-expanded="false" aria-controls="drawer" aria-pressed="false">{ICON_MENU}<span>Menu</span></button></div></header>
+<nav class="drawer" id="drawer" aria-label="Menu">{drawer}</nav>
+<div class="minibag" id="minibag" role="dialog" aria-label="Your bag" hidden></div>'''
 
 
 def footer():
-    SHOP_COL = '<div><h3>Shop</h3><ul><li><a href="/shop/">Shop</a></li><li><a href="/shop/bag/">Your bag</a></li><li><a href="/shop/policies/">Shipping and returns</a></li><li><a href="mailto:orders@unmaskedzodiac.com">Order questions</a></li></ul></div>' if SHOP_OPEN else ''
+    SHOP_COL = '<div><h3>Shop</h3><ul><li><a href="/shop/">Shop</a></li><li><a href="/shop/bag/">Your bag</a></li><li><a href="mailto:orders@unmaskedzodiac.com">Order questions</a></li></ul></div>' if SHOP_OPEN else ''
+    SHIP = '<li><a href="/shop/policies/">Shipping and returns</a></li>' if SHOP_OPEN else ''
+    SUPPORT = f'<div><h3>Support</h3><ul><li><a href="/faq/">FAQ</a></li>{SHIP}<li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Use</a></li></ul></div>'
+    NCOLS = 4 if SHOP_OPEN else 3
     a, b = (escape(x) for x in REVEAL)
     fine = ["Made for fun, not diagnosis", "Neurodivergence shows up differently in every person, and so do the stars"]
     one = "<span>" + "".join(f"{escape(x)}<i>&#9632;</i>" for x in fine * 2) + "</span>"
     return f'''<footer class="foot">
 <div class="marquee fine" aria-hidden="true"><div class="track">{one}{one}</div></div><p class="sr">Fine print: {". ".join(fine)}.</p>
-<div class="fcols">
-<div><h3>Explore</h3><ul><li><a href="/">Home</a></li><li><a href="/signs/">Signs</a></li><li><a href="/big-three/">Big Three</a></li><li><a href="/planets/">Planets</a></li><li><a href="/houses/">Houses</a></li><li><a href="/week/">This week</a></li><li><a href="/compatibility/">Compatibility</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
+<div class="fcols" style="--fcols:{NCOLS}">
+<div><h3>Explore</h3><ul><li><a href="/">Home</a></li><li><a href="/signs/">Signs</a></li><li><a href="/big-three/">Your Chart</a></li><li><a href="/week/">This week</a></li><li><a href="/compatibility/">Compatibility</a></li></ul></div>
 {SHOP_COL}
+{SUPPORT}
 <div><h3>Follow</h3><ul><li><a href="{INSTAGRAM}">Instagram</a></li><li><a href="#newsletter">Weekly email</a></li></ul></div>
 <div class="news"><h3>Your week, every Friday</h3><p>Get the new forecast for your sign in your inbox. One email a week, nothing else.</p><form id="newsletter" data-user="{escape(BUTTONDOWN_USER)}"><label class="sr" for="nl-email">Email address</label><input id="nl-email" type="email" name="email" placeholder="Your email" required autocomplete="email"><button type="submit">Sign up</button></form><small></small></div>
 </div>
@@ -311,5 +317,75 @@ pol = (sh("Shipping and returns", "Made to order, with a real person behind ever
        + "".join(f'<h2 id="{re.sub("[^a-z]+", "-", h.lower()).strip("-")}">{escape(h)}</h2>' + "".join(f"<p>{x[1]}</p>" if isinstance(x, tuple) else f"<p>{escape(x)}</p>" for x in ps) for h, ps in POL)
        + '</div></section>')
 page("/shop/policies/", "Shipping and returns \u00b7 The Unmasked Zodiac Shop", "Shipping, returns, payment and order questions for The Unmasked Zodiac shop.", "shop", pol, data_page="policies", extra_head="" if SHOP_OPEN else '<meta name="robots" content="noindex">')
+
+# ---------- Privacy Policy and Terms of Use ----------
+LEGAL_DATE = "December 22, 2026"
+HELLO = '<a href="mailto:hello@unmaskedzodiac.com">hello@unmaskedzodiac.com</a>'
+SHIPLINK = '<a href="/shop/policies/">Shipping and returns</a>'
+
+
+def legal_page(path, title, lede, intro, sections, desc):
+    body = (sh(title, lede, tag="h1") + '<section class="pad band"><div class="card pol">'
+            + f'<p class="mono">Last updated {LEGAL_DATE}</p>' + "".join(f"<p>{x}</p>" for x in intro)
+            + "".join(f'<h2 id="{re.sub("[^a-z]+", "-", h.lower()).strip("-")}">{escape(h)}</h2>' + "".join(f"<p>{x}</p>" for x in ps) for h, ps in sections)
+            + '</div></section>')
+    page(path, f"{title} \u00b7 The Unmasked Zodiac", desc, "", body, data_page="legal")
+
+
+legal_page("/privacy/", "Privacy Policy", "What we collect, why, and what we never do with it.",
+    ["The Unmasked Zodiac (unmaskedzodiac.com) is a neurodivergent astrology site with a small shop. This policy explains what information we collect, why we collect it and who it goes to.",
+     "The short version: we collect as little as we can, we never sell it, and we don't run ads."],
+    [("What stays on your device", [
+        "The site remembers your sign, spice level, Big Three picks, display settings and shop bag in your own browser, so they're there when you come back. This information stays on your device. We don't receive it.",
+        "Birth details you enter in the calculator are worked out right in your browser and never sent anywhere. They're kept only in your open tab during your visit, then cleared when you close it. If you choose to remember your chart, only which sign and house each planet is in is kept, on your device. You can forget it any time with the \u201cForget my chart\u201d link, or by clearing this site's data in your browser."]),
+     ("Visit counts", [
+        "We count visits with Cloudflare Web Analytics. It doesn't use cookies or follow you across other sites. It sees basic information like which page was viewed, the site you came from, your browser and device type, and your general location, and it never sees your birth details, your chart or your bag."]),
+     ("The weekly email", [
+        "If you sign up for the weekly forecast, your email address is held by our email service, Buttondown, and used only to send that email. Every email has an unsubscribe link, and you can ask us to delete your address any time."]),
+     ("Orders", [
+        "When you order from the shop, we collect what's needed to make and deliver it: your name, email address, shipping address and the items you bought.",
+        "Payments are handled by Stripe, and the payment form on our checkout page comes from Stripe. We never see or store your card number. Stripe uses cookies and information about your device on the checkout page to help prevent fraud, as described in Stripe's own privacy policy.",
+        "Our print partner, Printful, receives your name, shipping address and email to make your order, ship it and send you tracking.",
+        "We keep order records for as long as we need them for your order, customer service, and our tax and accounting records."]),
+     ("Emails about your order", [
+        "You'll get a receipt from Stripe when you pay and a tracking email when your order ships. We won't add you to any mailing list because you ordered. The weekly email is only for people who sign up for it."]),
+     ("What we never do", [
+        "We never sell or rent your information. We don't run ads or share your information for advertising. We only share it with the services named on this page, so they can do their part, or when the law requires it."]),
+     ("Your choices and rights", [
+        f"You can ask to see the information we have about you, correct it or delete it. Write to {HELLO} and a real person will help. We may need to keep some order details where the law requires it, such as for taxes.",
+        "If you live in California, you have the right to know what personal information we collect, to ask us to delete or correct it, and to use these rights without being treated differently. We don't sell or share personal information."]),
+     ("Children", [
+        f"The site isn't meant for children under 13, and we don't knowingly collect information from them. If you think a child has given us information, write to {HELLO} and we'll delete it."]),
+     ("Other sites", [
+        "Links to other sites, like Instagram, are covered by those sites' own privacy policies."]),
+     ("Changes and questions", [
+        f"If we change this policy, we'll update it here with a new date. Questions? Write to {HELLO}."])],
+    "How The Unmasked Zodiac handles your information: what stays on your device, visit counts, the weekly email and shop orders.")
+
+legal_page("/terms/", "Terms of Use", "The ground rules for using the site and the shop.",
+    ["These terms cover your use of unmaskedzodiac.com and anything you buy from our shop. By using the site, you agree to them."],
+    [("For fun, not diagnosis", [
+        "Everything here, including signs, forecasts, readings and charts, is for entertainment and self-reflection. It isn't medical, psychological or professional advice, and it isn't a diagnosis of ADHD, autism or any condition. If you have questions about your health, please talk with a qualified professional."]),
+     ("Our content", [
+        "The writing, designs, graphics and logo on this site belong to The Unmasked Zodiac. You're welcome to share the graphics the site makes for you, like forecasts, your birth sky and your reading, on social media for personal, non-commercial use. Please don't copy or resell our content or designs, or put them on products."]),
+     ("Using the site", [
+        "Please use the site the way it's meant to be used. Don't try to break it, overload it, copy it in bulk with automated tools, or use it to harm anyone."]),
+     ("Shop orders", [
+        "Prices are in US dollars and are shown before you pay. Shipping is priced at checkout for your address. Payment is handled securely by Stripe.",
+        f"Everything is made to order, so once your order goes into production it can't be changed or cancelled. Write to us right away if something needs fixing. If a product becomes unavailable or a price is shown in error, we may cancel the order and refund you in full. Returns and replacements are covered on {SHIPLINK}.",
+        "Colors can look a little different on screens than on the finished piece, and embroidery can vary slightly from piece to piece."]),
+     ("Links to other sites", [
+        "We link to other sites, like Instagram. We don't control them and aren't responsible for their content."]),
+     ("No guarantees", [
+        "We work hard to keep the site accurate and running, but it's provided as is. We can't promise it will always be available or error free, and forecasts and content may change."]),
+     ("Limits on liability", [
+        "To the extent the law allows, The Unmasked Zodiac isn't liable for indirect or consequential losses from using the site or the shop. For any order, our total responsibility is limited to the amount you paid for that order."]),
+     ("Changes to these terms", [
+        "If we update these terms, we'll post the new version here with a new date. Using the site after that means you accept the changes."]),
+     ("Governing law", [
+        "These terms are governed by the laws of California, in the United States."]),
+     ("Questions", [
+        f"Write to {HELLO}. For order questions, write to <a href=\"mailto:orders@unmaskedzodiac.com\">orders@unmaskedzodiac.com</a>."])],
+    "The terms for using The Unmasked Zodiac and its shop: for fun not diagnosis, sharing our graphics, and how orders work.")
 
 page("/404.html", "Page not found \u00b7 The Unmasked Zodiac", "That page doesn't exist.", "", '''<section class="inv panel pad band soon"><p class="mono">404</p><h1>This page wandered off.</h1><p>It happens to the best of us. Try one of these instead.</p><div class="pnav" style="justify-content:flex-start"><a class="btn" href="/">Home</a><a class="btn" href="/signs/">Signs</a><a class="btn" href="/week/">This week</a></div></section>''', data_page="soon")

@@ -110,16 +110,36 @@ async function saveImg(btn, url, name, hl){
 window.NDZ = {store, isDark, saveImg};
 }
 
-// Shop bag count on the Shop link in the menu (the bag lives in this browser).
+// Shop bag button and dropdown in the header (the bag lives in this browser, localStorage "ndz-bag").
+// While the shop is hidden, the button only shows once something is in the bag.
 (function(){
-  const draw = () => {
-    let n = 0; try{(JSON.parse(localStorage.getItem("ndz-bag")) || []).forEach(x => n += Number(x.q) || 0)}catch(e){}
-    document.querySelectorAll('.nav a[href="/shop/"], .drawer a[href="/shop/"]').forEach(a => {
-      let b = a.querySelector(".bagn");
-      if(!n){if(b) b.remove(); a.removeAttribute("aria-label"); return}
-      if(!b){b = document.createElement("span"); b.className = "bagn"; a.appendChild(b)}
-      b.textContent = n; a.setAttribute("aria-label", "Shop, " + n + (n === 1 ? " item" : " items") + " in your bag");
-    });
-  };
-  draw(); window.addEventListener("ndz-bag", draw); window.addEventListener("storage", e => {if(e.key === "ndz-bag") draw()});
+  const btn = document.getElementById("bagbtn"), box = document.getElementById("minibag");
+  if(!btn || !box) return;
+  const count = btn.querySelector(".bagcount");
+  const esc = t => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const money = (v, c) => {try{return new Intl.NumberFormat("en-US", {style:"currency", currency:c || "USD"}).format(Number(v) || 0)}catch(e){return "$" + (Number(v) || 0).toFixed(2)}};
+  const bag = () => {try{const b = JSON.parse(localStorage.getItem("ndz-bag")); return Array.isArray(b) ? b : []}catch(e){return []}};
+  const save = b => {try{localStorage.setItem("ndz-bag", JSON.stringify(b))}catch(e){} window.dispatchEvent(new Event("ndz-bag"))};
+  function badge(){
+    const b = bag(), n = b.reduce((s, x) => s + (Number(x.q) || 0), 0);
+    if(btn.dataset.open !== "1") btn.hidden = !n;
+    count.hidden = !n; count.textContent = n;
+    btn.setAttribute("aria-label", n ? `Your bag, ${n} ${n === 1 ? "item" : "items"}` : "Your bag, empty");
+    if(!box.hidden) draw();
+  }
+  function draw(){
+    const b = bag();
+    if(!b.length){box.innerHTML = `<p class="mb-empty">Your bag is empty.</p><a class="btn" href="/shop/">Visit the shop</a>`; return}
+    const sub = b.reduce((s, x) => s + Number(x.price) * x.q, 0);
+    box.innerHTML = `<h2 class="mb-h">Your bag</h2><ul class="mb-list">` + b.map((x, i) => `<li><img src="${esc(x.img)}" alt="" width="64" height="64"><span><b>${esc(x.title)}</b>${x.opt ? `<span class="mono">${esc(x.opt)}</span>` : ""}<span class="mono">Qty ${x.q} &middot; ${money(Number(x.price) * x.q, x.cur)}</span></span><button type="button" class="mb-rm" data-i="${i}" aria-label="Remove ${esc(x.title)}${x.opt ? ", " + esc(x.opt) : ""}">&times;</button></li>`).join("") + `</ul>`
+      + `<p class="mb-sub"><span>Subtotal</span><span>${money(sub, b[0].cur)}</span></p><p class="mb-note">Shipping is priced at checkout.</p>`
+      + `<div class="mb-go"><a class="btn" href="/shop/bag/">View bag</a><a class="btn solid" href="/shop/checkout/">Check out</a></div>`;
+    box.querySelectorAll(".mb-rm").forEach(r => r.addEventListener("click", () => {const b = bag(); b.splice(Number(r.dataset.i), 1); save(b); (box.querySelector(".mb-rm") || box.querySelector("a") || btn).focus()}));
+  }
+  function open(){draw(); box.hidden = false; btn.setAttribute("aria-expanded", "true"); btn.setAttribute("aria-pressed", "true"); const f = box.querySelector("a,button"); if(f) f.focus()}
+  function close(back){box.hidden = true; btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-pressed", "false"); if(back) btn.focus()}
+  btn.addEventListener("click", e => {e.stopPropagation(); box.hidden ? open() : close(true)});
+  document.addEventListener("click", e => {if(!box.hidden && !box.contains(e.target) && e.target !== btn) close(false)});
+  document.addEventListener("keydown", e => {if(e.key === "Escape" && !box.hidden) close(true)});
+  badge(); window.addEventListener("ndz-bag", badge); window.addEventListener("storage", e => {if(e.key === "ndz-bag") badge()});
 })();
