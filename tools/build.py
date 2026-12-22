@@ -347,6 +347,20 @@ _WEEKS = json.load(open(os.path.join(ROOT, "weeks", "index.json")))
 LATEST_WEEK = json.load(open(os.path.join(ROOT, "weeks", sorted(_WEEKS)[-1] + ".json"))) if _WEEKS else None
 
 
+def week_one(w, i):
+    """One sign's week as plain text inside the interactive view, for search engines and AI tools.
+    zodiac.js replaces it as soon as the page loads, so visitors see the normal view."""
+    if not w:
+        return ""
+    d0 = _dt.date.fromisoformat(w["start"]); x = S[i]
+    out = f'<h2>{escape(x["n"])} this week</h2>'
+    for j, dy in enumerate(w["signs"].get(x["n"].lower(), [])):
+        d = d0 + _dt.timedelta(days=j)
+        out += (f'<h3>{d.strftime("%a %b")} {d.day}: {escape(dy["title"])}</h3><p>Social battery {dy["battery"]} of 5.</p>'
+                f'<p>ADHD: {escape(dy["adhd"])}</p><p>Autism: {escape(dy["autism"])}</p><p>AuDHD: {escape(dy["audhd"])}</p><p>Tiny win: {escape(dy["win"])}</p>')
+    return out
+
+
 def week_static(w):
     """Every sign's week as plain HTML, closed by default, for search engines and AI tools (the interactive view is drawn by zodiac.js)."""
     if not w:
@@ -371,8 +385,7 @@ def week_static(w):
 week = f'''{sh("This week", "A new forecast every Friday. Pick your sign and spice level, and save any day as a story.", tag="h1")}
 <div class="wkbar" id="wkbar" hidden><label class="c-lab" for="wksel">Past weeks</label><div class="c-cell"><select id="wksel" aria-describedby="wknote"></select></div></div>
 <p class="wknote mono" id="wknote" role="status" hidden></p>
-<div class="stage">{WHEEL}<section aria-live="polite">{SPICE}<div id="wv"></div></section></div>
-{week_static(LATEST_WEEK)}
+<div class="stage">{WHEEL}<section aria-live="polite">{SPICE}<div id="wv">{week_one(LATEST_WEEK, season_index())}</div></section></div>
 <section>{GRID}</section>'''
 page("/week/", "This week's forecast \u00b7 The Unmasked Zodiac", "This week's neurodivergent horoscope for every sign at every spice level, with a daily social battery and a tiny win.", "week", week, data_page="week", zodiac=True, ld=week_ld(LATEST_WEEK))
 
