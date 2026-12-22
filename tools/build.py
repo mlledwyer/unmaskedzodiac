@@ -3,7 +3,8 @@
 Run after changing layout, copy, the FAQ, or sign profiles:
   python3 tools/build.py
 Weekly forecast runs don't need this: the pages load weeks/*.json themselves.
-Writes index.html, signs/, signs/<sign>/, big-three/, week/, faq/, compatibility/, shop/.
+Writes index.html, signs/, signs/<sign>/, big-three/, week/, faq/, compatibility/, planets/, houses/ and the shop
+(shop/, shop/<product>/, shop/bag/, shop/thanks/, shop/policies/). Product copy lives in assets/shop.json.
 """
 import json, os, re, subprocess
 from html import escape
@@ -46,7 +47,8 @@ FAQ = [
     ("How are the forecasts made?", ["The sign profiles and weekly forecasts are written with the help of AI. Each week's forecast is checked against that week's real sky events, like moon phases and the Sun changing signs, and against our own rules: kind, specific, never shaming, and never medical advice."]),
     ("Can I share the graphics?", ["Please do. Every profile card, week and daily story has a Save button. On a phone it opens your share sheet, so you can post straight to your Story. The image matches your spice level and light or dark mode."]),
     ("What is calm mode?", ["Calm mode turns off movement on the site, softens the contrast from pure black and white to gentler tones, removes the hard shadows, and makes the text a little larger and roomier. Turn it on with the wave button in the menu. The site remembers your choice."]),
-    ("Does the site keep any information about me?", ["The site remembers your sign, spice level, Big Three picks and display settings in your own browser, so they're there when you come back. Birth details you enter in the calculator are kept only in your open tab during your visit, then cleared, and never sent anywhere. If you choose to remember your chart, only which sign and house each planet is in is kept, on your device. We count visits with Cloudflare Web Analytics, which doesn't use cookies or follow you across other sites. It never sees your birth details or your chart. There are no accounts. If you sign up for the weekly email, your address is held by our email service, Buttondown, and you can unsubscribe any time."]),
+    ("Does the site keep any information about me?", ["The site remembers your sign, spice level, Big Three picks and display settings in your own browser, so they're there when you come back. Birth details you enter in the calculator are kept only in your open tab during your visit, then cleared, and never sent anywhere. If you choose to remember your chart, only which sign and house each planet is in is kept, on your device. We count visits with Cloudflare Web Analytics, which doesn't use cookies or follow you across other sites. It never sees your birth details or your chart. There are no accounts. If you sign up for the weekly email, your address is held by our email service, Buttondown, and you can unsubscribe any time. If you order from the shop, Stripe handles your payment and our print partner Printful gets your name, address and email to make and ship your order."]),
+    ("How does the shop work?", [("html", 'Everything is made to order by our print partner, Printful, after you buy it. Payment goes through Stripe, and you get an email with tracking when your order ships. Shipping, returns and order questions are on <a href="/shop/policies/">Shipping and returns</a>.')]),
 ]
 
 
@@ -66,7 +68,7 @@ def footer():
 <div class="marquee fine" aria-hidden="true"><div class="track">{one}{one}</div></div><p class="sr">Fine print: {". ".join(fine)}.</p>
 <div class="fcols">
 <div><h3>Explore</h3><ul><li><a href="/">Home</a></li><li><a href="/signs/">Signs</a></li><li><a href="/big-three/">Big Three</a></li><li><a href="/planets/">Planets</a></li><li><a href="/houses/">Houses</a></li><li><a href="/week/">This week</a></li><li><a href="/compatibility/">Compatibility</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
-<div><h3>Coming soon</h3><ul><li><a href="/shop/">Shop</a></li></ul></div>
+<div><h3>Shop</h3><ul><li><a href="/shop/">Shop</a></li><li><a href="/shop/bag/">Your bag</a></li><li><a href="/shop/policies/">Shipping and returns</a></li><li><a href="mailto:orders@unmaskedzodiac.com">Order questions</a></li></ul></div>
 <div><h3>Follow</h3><ul><li><a href="{INSTAGRAM}">Instagram</a></li><li><a href="#newsletter">Weekly email</a></li></ul></div>
 <div class="news"><h3>Your week, every Friday</h3><p>Get the new forecast for your sign in your inbox. One email a week, nothing else.</p><form id="newsletter" data-user="{escape(BUTTONDOWN_USER)}"><label class="sr" for="nl-email">Email address</label><input id="nl-email" type="email" name="email" placeholder="Your email" required autocomplete="email"><button type="submit">Sign up</button></form><small></small></div>
 </div>
@@ -228,6 +230,75 @@ for i, x in enumerate(HO):
     page(f"/houses/{x['k']}/", f"{x['n']}: {x['sub']} \u00b7 The Unmasked Zodiac", f"{x['n']} in astrology, unmasked: {x['sub'].lower()}, at every spice level. " + ", ".join(f"{n}: {x[k][0]}" for k, n in LVLS) + ". For fun, not diagnosis.", "big3",
          chart_detail("houses", HO, i, "/houses/", "houses"), data_page="chart", js=("/assets/chart.js",))
 
-page("/shop/", "Shop (coming soon) \u00b7 The Unmasked Zodiac", "The Unmasked Zodiac shop is coming soon.", "shop", soon("The shop is coming.", "Things for your sign and your spice level. Sign up for the weekly email to hear first."), data_page="soon")
+# ---------- Shop ----------
+SHOP = json.load(open(os.path.join(ROOT, "assets", "shop.json")))
+FLAME = '<svg viewBox="0 0 16 22" aria-hidden="true"><path fill="currentColor" d="M8 1c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 2-7 1 1 2 2 2 4 1-3 2-5 2-9z"/></svg>'
+SHOP_JS = ("/assets/shop.js",)
+ORDERS = '<a href="mailto:orders@unmaskedzodiac.com">orders@unmaskedzodiac.com</a>'
+
+
+def flames(n):
+    return '<span class="fl">' + FLAME * n + '</span>'
+
+
+def shop_cfg(extra=None):
+    cfg = {"worker": SHOP["worker"], "checkout": SHOP["checkout"], "products": [{k: p[k] for k in ("slug", "printful_id", "match", "title", "image")} for p in SHOP["products"]]}
+    if extra:
+        cfg.update(extra)
+    return '<script type="application/json" id="shop-cfg">' + json.dumps(cfg).replace("</", "<\\/") + '</script>'
+
+
+def tag(p):
+    return f'<p class="mono sp-tag">{escape(p["tagline"])} {flames(p["level"])}</p>'
+
+
+def shop_card(p):
+    return (f'<a class="card sp-card" href="/shop/{p["slug"]}/" data-slug="{p["slug"]}"><span class="sp-img"><img src="{p["image"]}" alt="{escape(p["alt"])}" width="1200" height="1200" loading="lazy"></span>'
+            f'<span class="sp-txt">{tag(p)}<span class="sp-name">{escape(p["title"])}</span><span class="sp-price" data-price>&nbsp;</span></span></a>')
+
+
+shop_home = (sh("Shop", "Wear your spice level. Everything is made to order, just for you.", tag="h1")
+             + '<section class="pad band"><div class="sp-grid">' + "".join(shop_card(p) for p in SHOP["products"]) + '</div></section>'
+             + f'<section class="inv panel pad band"><p class="mono">Made to order</p><h2>Made for you, not for a warehouse.</h2><p>Each piece is made after you order it, then shipped straight to you. {escape(SHOP["ship_note"])} Questions about an order? Write to {ORDERS} and a real person will help.</p><a class="btn" href="/shop/policies/">Shipping and returns</a></section>')
+page("/shop/", "Shop \u00b7 The Unmasked Zodiac", "Wear your spice level: neurodivergent zodiac pieces for ADHD, Autism and AuDHD, made to order.", "shop", shop_home, data_page="shop", js=SHOP_JS, extra_head=shop_cfg())
+
+for p in SHOP["products"]:
+    url = f'/shop/{p["slug"]}/'
+    ld = {"@context": "https://schema.org", "@type": "Product", "name": p["title"], "description": p["seo"]["meta"], "image": SITE + p["image"], "brand": {"@type": "Brand", "name": "The Unmasked Zodiac"}, "category": p["category"], "url": SITE + url}
+    long = "".join(f"<p>{escape(x)}</p>" for x in p["long"])
+    dets = "".join(f"<li>{escape(x)}</li>" for x in p["details"])
+    body = f'''<section class="pad band pdp-wrap"><nav class="crumb mono" aria-label="Breadcrumb"><a href="/shop/">Shop</a><span aria-hidden="true">/</span><span>{escape(p["title"])}</span></nav>
+<div class="pdp" data-slug="{p["slug"]}">
+<div class="pdp-gal"><div class="card pdp-main"><img id="pd-img" src="{p["image"]}" alt="{escape(p["alt"])}" width="1200" height="1200"></div><div class="pdp-thumbs" id="pd-thumbs"></div></div>
+<div class="card pdp-info">{tag(p)}<h1>{escape(p["title"])}</h1><p class="pdp-price" id="pd-price" aria-live="polite">&nbsp;</p><p class="pdp-short">{escape(p["short"])}</p>
+<div class="pdp-opts" id="pd-opts"></div>
+<div class="pdp-buy"><div class="qty" role="group" aria-label="Quantity"><button type="button" data-q="-1" aria-label="One fewer">&minus;</button><input id="pd-q" type="number" inputmode="numeric" min="1" max="10" value="1" aria-label="Quantity"><button type="button" data-q="1" aria-label="One more">+</button></div><button class="btn solid" id="pd-add" type="button" disabled>Loading</button></div>
+<p class="pdp-msg" id="pd-msg" aria-live="polite"></p>
+<ul class="pdp-facts"><li>Made to order, just for you</li><li>{escape(SHOP["ship_note"])}</li><li>Questions? {ORDERS}</li></ul>
+</div></div></section>
+{sh("The story", "What the flames mean.")}
+<section class="pad band pdp-more"><div class="pdp-long">{long}</div><div class="card pdp-det"><h2>Details</h2><ul>{dets}</ul><details class="pdp-maker" id="pd-maker" hidden><summary>Fit and fabric</summary><div id="pd-maker-txt"></div></details><p class="pdp-pol"><a href="/shop/policies/">Shipping and returns</a></p></div></section>'''
+    page(url, f'{p["title"]} \u00b7 The Unmasked Zodiac Shop', p["seo"]["meta"], "shop", body, data_page="product", js=SHOP_JS,
+         og_image=p["image"], extra_head=shop_cfg({"slug": p["slug"]}) + '<script type="application/ld+json">' + json.dumps(ld) + '</script>')
+
+bag = (sh("Your bag", "Everything is made to order after you check out.", tag="h1")
+       + f'''<section class="pad band"><div class="bag" id="bag"><div class="card bag-list" id="bag-list"><p class="bag-empty">Loading your bag.</p></div>
+<aside class="card bag-sum" aria-label="Order summary"><h2>Summary</h2><dl><div><dt>Subtotal</dt><dd id="bag-sub">$0.00</dd></div><div><dt>Shipping</dt><dd>At checkout</dd></div></dl><p class="bag-note">{escape(SHOP["ship_note"])} Tax, if any, is added at checkout.</p><button class="btn solid" id="bag-go" type="button" disabled>Check out</button><p class="pdp-msg" id="bag-msg" aria-live="polite"></p><p class="bag-note">Secure checkout by Stripe. We never see your card number.</p></aside></div></section>''')
+page("/shop/bag/", "Your bag \u00b7 The Unmasked Zodiac Shop", "Your bag at The Unmasked Zodiac shop.", "shop", bag, data_page="bag", js=SHOP_JS, extra_head=shop_cfg() + '<meta name="robots" content="noindex">')
+
+thanks = f'''<section class="inv panel pad band soon"><p class="mono">Order placed</p><h1>Thank you. It's being made just for you.</h1><p>Your receipt is on its way to your email. Your order is made after you buy it, and you'll get another email with tracking as soon as it ships.</p><p>Questions about your order? Write to {ORDERS} and a real person will help.</p><div class="pnav" style="justify-content:flex-start"><a class="btn" href="/week/">This week's forecast</a><a class="btn" href="/shop/">Back to the shop</a></div></section>'''
+page("/shop/thanks/", "Thank you \u00b7 The Unmasked Zodiac Shop", "Thank you for your order.", "shop", thanks, data_page="thanks", js=SHOP_JS, extra_head=shop_cfg() + '<meta name="robots" content="noindex">')
+
+POL = [
+    ("Shipping", ["Everything in the shop is made to order. Once you order, it usually takes 2 to 7 business days to make, then it ships. You'll get an email with tracking as soon as it's on its way.", SHOP["ship_note"] + " For now, we ship within the United States."]),
+    ("Returns and exchanges", ["Because each piece is made just for you, we can't take returns or exchanges for a change of mind or the wrong size, so please check the details before you order.", ("html", f"If your order arrives damaged, misprinted or isn't what you ordered, email {ORDERS} within 30 days of delivery with your order number and a photo. We'll send a replacement or a refund. If your package goes missing, write to us and we'll sort it out.")]),
+    ("Payment and your details", ["Payments are handled by Stripe. We never see or store your card number. To make and ship your order, our print partner Printful receives your name, shipping address and email. We don't use your details for anything else, and we never sell them."]),
+    ("Colors and embroidery", ["Colors can look a little different on screens than on the finished piece, and embroidery can vary slightly from piece to piece. That's part of it being made for you."]),
+    ("Questions", [("html", f"Write to {ORDERS} and a real person will help.")]),
+]
+pol = (sh("Shipping and returns", "Made to order, with a real person behind every order.", tag="h1") + '<section class="pad band"><div class="card pol">'
+       + "".join(f'<h2 id="{re.sub("[^a-z]+", "-", h.lower()).strip("-")}">{escape(h)}</h2>' + "".join(f"<p>{x[1]}</p>" if isinstance(x, tuple) else f"<p>{escape(x)}</p>" for x in ps) for h, ps in POL)
+       + '</div></section>')
+page("/shop/policies/", "Shipping and returns \u00b7 The Unmasked Zodiac Shop", "Shipping, returns, payment and order questions for The Unmasked Zodiac shop.", "shop", pol, data_page="policies")
 
 page("/404.html", "Page not found \u00b7 The Unmasked Zodiac", "That page doesn't exist.", "", '''<section class="inv panel pad band soon"><p class="mono">404</p><h1>This page wandered off.</h1><p>It happens to the best of us. Try one of these instead.</p><div class="pnav" style="justify-content:flex-start"><a class="btn" href="/">Home</a><a class="btn" href="/signs/">Signs</a><a class="btn" href="/week/">This week</a></div></section>''', data_page="soon")

@@ -109,3 +109,17 @@ async function saveImg(btn, url, name, hl){
 
 window.NDZ = {store, isDark, saveImg};
 }
+
+// Shop bag count on the Shop link in the menu (the bag lives in this browser).
+(function(){
+  const draw = () => {
+    let n = 0; try{(JSON.parse(localStorage.getItem("ndz-bag")) || []).forEach(x => n += Number(x.q) || 0)}catch(e){}
+    document.querySelectorAll('.nav a[href="/shop/"], .drawer a[href="/shop/"]').forEach(a => {
+      let b = a.querySelector(".bagn");
+      if(!n){if(b) b.remove(); a.removeAttribute("aria-label"); return}
+      if(!b){b = document.createElement("span"); b.className = "bagn"; a.appendChild(b)}
+      b.textContent = n; a.setAttribute("aria-label", "Shop, " + n + (n === 1 ? " item" : " items") + " in your bag");
+    });
+  };
+  draw(); window.addEventListener("ndz-bag", draw); window.addEventListener("storage", e => {if(e.key === "ndz-bag") draw()});
+})();
