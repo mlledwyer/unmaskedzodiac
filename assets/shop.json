@@ -1,6 +1,6 @@
 {
   "worker": "https://unmasked-shop.shannon-1a8.workers.dev",
-  "checkout": false,
+  "checkout": true,
   "ship_note": "Flat $6.00 shipping in the US.",
   "products": [
     {
