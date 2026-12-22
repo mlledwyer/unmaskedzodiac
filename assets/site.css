@@ -545,3 +545,15 @@ html.sky-open{overflow:hidden}
 .swatches label:hover span{outline:3px solid var(--ink);outline-offset:3px}
 .swatches input:focus-visible+span{outline:3px dashed var(--ink);outline-offset:3px}
 .swatches input:disabled+span{opacity:.35;cursor:not-allowed;background-image:linear-gradient(to top right,transparent calc(50% - 2px),var(--ink) calc(50% - 2px),var(--ink) calc(50% + 2px),transparent calc(50% + 2px))!important}
+.co-form{min-height:420px}
+.card .co-load{margin:0;font:500 15px/1.3 "IBM Plex Mono",monospace;text-transform:uppercase}
+.card .co-test{display:inline-block;margin:0 0 18px;padding:6px 10px;background:var(--ink);color:var(--bg)}
+.co-items{list-style:none;margin:0 0 16px;padding:0}
+.card .co-items li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;padding:0 0 14px;margin:0;font-size:15px}
+.card .co-items li::before{content:none}
+.co-items img{display:block;width:56px;height:56px;object-fit:cover;border:var(--rule) solid var(--ink);background:#fff}
+.co-items b{display:block;font-weight:600}
+.co-items .mono{display:block;font-size:12px;margin-top:2px}
+.bag-sum .co-total dt,.bag-sum .co-total dd{font-weight:700;font-size:17px}
+.card .co-items{border-top:0}
+.card .co-items li{border-bottom:0}

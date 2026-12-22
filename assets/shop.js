@@ -9,6 +9,12 @@ const BAG = "ndz-bag";
 const getBag = () => {try{const b = JSON.parse(localStorage.getItem(BAG)); return Array.isArray(b) ? b : []}catch(e){return []}};
 const setBag = b => {try{localStorage.setItem(BAG, JSON.stringify(b))}catch(e){} window.dispatchEvent(new Event("ndz-bag"))};
 const money = (v, cur) => new Intl.NumberFormat("en-US", {style:"currency", currency:cur || "USD"}).format(Number(v) || 0);
+// ?test=1 on any shop page turns on Stripe sandbox checkout for this visit; ?test=0 turns it off.
+const testMode = () => {
+  const q = new URLSearchParams(location.search).get("test");
+  try{if(q === "1") sessionStorage.setItem("ndz-shop-test", "1"); if(q === "0") sessionStorage.removeItem("ndz-shop-test"); return sessionStorage.getItem("ndz-shop-test") === "1"}catch(e){return q === "1"}
+};
+testMode();
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 let live = null;
@@ -140,17 +146,78 @@ if(page === "bag"){
     b.forEach(x => {const v = by.get(x.id); if(!v || !v.available) gone.add(x.id); else {x.price = v.price; x.cur = v.currency; if(v.image) x.img = v.image}});
     setBag(b); draw();
   }).catch(() => {});
-  go.addEventListener("click", async () => {
-    const b = getBag(); if(!b.length || !C.checkout) return;
-    go.disabled = true; go.textContent = "Opening checkout"; bmsg.textContent = "";
-    try{
-      const r = await fetch(C.worker + "/checkout", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({items:b.map(x => ({id:x.id, q:x.q}))})});
-      const d = await r.json().catch(() => ({}));
-      if(r.ok && d.url){location.href = d.url; return}
-      bmsg.textContent = d.error || "Checkout didn't open. Please try again.";
-    }catch(e){bmsg.textContent = "Checkout didn't open. Please check your connection and try again."}
-    go.disabled = false; go.textContent = "Check out";
+  go.addEventListener("click", () => {
+    if(!getBag().length || !C.checkout) return;
+    location.href = "/shop/checkout/";
   });
+  if(testMode()) bmsg.textContent = "Test mode is on: checkout uses Stripe's sandbox, and no real payment is taken.";
+}
+
+// ---------- Checkout (Stripe's embedded form, with live shipping from Printful) ----------
+if(page === "checkout"){
+  const b = getBag(), msg = $("co-msg");
+  if(!b.length || !C.checkout){location.replace("/shop/bag/")}
+  else{
+    $("co-items").innerHTML = b.map(x => `<li><img src="${esc(x.img)}" alt="" width="56" height="56"><span><b>${esc(x.title)}</b>${x.opt ? `<span class="mono">${esc(x.opt)}</span>` : ""}<span class="mono">Qty ${x.q}</span></span><span>${money(Number(x.price) * x.q, x.cur)}</span></li>`).join("");
+    $("co-sub").textContent = money(b.reduce((s, x) => s + Number(x.price) * x.q, 0), b[0].cur);
+    const fail = t => {$("co-load").hidden = true; msg.innerHTML = esc(t) + ` <a href="/shop/bag/">Back to your bag</a>`};
+    const script = src => new Promise((ok, no) => {if(window.Stripe) return ok(); const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => no(new Error("load")); document.head.appendChild(s)});
+    const updateShip = async (id, details) => {
+      const r = await fetch(C.worker + "/shipping", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({checkout_session_id:id, shipping_details:details})});
+      const d = await r.json().catch(() => ({type:"error", message:"We couldn't price shipping. Please try again."}));
+      if(d.type === "error") throw new Error(d.message);
+      return d;
+    };
+    (async () => {
+      let d;
+      try{
+        const r = await fetch(C.worker + "/checkout", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({items:b.map(x => ({id:x.id, q:x.q})), test:testMode()})});
+        d = await r.json().catch(() => ({}));
+        if(!r.ok || !d.clientSecret || !d.publishableKey) return fail(d.error || "Checkout didn't open. Please try again in a minute.");
+      }catch(e){return fail("Checkout didn't open. Please check your connection and try again.")}
+      if(d.test) $("co-test").hidden = false;
+      try{await script("https://js.stripe.com/endive/stripe.js")}
+      catch(e){return fail("The secure payment form didn't load. If you use an ad or script blocker, please allow js.stripe.com on this page.")}
+      try{
+        const css = getComputedStyle(document.documentElement), bg = css.getPropertyValue("--bg").trim() || "#fff", ink = css.getPropertyValue("--ink").trim() || "#000";
+        const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme:dark)").matches;
+        const appearance = {theme: dark ? "night" : "stripe", variables: {colorPrimary: ink, colorBackground: bg, colorText: ink, borderRadius: "0px", fontFamily: '"IBM Plex Sans", system-ui, sans-serif', fontSizeBase: "16px", spacingUnit: "4px"}};
+        const checkout = await Stripe(d.publishableKey).initCheckoutFormSdk({clientSecret: d.clientSecret, appearance});
+        const form = checkout.createForm({layout: "expanded"});
+        form.mount("#checkout-form");
+        $("co-load").hidden = true;
+        const la = await checkout.loadActions();
+        if(la.type !== "success") return fail("Checkout didn't open. Please try again in a minute.");
+        const actions = la.actions;
+        let priced = false;
+        const totals = () => {
+          try{
+            const s = actions.getSession(), t = s.total || {};
+            if(t.subtotal) $("co-sub").textContent = t.subtotal.amount;
+            $("co-ship").textContent = !priced ? "Add your address" : (t.shippingRate && t.shippingRate.minorUnitsAmount ? t.shippingRate.amount : "Free");
+            if(t.total) $("co-total").textContent = priced ? t.total.amount : "With shipping";
+          }catch(e){}
+        };
+        try{checkout.on("change", totals)}catch(e){}
+        totals();
+        let done = false;
+        form.on("change", async ev => {
+          const complete = !!(ev && ev.status && ev.status.shippingAddress && ev.status.shippingAddress.complete);
+          if(complete && !done){
+            done = true; priced = false; $("co-ship").textContent = "Pricing for your address";
+            try{await actions.runServerUpdate(() => updateShip(actions.getSession().id, ev.value && ev.value.shippingAddress)); priced = true; msg.textContent = ""}
+            catch(e){done = false; msg.textContent = (e && e.message) || "We couldn't price shipping. Please check your address."}
+            totals();
+          }else if(!complete && done){done = false; priced = false; totals()}
+        });
+        form.on("confirm", async ev => {
+          msg.textContent = "";
+          try{await actions.confirm({formConfirmEvent: ev})}
+          catch(e){msg.textContent = "Your payment didn't go through. Please check your details and try again."}
+        });
+      }catch(e){fail("Checkout didn't open. Please try again in a minute.")}
+    })();
+  }
 }
 
 // ---------- Thank you ----------

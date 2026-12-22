@@ -1,7 +1,7 @@
 {
   "worker": "https://unmasked-shop.shannon-1a8.workers.dev",
   "checkout": true,
-  "ship_note": "Flat $6.00 shipping in the US.",
+  "ship_note": "Shipping is priced for your address at checkout.",
   "products": [
     {
       "slug": "triple-flame-beanie",
