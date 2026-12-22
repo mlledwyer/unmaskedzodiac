@@ -790,6 +790,18 @@
   ],
   "sky": null
  },
+ "about": {
+  "kicker": "Meet Shannon",
+  "title": "About the Unmasked Zodiac",
+  "lines": [
+   [
+    "Forever tinkerer",
+    "Late diagnosed",
+    "Sagittarius"
+   ]
+  ],
+  "sky": null
+ },
  "contact": {
   "kicker": "The Unmasked Zodiac",
   "title": "Contact",

@@ -178,8 +178,34 @@ if($("wv") || $("today")){
     try{
       const list = await (await fetch("/weeks/index.json", {cache:"no-store"})).json();
       const now = new Date(); now.setHours(0,0,0,0);
-      const ok = list.filter(d => pd(d) <= now).sort(); const pickd = ok.length ? ok[ok.length-1] : list.slice().sort()[0];
+      const ok = list.filter(d => pd(d) <= now).sort(); const cur = ok.length ? ok[ok.length-1] : list.slice().sort()[0];
+      // Past weeks: ?w=YYYY-MM-DD opens a saved week (This week page only)
+      const sel = $("wksel"), bar = $("wkbar"), note = $("wknote"), allwk = $("allwk");
+      const wanted = new URLSearchParams(location.search).get("w");
+      let pickd = sel && wanted && ok.includes(wanted) ? wanted : cur;
+      const rng = d => {const a = pd(d), b = new Date(a.getFullYear(), a.getMonth(), a.getDate()+6), o = {month:"short", day:"numeric"};
+        return a.toLocaleDateString("en-US", o)+" to "+b.toLocaleDateString("en-US", o)+", "+b.getFullYear()};
+      const mark = () => {
+        const past = pickd !== cur;
+        if(note){ note.hidden = !past; note.innerHTML = past ? "You're reading a past forecast: "+esc(rng(pickd))+'.<a href="/week/">Go to this week</a>' : ""; }
+        if(allwk) allwk.hidden = past;
+        document.body.toggleAttribute("data-pastweek", past);   // past graphics are pruned, so hide Save
+      };
+      if(sel && bar && ok.length > 1){
+        sel.innerHTML = ok.slice().reverse().map(d => '<option value="'+d+'"'+(d === pickd ? " selected" : "")+'>'+esc(rng(d))+(d === cur ? " (this week)" : "")+'</option>').join("");
+        bar.hidden = false;
+        sel.addEventListener("change", async () => {
+          const d = sel.value;
+          try{
+            const w = await (await fetch("/weeks/"+encodeURIComponent(d)+".json", {cache:"no-store"})).json();
+            WEEK = w; pickd = d; WERR = false;
+            history.replaceState(null, "", d === cur ? location.pathname : location.pathname+"?w="+encodeURIComponent(d));
+          }catch(e){WERR = true}
+          mark(); render();
+        });
+      }
       WEEK = await (await fetch("/weeks/"+encodeURIComponent(pickd)+".json", {cache:"no-store"})).json();
+      mark();
     }catch(e){WERR = true}
     render();
   })();

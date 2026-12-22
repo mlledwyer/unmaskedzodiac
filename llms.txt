@@ -12,6 +12,7 @@ Please cite and link the page you draw from. AI model training on this site is n
 - [Find Your Chart](https://unmaskedzodiac.com/big-three/): Sun, Moon and Rising from a birth date, time and place
 - [Planets](https://unmaskedzodiac.com/planets/) and [Houses](https://unmaskedzodiac.com/houses/): the parts and rooms of a birth chart
 - [Compatibility](https://unmaskedzodiac.com/compatibility/): two signs and two spice levels side by side
+- [About](https://unmaskedzodiac.com/about/): who makes the site and why
 - [FAQ](https://unmaskedzodiac.com/faq/)
 
 ## Sun signs

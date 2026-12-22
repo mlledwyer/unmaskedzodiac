@@ -71,7 +71,7 @@ def nav(active):
 def footer():
     SHOP_COL = '<div><h3>Shop</h3><ul><li><a href="/shop/">Shop</a></li><li><a href="/shop/bag/">Your bag</a></li><li><a href="mailto:orders@unmaskedzodiac.com">Order questions</a></li></ul></div>' if SHOP_OPEN else ''
     SHIP = '<li><a href="/shop/policies/">Shipping and returns</a></li>' if SHOP_OPEN else ''
-    SUPPORT = f'<div><h3>Support</h3><ul><li><a href="/faq/">FAQ</a></li>{SHIP}<li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Use</a></li><li><a href="/contact/">Contact</a></li></ul></div>'
+    SUPPORT = f'<div><h3>Support</h3><ul><li><a href="/about/">About</a></li><li><a href="/faq/">FAQ</a></li>{SHIP}<li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Use</a></li><li><a href="/contact/">Contact</a></li></ul></div>'
     NCOLS = 4 if SHOP_OPEN else 3
     a, b = (escape(x) for x in REVEAL)
     fine = ["Made for fun, not diagnosis", "Neurodivergence shows up differently in every person, and so do the stars"]
@@ -134,6 +134,8 @@ def og_spec(path, title):
         spec.update(kicker="Two signs, two spice levels", title="Compatibility", lines=[["Where you click", "Where you clash"]])
     elif path in ("/planets/", "/houses/"):
         spec.update(kicker="Find your chart", lines=[["ADHD", "Autism", "AuDHD"]])
+    elif path == "/about/":
+        spec.update(kicker="Meet Shannon", title="About the Unmasked Zodiac", lines=[["Forever tinkerer", "Late diagnosed", "Sagittarius"]])
     elif path == "/faq/":
         spec.update(kicker="For fun, not diagnosis", title="Questions", lines=[["ADHD", "Autism", "AuDHD"]])
     elif m and m.group(1) == "signs":
@@ -362,11 +364,13 @@ def week_static(w):
                      f'<p><b>ADHD:</b> {escape(dy["adhd"])}</p><p><b>Autism:</b> {escape(dy["autism"])}</p><p><b>AuDHD:</b> {escape(dy["audhd"])}</p>'
                      f'<p><b>Tiny win:</b> {escape(dy["win"])}</p></section>')
         out.append(f'<details><summary><span class="g">{x["g"]}\uFE0E</span> {escape(x["n"])} this week</summary><div class="ans">{body}</div></details>')
-    return (f'<section>{sh("Every sign this week", f"The full forecast for {rng}, every sign at every spice level. {escape(w.get("note", ""))}")}'
+    return (f'<section id="allwk">{sh("Every sign this week", f"The full forecast for {rng}, every sign at every spice level. {escape(w.get("note", ""))}")}'
             f'<div class="pad band"><div class="faq allwk">{"".join(out)}</div></div></section>')
 
 
 week = f'''{sh("This week", "A new forecast every Friday. Pick your sign and spice level, and save any day as a story.", tag="h1")}
+<div class="wkbar" id="wkbar" hidden><label class="c-lab" for="wksel">Past weeks</label><div class="c-cell"><select id="wksel" aria-describedby="wknote"></select></div></div>
+<p class="wknote mono" id="wknote" role="status" hidden></p>
 <div class="stage">{WHEEL}<section aria-live="polite">{SPICE}<div id="wv"></div></section></div>
 {week_static(LATEST_WEEK)}
 <section>{GRID}</section>'''
@@ -580,6 +584,35 @@ legal_page("/terms/", "Terms of Use", "The ground rules for using the site and t
         f"Write to {HELLO}. For order questions, you can also write to <a href=\"mailto:orders@unmaskedzodiac.com\">orders@unmaskedzodiac.com</a>."])],
     "The terms for using The Unmasked Zodiac and its shop: for fun not diagnosis, sharing our graphics, and how orders work.")
 
+# ---------- About ----------
+ABOUT = [
+    (None, [
+        "<b>Hi, I'm Shannon.</b> I'm a forever tinkerer with infinite curiosity, and these days I explore the world through a late-diagnosed lens.",
+        "Astrology has been with me since I was a teenager. I had a thick book that let me plot my own birth chart by hand, and I did. I've always been interested, even though it was never really part of my lifestyle. But one thing always stuck with me: I'm a Sagittarius, and I only partly fit the description. Some of it was spot on in very specific ways. Some of it never fit at all. A few pieces fit better as I got older.",
+        "A few years ago, my youngest was diagnosed AuDHD. That set off a whole chain of events and self-understanding, including my own late diagnosis, and it changed how I look at my childhood, my life and what comes next.",
+        "Seeing myself more clearly brought that old question back from a new angle. Maybe the descriptions only half fit because they were written for a different kind of brain. How does traditional astrology fit together with a neurospicy one? That question became The Unmasked Zodiac, and it's my current hyperfocus.",
+        "By day, I've spent more than three decades in brand strategy, copywriting and design. This is the project where all of that gets to play."]),
+    ("What you'll find here", [
+        'Every zodiac sign at three spice levels: ADHD, Autism and AuDHD. <a href="/week/">A new forecast every Friday</a> with a daily social battery and a tiny win. <a href="/big-three/">Your Big Three and full chart</a>, and <a href="/compatibility/">compatibility</a> for any two signs.']),
+    ("What this isn't", [
+        "It's for fun, not diagnosis. Your sign can't tell you anything about how your brain works, and nothing here is medical advice. There are no ads, and you'll never be asked about your neurotype.",
+        "Diagnosed, self-identified, still figuring it out, or here for someone you love: you belong here."]),
+    ("How it's made", [
+        "Every forecast is checked against that week's real sky, like moon phases and planets changing signs. I shape the ideas, the voice and the direction, and I write and build the site with Claude, an AI assistant made by Anthropic."]),
+    ("Say hi", [
+        f'Find us on <a href="{INSTAGRAM}">Instagram at @unmaskedzodiac</a>, get the forecast <a href="#newsletter">by email every Friday</a>, or send a note through the <a href="/contact/">contact form</a>.']),
+]
+about_body = (sh("About", "A neurodivergent take on the stars, and the person behind it.", tag="h1")
+              + '<section class="pad band"><div class="card pol about">'
+              + "".join((f'<h2>{escape(h)}</h2>' if h else "") + "".join(f"<p>{x}</p>" for x in ps) for h, ps in ABOUT)
+              + "</div></section>")
+LD_ABOUT = {"@context": "https://schema.org", "@type": "AboutPage", "url": SITE + "/about/", "name": "About The Unmasked Zodiac",
+            "about": {"@id": SITE + "/#org"}, "mainEntity": {"@type": "Person", "name": "Shannon",
+            "description": "Forever tinkerer with infinite curiosity, exploring astrology through a late-diagnosed lens. More than three decades in brand strategy, copywriting and design.",
+            "sameAs": ["https://www.instagram.com/unmaskedzodiac"]}}
+page("/about/", "About \u00b7 The Unmasked Zodiac", "Meet Shannon, the late-diagnosed tinkerer behind The Unmasked Zodiac, and why she rewrote astrology for neurodivergent brains.",
+     "", about_body, data_page="legal", ld=LD_ABOUT)
+
 # ---------- Contact ----------
 CONTACT_TOPICS = ["Order question", "Something on the site", "Collabs and press", "Just saying hi"]
 contact_body = (sh("Contact", "Questions, ideas or just saying hi. A real person reads every message.", tag="h1")
@@ -631,7 +664,7 @@ llms = [f"# The Unmasked Zodiac", "",
         f"- [Find Your Chart]({SITE}/big-three/): Sun, Moon and Rising from a birth date, time and place",
         f"- [Planets]({SITE}/planets/) and [Houses]({SITE}/houses/): the parts and rooms of a birth chart",
         f"- [Compatibility]({SITE}/compatibility/): two signs and two spice levels side by side",
-        f"- [FAQ]({SITE}/faq/)", "", "## Sun signs", ""]
+        f"- [About]({SITE}/about/): who makes the site and why", f"- [FAQ]({SITE}/faq/)", "", "## Sun signs", ""]
 llms += [f"- [{x['n']}]({SITE}/signs/{x['n'].lower()}/) ({x['d']}): {_lv(x)}" for x in S]
 llms += ["", "## Planets", ""] + [f"- [{x['n']}]({SITE}/planets/{x['k']}/): {x['sub']}" for x in PL]
 llms += ["", "## Houses", ""] + [f"- [{x['n']}]({SITE}/houses/{x['k']}/): {x['sub']}" for x in HO]

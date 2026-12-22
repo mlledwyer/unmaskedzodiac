@@ -624,3 +624,12 @@ html.sky-open{overflow:hidden}
 .alllv-in ul{margin:10px 0 0}
 .allwk summary .g{margin-right:6px}
 .allwk .wkday p{margin:0 0 8px;max-width:70ch}
+/* Past weeks picker on This week (shown once two or more weeks are saved) */
+.wkbar{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:stretch;border-bottom:var(--rule) solid var(--ink)}
+.wkbar[hidden],.wknote[hidden]{display:none}
+.wkbar .c-lab{display:flex;align-items:center;background:var(--ink);color:var(--bg);padding:0 clamp(16px,1.8vw,28px)}
+.wkbar .c-cell select{min-height:64px;font-size:clamp(15px,1.3vw,20px)}
+.wknote{margin:0;padding:14px var(--pad);background:var(--ink);color:var(--bg);font-size:14px;line-height:1.5;border-bottom:var(--rule) solid var(--ink)}
+.wknote a{color:inherit;text-decoration:underline;text-underline-offset:3px;margin-left:8px;white-space:nowrap}
+@media (max-width:600px){.wkbar{grid-template-columns:1fr}.wkbar .c-lab{min-height:44px}}
+[data-pastweek] #wv .dl{display:none}
