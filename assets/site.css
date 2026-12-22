@@ -1,3 +1,4 @@
+@font-face{font-family:"UZ Signs";src:url(/assets/fonts/zodiac-signs.woff2) format("woff2");unicode-range:U+2648-2653,U+FE0E;font-display:block}
 /* The Unmasked Zodiac: shared styles.
    Black and white brutalist. Thick rules, square corners, hard offset shadows.
    Full-width panels; text keeps a padded inset from the screen edge.
@@ -18,7 +19,7 @@ a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
-.g{font-family:"Noto Sans Symbols 2","Segoe UI Symbol",sans-serif}
+.g{font-family:"UZ Signs","Noto Sans Symbols 2","Segoe UI Symbol",sans-serif}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 [hidden]{display:none!important}
 .skip{position:absolute;left:8px;top:-60px;background:var(--ink);color:var(--bg);padding:10px 14px;z-index:50}
@@ -88,7 +89,7 @@ main>.sh:first-child{border-top:0}
 .seg:hover path{fill:var(--hov)}
 .seg.on path{fill:var(--ink)}
 .seg:focus-visible path{fill:var(--hov)}
-.seg text{fill:var(--ink);font-family:"Noto Sans Symbols 2","Segoe UI Symbol",sans-serif;font-size:28px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.seg text{fill:var(--ink);font-family:"UZ Signs","Noto Sans Symbols 2","Segoe UI Symbol",sans-serif;font-size:28px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .seg.on text{fill:var(--bg)}
 .hub-name{font-family:"Archivo Black",Impact,sans-serif;font-size:24px;fill:var(--bg);text-anchor:middle;text-transform:uppercase}
 .hub-date,.hub-el{font-family:"IBM Plex Mono",monospace;font-size:12px;fill:var(--bg);text-anchor:middle;text-transform:uppercase}

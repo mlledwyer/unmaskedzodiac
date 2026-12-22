@@ -15,3 +15,6 @@ Live at unmaskedzodiac.com. For fun, not diagnosis.
 - `tools/validate.py`: checks a week file before it goes live.
 - `RUN-GUIDE.md`: the rules every weekly update follows.
 - `CNAME`: tells GitHub Pages the site lives at unmaskedzodiac.com.
+
+## Zodiac symbols
+The 12 sign symbols come from `assets/fonts/zodiac-signs.woff2`, a 2 KB subset of Noto Sans Symbols (weight 500, U+2648 to U+2653) under the SIL Open Font License (`assets/fonts/OFL.txt`). It's self-hosted so every device and every rendered graphic shows the same symbols; without it, devices fall back to their own fonts (Sagittarius showed with a double arrowhead on some).
