@@ -597,3 +597,14 @@ html.sky-open{overflow:hidden}
 .cf-ts{margin:0 0 18px;min-height:65px}
 .cform .btn{min-width:220px}
 .cform h2{font-size:clamp(26px,3vw,38px);margin:10px 0 12px}
+
+/* Constellation sky bands */
+.skyband{position:relative;margin:0;height:clamp(170px,19vw,300px);background:#000;color:#fff;border-bottom:var(--rule) solid var(--ink);overflow:hidden}
+.skyband svg{display:block;width:100%;height:100%}
+.skyband figcaption{position:absolute;left:var(--pad);bottom:clamp(12px,1.6vw,22px);display:flex;flex-wrap:wrap;background:#000;color:#fff;border:2px solid #fff;font:500 12px/1 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em}
+.skyband figcaption span{padding:8px 11px}
+.skyband .sb-k{background:#fff;color:#000}
+:root[data-calm] .skyband{background:#262626;color:#e8e5dd}
+:root[data-calm] .skyband figcaption{background:#262626;color:#e8e5dd;border-color:#e8e5dd}
+:root[data-calm] .skyband .sb-k{background:#e8e5dd;color:#262626}
+@media(max-width:600px){.skyband figcaption{font-size:11px}.skyband figcaption span{padding:7px 9px}}

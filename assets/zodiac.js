@@ -150,3 +150,22 @@ if($("wv") || $("today")){
   })();
 }
 }
+
+// Home sky band: the page is built with the season of its build day; switch if the season has changed since.
+(function(){
+  const band = document.querySelector('.skyband[data-sky="season"]');
+  if(!band || typeof S === "undefined") return;
+  const M = {Jan:1,Feb:2,Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8,Sep:9,Oct:10,Nov:11,Dec:12}, t = new Date(), md = (t.getMonth()+1)*100 + t.getDate();
+  const i = S.findIndex(x => {const [a, b] = x.d.split(" to ").map(p => M[p.split(" ")[0]]*100 + +p.split(" ")[1]); return a <= b ? md >= a && md <= b : md >= a || md <= b});
+  if(i < 0) return;
+  const slug = S[i].n.toLowerCase();
+  if(band.dataset.sign === slug) return;
+  fetch("/assets/constellations/" + slug + ".svg").then(r => r.ok ? r.text() : null).then(svg => {
+    if(!svg) return;
+    band.querySelector("svg").outerHTML = svg; band.dataset.sign = slug;
+    return fetch("/assets/constellations/names.json").then(r => r.json()).then(n => {
+      band.querySelector(".sb-k").textContent = S[i].n + " season";
+      band.querySelector(".sb-n").textContent = n[slug].la + ", " + n[slug].en;
+    });
+  }).catch(() => {});
+})();

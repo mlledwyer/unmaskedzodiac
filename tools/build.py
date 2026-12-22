@@ -155,7 +155,35 @@ def faq_html(items):
 
 
 # Home
+
+# ---------- Constellation sky bands (assets/constellations/*.svg, drawn by tools/constellations.py) ----------
+import datetime as _dt
+CONST_NAMES = json.load(open(os.path.join(ROOT, "assets", "constellations", "names.json")))
+_MON = {m: i for i, m in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], 1)}
+
+
+def season_index(day=None):
+    """Which sign's season a date falls in, from the dates in signs.js (e.g. "Nov 22 to Dec 21")."""
+    day = day or _dt.date.today()
+    md = (day.month, day.day)
+    for i, x in enumerate(S):
+        a, b = x["d"].split(" to ")
+        sa = (_MON[a.split()[0]], int(a.split()[1])); sb = (_MON[b.split()[0]], int(b.split()[1]))
+        if (sa <= md <= sb) if sa <= sb else (md >= sa or md <= sb):
+            return i
+    return 0
+
+
+def sky_band(i, kind="sign"):
+    slug = S[i]["n"].lower()
+    nm = CONST_NAMES[slug]
+    svg = open(os.path.join(ROOT, "assets", "constellations", slug + ".svg")).read()
+    lead = f"{S[i]['n']} season" if kind == "season" else "Constellation"
+    return (f'<figure class="skyband" data-sky="{kind}" data-sign="{slug}">{svg}'
+            f'<figcaption class="mono"><span class="sb-k">{escape(lead)}</span><span class="sb-n">{escape(nm["la"])}, {escape(nm["en"])}</span></figcaption></figure>')
+
 home = f'''<section class="hero pad band"><h1>A neurodivergent take on the stars.</h1><p class="lede">Every sign in three spice levels: ADHD, Autism, and the full AuDHD heat. Find yours, then check your week.</p><div class="pnav" style="justify-content:flex-start"><a class="btn solid" href="#start">Find your sign</a><a class="btn" href="/week/">This week</a></div></section>
+{sky_band(season_index(), "season")}
 {MARQUEE}
 <section id="start"><div class="sh"><h2>Your sign today</h2><p id="todaySub">Pick your spice level, then your sign. The site remembers both on this device.</p></div>
 <div class="pad band"><div id="picker">{SPICE}<div class="pickwrap"><div class="grid pick" id="pickgrid"></div></div></div><div id="today" class="today" hidden></div></div></section>
@@ -169,7 +197,7 @@ page("/", "The Unmasked Zodiac: a neurodivergent take on the stars", "Every zodi
 # Signs (index and one page per sign)
 def signs_body(i=None):
     title = "The Sun Signs" if i is None else f'{S[i]["n"]}'
-    return f'''{sh(title, "Every sign comes in three spice levels. Pick a sign on the wheel, then choose yours.", tag="h1")}
+    return f'''{sky_band(i) if i is not None else ""}{sh(title, "Every sign comes in three spice levels. Pick a sign on the wheel, then choose yours.", tag="h1")}
 <div class="stage">{WHEEL}<section aria-live="polite">{SPICE}<article class="card" id="card"></article><div class="pnav"><button id="prev">Previous sign</button><button class="dl" id="savecard">{DL}<span>Save this card</span></button><button id="next">Next sign</button></div></section></div>
 <section>{GRID}</section>'''
 

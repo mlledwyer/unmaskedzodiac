@@ -1,0 +1,50 @@
+{
+ "aries": {
+  "la": "Aries",
+  "en": "the Ram"
+ },
+ "taurus": {
+  "la": "Taurus",
+  "en": "the Bull"
+ },
+ "gemini": {
+  "la": "Gemini",
+  "en": "the Twins"
+ },
+ "cancer": {
+  "la": "Cancer",
+  "en": "the Crab"
+ },
+ "leo": {
+  "la": "Leo",
+  "en": "the Lion"
+ },
+ "virgo": {
+  "la": "Virgo",
+  "en": "the Maiden"
+ },
+ "libra": {
+  "la": "Libra",
+  "en": "the Scales"
+ },
+ "scorpio": {
+  "la": "Scorpius",
+  "en": "the Scorpion"
+ },
+ "sagittarius": {
+  "la": "Sagittarius",
+  "en": "the Archer"
+ },
+ "capricorn": {
+  "la": "Capricornus",
+  "en": "the Sea Goat"
+ },
+ "aquarius": {
+  "la": "Aquarius",
+  "en": "the Water Bearer"
+ },
+ "pisces": {
+  "la": "Pisces",
+  "en": "the Fishes"
+ }
+}
