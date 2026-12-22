@@ -78,8 +78,15 @@ if(page === "product"){
     if(!vals.length) return "";
     pick[key] = vals.find(x => vs.some(v => v[key] === x && v.available)) || vals[0];
     if(vals.length === 1) return `<p class="opt-one"><span class="mono">${label}</span><span>${esc(vals[0])}</span></p>`;
+    const ok = x => vs.some(v => v[key] === x && v.available);
+    const hex = x => {const v = vs.find(v => v[key] === x && /^#[0-9a-f]{3,8}$/i.test(v.hex || "")); return v ? v.hex : ""};
+    if(key === "color" && vals.every(hex)){
+      // Color swatches; the chosen color's name shows next to the label.
+      return `<fieldset class="opt"><legend class="mono">${label}: <span class="opt-name" id="pd-color-name">${esc(pick.color)}</span></legend><div class="swatches">` + vals.map(x =>
+        `<label title="${esc(x)}${ok(x) ? "" : " (sold out)"}"><input type="radio" name="pd-${key}" value="${esc(x)}" aria-label="${esc(x)}${ok(x) ? "" : ", sold out"}"${x === pick[key] ? " checked" : ""}${ok(x) ? "" : " disabled"}><span style="background:${hex(x)}"></span></label>`).join("") + `</div></fieldset>`;
+    }
     return `<fieldset class="opt"><legend class="mono">${label}</legend><div class="chips">` + vals.map(x =>
-      `<label><input type="radio" name="pd-${key}" value="${esc(x)}"${x === pick[key] ? " checked" : ""}${vs.some(v => v[key] === x && v.available) ? "" : " disabled"}><span>${esc(x)}</span></label>`).join("") + `</div></fieldset>`;
+      `<label><input type="radio" name="pd-${key}" value="${esc(x)}"${x === pick[key] ? " checked" : ""}${ok(x) ? "" : " disabled"}><span>${esc(x)}</span></label>`).join("") + `</div></fieldset>`;
   }
   load().then(d => {
     lp = find(d, p);
@@ -87,7 +94,7 @@ if(page === "product"){
     vs = lp.variants;
     if(!avail(lp).length){off("Sold out", "This one is resting for now. Check back soon."); return}
     const o = $("pd-opts"); o.innerHTML = group("color", "Color") + group("size", "Size");
-    o.querySelectorAll("input[type=radio]").forEach(r => r.addEventListener("change", () => {pick[r.name.slice(3)] = r.value; choose()}));
+    o.querySelectorAll("input[type=radio]").forEach(r => r.addEventListener("change", () => {pick[r.name.slice(3)] = r.value; const n = $("pd-color-name"); if(n && r.name === "pd-color") n.textContent = r.value; choose()}));
     if(lp.details){
       const t = String(lp.details).replace(/\s*\u2014\s*/g, ", ").split(/\n+/).map(x => x.trim()).filter(Boolean);
       $("pd-maker-txt").innerHTML = t.map(x => `<p>${esc(x.replace(/^[\u2022*-]\s*/, ""))}</p>`).join(""); $("pd-maker").hidden = false;

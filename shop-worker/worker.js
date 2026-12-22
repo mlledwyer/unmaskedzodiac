@@ -86,14 +86,19 @@ async function loadProducts(env) {
         price: v.retail_price, currency: v.currency || "USD",
         image: (preview && preview.preview_url) || (v.product && v.product.image) || p.thumbnail_url || "",
         available: !v.availability_status || v.availability_status === "active",
-        catalog: v.product && v.product.product_id
+        catalog: v.product && v.product.product_id,
+        cv: v.product && v.product.variant_id
       };
     });
+    // Printful's catalog has the description and each color's swatch code.
     let details = "";
     const cat = variants[0] && variants[0].catalog;
     if (cat) {
       const c = await fetch(PF + "/products/" + cat).then(r => r.json()).catch(() => null);
-      details = (c && c.result && c.result.product && c.result.product.description) || "";
+      const res = (c && c.result) || {};
+      details = (res.product && res.product.description) || "";
+      const hex = new Map((res.variants || []).map(x => [x.id, x.color_code]));
+      for (const v of variants) { v.hex = hex.get(v.cv) || ""; delete v.cv; }
     }
     out.push({ id: p.id, external_id: p.external_id, name: p.name, thumb: p.thumbnail_url, details, variants });
   }
