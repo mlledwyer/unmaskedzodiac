@@ -1,0 +1,805 @@
+{
+ "home": {
+  "kicker": "Every sign, three spice levels",
+  "title": "A neurodivergent take on the stars",
+  "lines": [
+   [
+    "ADHD",
+    "Autism",
+    "AuDHD"
+   ]
+  ],
+  "sky": null
+ },
+ "signs": {
+  "kicker": "All twelve signs",
+  "title": "The Sun Signs",
+  "lines": [
+   [
+    "ADHD",
+    "Autism",
+    "AuDHD"
+   ]
+  ],
+  "sky": null
+ },
+ "signs-aries": {
+  "kicker": "Mar 21 to Apr 19 · Cardinal fire, ruled by Mars",
+  "title": "Aries",
+  "lines": [],
+  "sky": "aries",
+  "glyph": "♈",
+  "arche": [
+   [
+    "ADHD",
+    "The Starter Pistol"
+   ],
+   [
+    "Autism",
+    "The Battering Ram"
+   ],
+   [
+    "AuDHD",
+    "The Rocket With a Checklist"
+   ]
+  ]
+ },
+ "signs-taurus": {
+  "kicker": "Apr 20 to May 20 · Fixed earth, ruled by Venus",
+  "title": "Taurus",
+  "lines": [],
+  "sky": "taurus",
+  "glyph": "♉",
+  "arche": [
+   [
+    "ADHD",
+    "The Comfort Seeker"
+   ],
+   [
+    "Autism",
+    "The Sensory Connoisseur"
+   ],
+   [
+    "AuDHD",
+    "The Cozy Contradiction"
+   ]
+  ]
+ },
+ "signs-gemini": {
+  "kicker": "May 21 to Jun 20 · Mutable air, ruled by Mercury",
+  "title": "Gemini",
+  "lines": [],
+  "sky": "gemini",
+  "glyph": "♊",
+  "arche": [
+   [
+    "ADHD",
+    "The Twelve Open Tabs"
+   ],
+   [
+    "Autism",
+    "The Word Collector"
+   ],
+   [
+    "AuDHD",
+    "The Twins, Literally"
+   ]
+  ]
+ },
+ "signs-cancer": {
+  "kicker": "Jun 21 to Jul 22 · Cardinal water, ruled by the Moon",
+  "title": "Cancer",
+  "lines": [],
+  "sky": "cancer",
+  "glyph": "♋",
+  "arche": [
+   [
+    "ADHD",
+    "The Mood Tide"
+   ],
+   [
+    "Autism",
+    "The Shell Keeper"
+   ],
+   [
+    "AuDHD",
+    "The Crab Who Wants to Go Out (and Then Home)"
+   ]
+  ]
+ },
+ "signs-leo": {
+  "kicker": "Jul 23 to Aug 22 · Fixed fire, ruled by the Sun",
+  "title": "Leo",
+  "lines": [],
+  "sky": "leo",
+  "glyph": "♌",
+  "arche": [
+   [
+    "ADHD",
+    "The Spotlight Chaser"
+   ],
+   [
+    "Autism",
+    "The Monarch of the Special Interest"
+   ],
+   [
+    "AuDHD",
+    "The Stage and the Green Room"
+   ]
+  ]
+ },
+ "signs-virgo": {
+  "kicker": "Aug 23 to Sep 22 · Mutable earth, ruled by Mercury",
+  "title": "Virgo",
+  "lines": [],
+  "sky": "virgo",
+  "glyph": "♍",
+  "arche": [
+   [
+    "ADHD",
+    "The Planner Graveyard"
+   ],
+   [
+    "Autism",
+    "The Pattern Keeper"
+   ],
+   [
+    "AuDHD",
+    "The Spreadsheet Built in a Panic"
+   ]
+  ]
+ },
+ "signs-libra": {
+  "kicker": "Sep 23 to Oct 22 · Cardinal air, ruled by Venus",
+  "title": "Libra",
+  "lines": [],
+  "sky": "libra",
+  "glyph": "♎",
+  "arche": [
+   [
+    "ADHD",
+    "The Menu Paralysis"
+   ],
+   [
+    "Autism",
+    "The Fairness Engine"
+   ],
+   [
+    "AuDHD",
+    "The Scales That Never Settle"
+   ]
+  ]
+ },
+ "signs-scorpio": {
+  "kicker": "Oct 23 to Nov 21 · Fixed water, ruled by Pluto and Mars",
+  "title": "Scorpio",
+  "lines": [],
+  "sky": "scorpio",
+  "glyph": "♏",
+  "arche": [
+   [
+    "ADHD",
+    "The Intensity Engine"
+   ],
+   [
+    "Autism",
+    "The Deep Diver"
+   ],
+   [
+    "AuDHD",
+    "The Investigation Wall"
+   ]
+  ]
+ },
+ "signs-sagittarius": {
+  "kicker": "Nov 22 to Dec 21 · Mutable fire, ruled by Jupiter",
+  "title": "Sagittarius",
+  "lines": [],
+  "sky": "sagittarius",
+  "glyph": "♐",
+  "arche": [
+   [
+    "ADHD",
+    "The Runaway Horse"
+   ],
+   [
+    "Autism",
+    "The Truth Archer"
+   ],
+   [
+    "AuDHD",
+    "The Centaur"
+   ]
+  ]
+ },
+ "signs-capricorn": {
+  "kicker": "Dec 22 to Jan 19 · Cardinal earth, ruled by Saturn",
+  "title": "Capricorn",
+  "lines": [],
+  "sky": "capricorn",
+  "glyph": "♑",
+  "arche": [
+   [
+    "ADHD",
+    "The Deadline Climber"
+   ],
+   [
+    "Autism",
+    "The Rule Architect"
+   ],
+   [
+    "AuDHD",
+    "The Goat on a Tightrope"
+   ]
+  ]
+ },
+ "signs-aquarius": {
+  "kicker": "Jan 20 to Feb 18 · Fixed air, ruled by Uranus and Saturn",
+  "title": "Aquarius",
+  "lines": [],
+  "sky": "aquarius",
+  "glyph": "♒",
+  "arche": [
+   [
+    "ADHD",
+    "The Idea Storm"
+   ],
+   [
+    "Autism",
+    "The Outsider Observer"
+   ],
+   [
+    "AuDHD",
+    "The Mad Scientist"
+   ]
+  ]
+ },
+ "signs-pisces": {
+  "kicker": "Feb 19 to Mar 20 · Mutable water, ruled by Neptune and Jupiter",
+  "title": "Pisces",
+  "lines": [],
+  "sky": "pisces",
+  "glyph": "♓",
+  "arche": [
+   [
+    "ADHD",
+    "The Daydreamer"
+   ],
+   [
+    "Autism",
+    "The Sensitive Sponge"
+   ],
+   [
+    "AuDHD",
+    "The Dreamer in Two Oceans"
+   ]
+  ]
+ },
+ "week": {
+  "kicker": "New every Friday",
+  "title": "This week's forecast",
+  "lines": [
+   [
+    "Every sign",
+    "Social battery",
+    "Tiny win"
+   ]
+  ],
+  "sky": null
+ },
+ "faq": {
+  "kicker": "For fun, not diagnosis",
+  "title": "Questions",
+  "lines": [
+   [
+    "ADHD",
+    "Autism",
+    "AuDHD"
+   ]
+  ],
+  "sky": null
+ },
+ "compatibility": {
+  "kicker": "Two signs, two spice levels",
+  "title": "Compatibility",
+  "lines": [
+   [
+    "Where you click",
+    "Where you clash"
+   ]
+  ],
+  "sky": null
+ },
+ "big-three": {
+  "kicker": "Find your chart",
+  "title": "Your Big Three",
+  "lines": [
+   [
+    "Sun",
+    "Moon",
+    "Rising"
+   ]
+  ],
+  "sky": null
+ },
+ "planets": {
+  "kicker": "Find your chart",
+  "title": "Planets",
+  "lines": [
+   [
+    "ADHD",
+    "Autism",
+    "AuDHD"
+   ]
+  ],
+  "sky": null
+ },
+ "planets-mercury": {
+  "kicker": "Planet · How your mind works",
+  "title": "Mercury",
+  "lines": [],
+  "sky": null,
+  "arche": [
+   [
+    "ADHD",
+    "The Lightning Router"
+   ],
+   [
+    "Autism",
+    "The Precise Processor"
+   ],
+   [
+    "AuDHD",
+    "The Fast Lane With Guardrails"
+   ]
+  ]
+ },
+ "planets-venus": {
+  "kicker": "Planet · What you love and how you connect",
+  "title": "Venus",
+  "lines": [],
+  "sky": null,
+  "arche": [
+   [
+    "ADHD",
+    "The Crush Collector"
+   ],
+   [
+    "Autism",
+    "The Devoted Collector"
+   ],
+   [
+    "AuDHD",
+    "The Slow Burn in a Hurry"
+   ]
+  ]
+ },
+ "planets-mars": {
+  "kicker": "Planet · Your drive",
+  "title": "Mars",
+  "lines": [],
+  "sky": null,
+  "arche": [
+   [
+    "ADHD",
+    "The Interest Engine"
+   ],
+   [
+    "Autism",
+    "The Steady Force"
+   ],
+   [
+    "AuDHD",
+    "The Engine With Two Fuels"
+   ]
+  ]
+ },
+ "planets-jupiter": {
+  "kicker": "Planet · How you grow",
+  "title": "Jupiter",
+  "lines": [],
+  "sky": null,
+  "arche": [
+   [
+    "ADHD",
+    "The Big Yes"
+   ],
+   [
+    "Autism",
+    "The Deep Library"
+   ],
+   [
+    "AuDHD",
+    "The Expanding Rabbit Hole"
+   ]
+  ]
+ },
+ "planets-saturn": {
+  "kicker": "Planet · Structure and limits",
+  "title": "Saturn",
+  "lines": [],
+  "sky": null,
+  "arche": [
+   [
+    "ADHD",
+    "The Scaffolding Builder"
+   ],
+   [
+    "Autism",
+    "The Keeper of Systems"
+   ],
+   [
+    "AuDHD",
+    "The Flexible Framework"
+   ]
+  ]
+ },
+ "planets-uranus": {
+  "kicker": "Planet · Your originality",
+  "title": "Uranus",
+  "lines": [],
+  "sky": null,
+  "arche": [
+   [
+    "ADHD",
+    "The Lightning Bolt"
+   ],
+   [
+    "Autism",
+    "The Original Thinker"
+   ],
+   [
+    "AuDHD",
+    "The Inventor"
+   ]
+  ]
+ },
+ "planets-neptune": {
+  "kicker": "Planet · Imagination and sensitivity",
+  "title": "Neptune",
+  "lines": [],
+  "sky": null,
+  "arche": [
+   [
+    "ADHD",
+    "The Daydream Channel"
+   ],
+   [
+    "Autism",
+    "The Inner World"
+   ],
+   [
+    "AuDHD",
+    "The Tide of Dreams"
+   ]
+  ]
+ },
+ "planets-pluto": {
+  "kicker": "Planet · Depth and transformation",
+  "title": "Pluto",
+  "lines": [],
+  "sky": null,
+  "arche": [
+   [
+    "ADHD",
+    "The Phoenix Sprint"
+   ],
+   [
+    "Autism",
+    "The Deep Truth"
+   ],
+   [
+    "AuDHD",
+    "The Great Unmasking"
+   ]
+  ]
+ },
+ "planets-chiron": {
+  "kicker": "Planet · The healing place",
+  "title": "Chiron",
+  "lines": [],
+  "sky": null,
+  "arche": [
+   [
+    "ADHD",
+    "The Healer Who Gets It"
+   ],
+   [
+    "Autism",
+    "The Gentle Translator"
+   ],
+   [
+    "AuDHD",
+    "The Bridge Builder"
+   ]
+  ]
+ },
+ "houses": {
+  "kicker": "Find your chart",
+  "title": "Houses",
+  "lines": [
+   [
+    "ADHD",
+    "Autism",
+    "AuDHD"
+   ]
+  ],
+  "sky": null
+ },
+ "houses-1": {
+  "kicker": "House · The front door",
+  "title": "The 1st House",
+  "lines": [],
+  "sky": null,
+  "arche": [
+   [
+    "ADHD",
+    "The Bright Entrance"
+   ],
+   [
+    "Autism",
+    "The Considered Doorway"
+   ],
+   [
+    "AuDHD",
+    "The Revolving Door"
+   ]
+  ]
+ },
+ "houses-2": {
+  "kicker": "House · The treasure room",
+  "title": "The 2nd House",
+  "lines": [],
+  "sky": null,
+  "arche": [
+   [
+    "ADHD",
+    "The Treasure Pile"
+   ],
+   [
+    "Autism",
+    "The Curated Collection"
+   ],
+   [
+    "AuDHD",
+    "The Cozy Hoard"
+   ]
+  ]
+ },
+ "houses-3": {
+  "kicker": "House · The conversation",
+  "title": "The 3rd House",
+  "lines": [],
+  "sky": null,
+  "arche": [
+   [
+    "ADHD",
+    "The Group Chat"
+   ],
+   [
+    "Autism",
+    "The Clear Channel"
+   ],
+   [
+    "AuDHD",
+    "The Info-Dump Express"
+   ]
+  ]
+ },
+ "houses-4": {
+  "kicker": "House · The safe place",
+  "title": "The 4th House",
+  "lines": [],
+  "sky": null,
+  "arche": [
+   [
+    "ADHD",
+    "The Lived-In Home"
+   ],
+   [
+    "Autism",
+    "The Sanctuary"
+   ],
+   [
+    "AuDHD",
+    "The Nest With a Door"
+   ]
+  ]
+ },
+ "houses-5": {
+  "kicker": "House · The playground",
+  "title": "The 5th House",
+  "lines": [],
+  "sky": null,
+  "arche": [
+   [
+    "ADHD",
+    "The Joy Generator"
+   ],
+   [
+    "Autism",
+    "The Special Interest Studio"
+   ],
+   [
+    "AuDHD",
+    "The Hyperfocus Playground"
+   ]
+  ]
+ },
+ "houses-6": {
+  "kicker": "House · The daily rhythm",
+  "title": "The 6th House",
+  "lines": [],
+  "sky": null,
+  "arche": [
+   [
+    "ADHD",
+    "The Rhythm Remixer"
+   ],
+   [
+    "Autism",
+    "The Reliable Rhythm"
+   ],
+   [
+    "AuDHD",
+    "The Routine With Wiggle Room"
+   ]
+  ]
+ },
+ "houses-7": {
+  "kicker": "House · The partnership",
+  "title": "The 7th House",
+  "lines": [],
+  "sky": null,
+  "arche": [
+   [
+    "ADHD",
+    "The Adventure Partner"
+   ],
+   [
+    "Autism",
+    "The True Companion"
+   ],
+   [
+    "AuDHD",
+    "The Co-Pilot"
+   ]
+  ]
+ },
+ "houses-8": {
+  "kicker": "House · The deep end",
+  "title": "The 8th House",
+  "lines": [],
+  "sky": null,
+  "arche": [
+   [
+    "ADHD",
+    "The All-In Heart"
+   ],
+   [
+    "Autism",
+    "The Vault of Trust"
+   ],
+   [
+    "AuDHD",
+    "The Deep Dive"
+   ]
+  ]
+ },
+ "houses-9": {
+  "kicker": "House · The horizon",
+  "title": "The 9th House",
+  "lines": [],
+  "sky": null,
+  "arche": [
+   [
+    "ADHD",
+    "The Explorer"
+   ],
+   [
+    "Autism",
+    "The Philosopher"
+   ],
+   [
+    "AuDHD",
+    "The Planned Adventure"
+   ]
+  ]
+ },
+ "houses-10": {
+  "kicker": "House · The public stage",
+  "title": "The 10th House",
+  "lines": [],
+  "sky": null,
+  "arche": [
+   [
+    "ADHD",
+    "The Trailblazer"
+   ],
+   [
+    "Autism",
+    "The Expert"
+   ],
+   [
+    "AuDHD",
+    "The Specialist With Range"
+   ]
+  ]
+ },
+ "houses-11": {
+  "kicker": "House · Your people",
+  "title": "The 11th House",
+  "lines": [],
+  "sky": null,
+  "arche": [
+   [
+    "ADHD",
+    "The Connector"
+   ],
+   [
+    "Autism",
+    "The Chosen Few"
+   ],
+   [
+    "AuDHD",
+    "The Found Family"
+   ]
+  ]
+ },
+ "houses-12": {
+  "kicker": "House · The quiet room",
+  "title": "The 12th House",
+  "lines": [],
+  "sky": null,
+  "arche": [
+   [
+    "ADHD",
+    "The Dream Room"
+   ],
+   [
+    "Autism",
+    "The Recharge Chamber"
+   ],
+   [
+    "AuDHD",
+    "The Secret Garden"
+   ]
+  ]
+ },
+ "privacy": {
+  "kicker": "The Unmasked Zodiac",
+  "title": "Privacy Policy",
+  "lines": [
+   [
+    "ADHD",
+    "Autism",
+    "AuDHD"
+   ]
+  ],
+  "sky": null
+ },
+ "terms": {
+  "kicker": "The Unmasked Zodiac",
+  "title": "Terms of Use",
+  "lines": [
+   [
+    "ADHD",
+    "Autism",
+    "AuDHD"
+   ]
+  ],
+  "sky": null
+ },
+ "contact": {
+  "kicker": "The Unmasked Zodiac",
+  "title": "Contact",
+  "lines": [
+   [
+    "ADHD",
+    "Autism",
+    "AuDHD"
+   ]
+  ],
+  "sky": null
+ }
+}

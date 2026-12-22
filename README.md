@@ -31,3 +31,13 @@ The 12 sign symbols come from `assets/fonts/zodiac-signs.woff2`, a 2 KB subset o
 - Structured data (JSON-LD): Organization and WebSite on the home page (logo `assets/logo-1200.png`), BreadcrumbList on sign, planet and house pages, FAQPage on the FAQ, and an Article for the weekly forecast.
 - The builder prints a note for any search description over 160 characters. Aim for 155 or less.
 - The sitemap leaves out noindexed pages (the hidden shop) and the 404 page.
+
+## Fonts, icons and share images
+
+- **Fonts** are served from the site, not from Google: `assets/fonts/fonts.css` plus the `.woff2` files beside it (Archivo Black, IBM Plex Sans 400 and 600, IBM Plex Mono 500, Noto Sans Symbols 2, all under the OFL in `assets/fonts/OFL.txt`, from Fontsource). The site and `social/template.html` both use them, so the graphics match the pages.
+- **Icons:** `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `assets/icon-192.png`, `assets/icon-512.png` and `assets/icon-maskable-512.png`, listed in `site.webmanifest`. All are made from the round mark in the logo.
+- **Share images** (what shows when someone posts a link): one 1200x630 card per page in `assets/og/`, drawn by `tools/og.py` from `assets/og/pages.json`, which `build.py` writes. Sign, planet and house cards list their three archetypes, and sign cards show their constellation. After changing page titles, sign profiles, planets or houses, run:
+
+      python3 tools/build.py && python3 tools/og.py && python3 tools/build.py
+
+  Weekly runs don't need this: the This week card is the same every week.

@@ -91,3 +91,6 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+----
+The self-hosted fonts in this folder (Archivo Black, IBM Plex Sans, IBM Plex Mono, Noto Sans Symbols and Noto Sans Symbols 2) are all licensed under the SIL Open Font License, Version 1.1, above. Copyright 2017 The Archivo Black Project Authors; copyright 2017 and 2019 IBM Corp.; copyright 2022 The Noto Project Authors. Files from Fontsource (fontsource.org).

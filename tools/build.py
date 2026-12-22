@@ -109,6 +109,46 @@ def fit(*options, limit=155):
 PAGES = []   # (path, indexable) for sitemap.xml and llms.txt
 
 
+# ---------- Share images (assets/og/*.png, drawn by tools/og.py from assets/og/pages.json) ----------
+OG_SPECS = {}
+
+
+def og_name(path):
+    return "home" if path == "/" else path.strip("/").replace("/", "-").replace(".html", "") or "home"
+
+
+def og_spec(path, title):
+    """What the share card for a page says. Sign, planet and house pages list their three archetypes."""
+    short = re.split(r" \u00b7 |: ", title)[0]
+    spec = {"kicker": "The Unmasked Zodiac", "title": short, "lines": [["ADHD", "Autism", "AuDHD"]], "sky": None}
+    m = re.match(r"^/(signs|planets|houses)/([^/]+)/$", path)
+    if path == "/":
+        spec.update(kicker="Every sign, three spice levels", title="A neurodivergent take on the stars", lines=[["ADHD", "Autism", "AuDHD"]])
+    elif path == "/signs/":
+        spec.update(kicker="All twelve signs", title="The Sun Signs", lines=[["ADHD", "Autism", "AuDHD"]])
+    elif path == "/week/":
+        spec.update(kicker="New every Friday", title="This week's forecast", lines=[["Every sign", "Social battery", "Tiny win"]])
+    elif path == "/big-three/":
+        spec.update(kicker="Find your chart", title="Your Big Three", lines=[["Sun", "Moon", "Rising"]])
+    elif path == "/compatibility/":
+        spec.update(kicker="Two signs, two spice levels", title="Compatibility", lines=[["Where you click", "Where you clash"]])
+    elif path in ("/planets/", "/houses/"):
+        spec.update(kicker="Find your chart", lines=[["ADHD", "Autism", "AuDHD"]])
+    elif path == "/faq/":
+        spec.update(kicker="For fun, not diagnosis", title="Questions", lines=[["ADHD", "Autism", "AuDHD"]])
+    elif m and m.group(1) == "signs":
+        x = next(s for s in S if s["n"].lower() == m.group(2))
+        spec.update(kicker=f'{x["d"]} \u00b7 {x["e"]}', title=x["n"], glyph=x["g"], sky=m.group(2), lines=[],
+                    arche=[[n, x[k][0]] for k, n in LVS])
+    elif m:
+        items = PL if m.group(1) == "planets" else HO
+        x = next(it for it in items if str(it["k"]) == m.group(2))
+        spec.update(kicker=("Planet" if m.group(1) == "planets" else "House") + " \u00b7 " + x["sub"], title=x["n"], lines=[],
+                    arche=[[n, x[k][0]] for k, n in LVS])
+    OG_SPECS[og_name(path)] = spec
+    return f"/assets/og/{og_name(path)}.png"
+
+
 def page(path, title, desc, active, body, *, data_page="", data_sign=None, og_image="", zodiac=False, extra_head="", js=(), ld=None):
     if len(desc) > 160:
         print(f"  note: description over 160 characters on {path} ({len(desc)})")
@@ -126,7 +166,13 @@ def page(path, title, desc, active, body, *, data_page="", data_sign=None, og_im
             {"@type": "ListItem", "position": 2, "name": sec, "item": f"{SITE}/{m.group(1)}/"},
             {"@type": "ListItem", "position": 3, "name": re.split(r":| \u00b7 ", title)[0], "item": url}]})
     extra_head += "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("</", "<\\/") + '</script>' for x in lds)
-    og = f'<meta property="og:image" content="{SITE}{og_image}">' if og_image else ""
+    if not og_image and "noindex" not in extra_head and path != "/404.html":
+        og_image = og_spec(path, title)
+    if og_image and og_image.startswith("/assets/og/") and not os.path.exists(os.path.join(ROOT, og_image.lstrip("/"))):
+        og_image = ""   # not drawn yet: run tools/og.py, then build again
+    og_image = og_image or "/assets/og/home.png" if os.path.exists(os.path.join(ROOT, "assets/og/home.png")) else og_image
+    og = (f'<meta property="og:image" content="{SITE}{og_image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+          f'<meta property="og:image:alt" content="{escape(title)}"><meta name="twitter:image" content="{SITE}{og_image}">') if og_image else ""
     scripts = f'<script src="{v("/assets/site.js")}"></script>' + (f'<script src="{v("/assets/signs.js")}"></script><script src="{v("/assets/zodiac.js")}"></script>' if zodiac else "") + "".join(f'<script src="{v(j)}"></script>' for j in js)
     html = f'''<!DOCTYPE html>
 <html lang="en">
@@ -138,10 +184,10 @@ def page(path, title, desc, active, body, *, data_page="", data_sign=None, og_im
 <link rel="canonical" href="{url}">
 <meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:type" content="website">{og}
 <meta property="og:site_name" content="The Unmasked Zodiac"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <script>try{{var t=localStorage.getItem("ndz-theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("ndz-calm")==="1")document.documentElement.setAttribute("data-calm","")}}catch(e){{}}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{v("/assets/fonts/fonts.css")}">
 <link rel="stylesheet" href="{v("/assets/site.css")}">{extra_head}
 </head>
 <body{attrs}>
@@ -292,7 +338,7 @@ page("/signs/", "The Sun Signs: every zodiac sign in ADHD, Autism and AuDHD", "P
 for i, s in enumerate(S):
     k = s["n"].lower()
     names = ", ".join(f'{lv} {s["n"]}: {s[key][0]}' for lv, key in [("ADHD", "adhd"), ("Autism", "aut"), ("AuDHD", "aud")])
-    page(f"/signs/{k}/", f'{s["n"]}: ADHD, Autism and AuDHD \u00b7 The Unmasked Zodiac', fit(f'The neurodivergent {s["n"]}: {s["adhd"][0]} (ADHD), {s["aut"][0]} (Autism) and {s["aud"][0]} (AuDHD). For fun, not diagnosis.', f'The neurodivergent {s["n"]}: {s["adhd"][0]} (ADHD), {s["aut"][0]} (Autism) and {s["aud"][0]} (AuDHD).', f'The neurodivergent {s["n"]} in three spice levels: ADHD, Autism and AuDHD. For fun, not diagnosis.'), "signs", signs_body(i), data_page="signs", data_sign=i, og_image=f"/graphics/profiles/{k}-1-cover.png", zodiac=True)
+    page(f"/signs/{k}/", f'{s["n"]}: ADHD, Autism and AuDHD \u00b7 The Unmasked Zodiac', fit(f'The neurodivergent {s["n"]}: {s["adhd"][0]} (ADHD), {s["aut"][0]} (Autism) and {s["aud"][0]} (AuDHD). For fun, not diagnosis.', f'The neurodivergent {s["n"]}: {s["adhd"][0]} (ADHD), {s["aut"][0]} (Autism) and {s["aud"][0]} (AuDHD).', f'The neurodivergent {s["n"]} in three spice levels: ADHD, Autism and AuDHD. For fun, not diagnosis.'), "signs", signs_body(i), data_page="signs", data_sign=i, zodiac=True)
 
 # This week
 _WEEKS = json.load(open(os.path.join(ROOT, "weeks", "index.json")))
@@ -590,3 +636,7 @@ llms += [f"- [{x['n']}]({SITE}/signs/{x['n'].lower()}/) ({x['d']}): {_lv(x)}" fo
 llms += ["", "## Planets", ""] + [f"- [{x['n']}]({SITE}/planets/{x['k']}/): {x['sub']}" for x in PL]
 llms += ["", "## Houses", ""] + [f"- [{x['n']}]({SITE}/houses/{x['k']}/): {x['sub']}" for x in HO]
 open(os.path.join(ROOT, "llms.txt"), "w").write("\n".join(llms) + "\n")
+
+os.makedirs(os.path.join(ROOT, "assets", "og"), exist_ok=True)
+with open(os.path.join(ROOT, "assets", "og", "pages.json"), "w") as f:
+    json.dump(OG_SPECS, f, ensure_ascii=False, indent=1)
