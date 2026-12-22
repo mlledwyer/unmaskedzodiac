@@ -18,3 +18,6 @@ Live at unmaskedzodiac.com. For fun, not diagnosis.
 
 ## Zodiac symbols
 The 12 sign symbols come from `assets/fonts/zodiac-signs.woff2`, a 2 KB subset of Noto Sans Symbols (weight 500, U+2648 to U+2653) under the SIL Open Font License (`assets/fonts/OFL.txt`). It's self-hosted so every device and every rendered graphic shows the same symbols; without it, devices fall back to their own fonts (Sagittarius showed with a double arrowhead on some).
+
+## Constellation bands
+`assets/constellations/<sign>.svg` are night-sky bands drawn from real star positions and constellation lines (d3-celestial, Hipparcos) by `tools/constellations.py`. Sign pages show their own constellation; the home page and the Sun Signs page show the current season (built in, and re-checked in the browser so it changes on the right day). On the Sun Signs pages the band follows the sign the visitor picks. The caption is hidden on phones.

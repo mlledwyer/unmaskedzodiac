@@ -11,6 +11,25 @@ const KEYS = ["adhd","autism","audhd"], LVF = ["2-adhd","3-autism","4-audhd"], L
 const slug = i => S[i].n.toLowerCase();
 const ABR=["Ari","Tau","Gem","Can","Leo","Vir","Lib","Sco","Sag","Cap","Aqu","Pis"];
 
+// Constellation sky bands. setSky swaps a band's scene and caption to another sign's constellation.
+const SKYC = {};
+function setSky(band, i, lead){
+  const slug = S[i].n.toLowerCase();
+  if(!band || band.dataset.sign === slug) return;
+  band.dataset.sign = slug;
+  const get = (u, t) => SKYC[u] || (SKYC[u] = fetch(u).then(r => r.ok ? (t ? r.text() : r.json()) : Promise.reject()));
+  Promise.all([get("/assets/constellations/" + slug + ".svg", true), get("/assets/constellations/names.json")]).then(([svg, n]) => {
+    if(band.dataset.sign !== slug) return;
+    band.querySelector("svg").outerHTML = svg;
+    band.querySelector(".sb-k").textContent = lead;
+    band.querySelector(".sb-n").textContent = n[slug].la + ", " + n[slug].en;
+  }).catch(() => {band.dataset.sign = ""});
+}
+function seasonIndex(){
+  const M = {Jan:1,Feb:2,Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8,Sep:9,Oct:10,Nov:11,Dec:12}, t = new Date(), md = (t.getMonth()+1)*100 + t.getDate();
+  return S.findIndex(x => {const [a, b] = x.d.split(" to ").map(p => M[p.split(" ")[0]]*100 + +p.split(" ")[1]); return a <= b ? md >= a && md <= b : md >= a || md <= b});
+}
+
 const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const pd = t => {const [y,m,d] = String(t).split("-").map(Number); return new Date(y, m-1, d)};
 const DL = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9M4 6l4 4 4-4M2 14h12" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>';
@@ -21,6 +40,11 @@ const bat = n => '<span class="bat" aria-label="Social battery '+n+' of 5">'+[1,
 let si = 8, li = 2, chosen = false;
 try{const v = JSON.parse(store.get("ndz") || "null"); if(v){si = (v.s|0) % 12; li = Math.min(2, v.l|0); chosen = !!v.c}}catch(e){}
 if(document.body.dataset.sign) si = +document.body.dataset.sign;
+// A page built during one season and opened in the next shows the right one.
+document.querySelectorAll('.skyband[data-sky="season"]').forEach(b => {
+  if(b.dataset.follow !== undefined && chosen) return;
+  const i = seasonIndex(); if(i >= 0) setSky(b, i, S[i].n + " season");
+});
 const save = () => store.set("ndz", JSON.stringify({s:si, l:li, c:chosen?1:0}));
 
 let WEEK = null, WERR = false;
@@ -90,6 +114,17 @@ function render(){
   const card = $("card");
   if(card) card.innerHTML = '<div class="mono">'+l.n+' '+s.n+' \u00b7 '+s.e+'</div><h2>'+v[0]+'</h2><p>'+v[1]+'</p><ul>'+v[2].map(t => '<li>'+t+'</li>').join("")+'</ul>';
   if(page === "signs"){
+    const onSign = document.body.dataset.sign !== undefined;
+    const h = document.querySelector(".sh h1");
+    if(onSign && h) h.innerHTML = '<span class="sh-g g" aria-hidden="true">'+s.g+'\uFE0E</span>'+s.n;
+    const band = document.querySelector(".skyband[data-follow]");
+    if(band && (onSign || chosen) && typeof setSky === "function") setSky(band, si, "Constellation");
+    const pq = $("pq");
+    if(pq){
+      const q = String(v[2][0]).replace(/'([^']*)'/g, "\u2018$1\u2019").replace(/'/g, "\u2019");
+      pq.innerHTML = '<p>\u201c'+q+(/[.!?]$/.test(q) ? "" : ".")+'\u201d</p><footer class="mono">'+l.n+' '+s.n+' \u00b7 '+v[0]+'</footer>';
+      pq.hidden = false;
+    }
     const url = "/signs/"+slug(si)+"/";
     if(location.pathname !== url) try{history.replaceState(null, "", url)}catch(e){}
     document.title = l.n+" "+s.n+": "+v[0]+" \u00b7 The Unmasked Zodiac";
@@ -150,22 +185,3 @@ if($("wv") || $("today")){
   })();
 }
 }
-
-// Home sky band: the page is built with the season of its build day; switch if the season has changed since.
-(function(){
-  const band = document.querySelector('.skyband[data-sky="season"]');
-  if(!band || typeof S === "undefined") return;
-  const M = {Jan:1,Feb:2,Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8,Sep:9,Oct:10,Nov:11,Dec:12}, t = new Date(), md = (t.getMonth()+1)*100 + t.getDate();
-  const i = S.findIndex(x => {const [a, b] = x.d.split(" to ").map(p => M[p.split(" ")[0]]*100 + +p.split(" ")[1]); return a <= b ? md >= a && md <= b : md >= a || md <= b});
-  if(i < 0) return;
-  const slug = S[i].n.toLowerCase();
-  if(band.dataset.sign === slug) return;
-  fetch("/assets/constellations/" + slug + ".svg").then(r => r.ok ? r.text() : null).then(svg => {
-    if(!svg) return;
-    band.querySelector("svg").outerHTML = svg; band.dataset.sign = slug;
-    return fetch("/assets/constellations/names.json").then(r => r.json()).then(n => {
-      band.querySelector(".sb-k").textContent = S[i].n + " season";
-      band.querySelector(".sb-n").textContent = n[slug].la + ", " + n[slug].en;
-    });
-  }).catch(() => {});
-})();

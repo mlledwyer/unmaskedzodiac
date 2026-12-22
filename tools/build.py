@@ -174,12 +174,12 @@ def season_index(day=None):
     return 0
 
 
-def sky_band(i, kind="sign"):
+def sky_band(i, kind="sign", follow=False):
     slug = S[i]["n"].lower()
     nm = CONST_NAMES[slug]
     svg = open(os.path.join(ROOT, "assets", "constellations", slug + ".svg")).read()
     lead = f"{S[i]['n']} season" if kind == "season" else "Constellation"
-    return (f'<figure class="skyband" data-sky="{kind}" data-sign="{slug}">{svg}'
+    return (f'<figure class="skyband" data-sky="{kind}" data-sign="{slug}"{" data-follow" if follow else ""}>{svg}'
             f'<figcaption class="mono"><span class="sb-k">{escape(lead)}</span><span class="sb-n">{escape(nm["la"])}, {escape(nm["en"])}</span></figcaption></figure>')
 
 home = f'''<section class="hero pad band"><h1>A neurodivergent take on the stars.</h1><p class="lede">Every sign in three spice levels: ADHD, Autism, and the full AuDHD heat. Find yours, then check your week.</p><div class="pnav" style="justify-content:flex-start"><a class="btn solid" href="#start">Find your sign</a><a class="btn" href="/week/">This week</a></div></section>
@@ -196,9 +196,11 @@ page("/", "The Unmasked Zodiac: a neurodivergent take on the stars", "Every zodi
 
 # Signs (index and one page per sign)
 def signs_body(i=None):
-    title = "The Sun Signs" if i is None else f'{S[i]["n"]}'
-    return f'''{sky_band(i) if i is not None else ""}{sh(title, "Every sign comes in three spice levels. Pick a sign on the wheel, then choose yours.", tag="h1")}
+    title = "The Sun Signs" if i is None else f'<span class="sh-g g" aria-hidden="true">{S[i]["g"]}\uFE0E</span>{S[i]["n"]}'
+    band = sky_band(i, follow=True) if i is not None else sky_band(season_index(), "season", follow=True)
+    return f'''{band}{sh(title, "Every sign comes in three spice levels. Pick a sign on the wheel, then choose yours.", tag="h1")}
 <div class="stage">{WHEEL}<section aria-live="polite">{SPICE}<article class="card" id="card"></article><div class="pnav"><button id="prev">Previous sign</button><button class="dl" id="savecard">{DL}<span>Save this card</span></button><button id="next">Next sign</button></div></section></div>
+<blockquote class="pq" id="pq" hidden></blockquote>
 <section>{GRID}</section>'''
 
 page("/signs/", "The Sun Signs: every zodiac sign in ADHD, Autism and AuDHD", "Pick your zodiac sign and spice level to read its neurodivergent archetype: ADHD, Autism or AuDHD. For fun, not diagnosis.", "signs", signs_body(), data_page="signs", zodiac=True)

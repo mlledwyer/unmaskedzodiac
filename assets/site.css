@@ -608,3 +608,11 @@ html.sky-open{overflow:hidden}
 :root[data-calm] .skyband figcaption{background:#262626;color:#e8e5dd;border-color:#e8e5dd}
 :root[data-calm] .skyband .sb-k{background:#e8e5dd;color:#262626}
 @media(max-width:600px){.skyband figcaption{font-size:11px}.skyband figcaption span{padding:7px 9px}}
+@media(max-width:600px){.skyband figcaption{display:none}}
+/* Big sign symbol in sign page headings */
+.sh-g{display:inline-block;font-size:1.9em;line-height:.8;margin-right:.22em;vertical-align:-.16em;font-weight:400}
+/* Pull quote on sign pages, follows the chosen sign and spice level */
+.pq{margin:0;padding:clamp(40px,6vw,90px) var(--pad);border-top:var(--rule) solid var(--ink);border-bottom:var(--rule) solid var(--ink)}
+.pq[hidden]{display:none}
+.pq p{margin:0;max-width:18ch;font:400 clamp(34px,5.4vw,84px)/.98 "Archivo Black",Impact,sans-serif;text-transform:uppercase}
+.pq footer{margin-top:22px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
