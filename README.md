@@ -21,3 +21,13 @@ The 12 sign symbols come from `assets/fonts/zodiac-signs.woff2`, a 2 KB subset o
 
 ## Constellation bands
 `assets/constellations/<sign>.svg` are night-sky bands drawn from real star positions and constellation lines (d3-celestial, Hipparcos) by `tools/constellations.py`. Sign pages show their own constellation; the home page and the Sun Signs page show the current season (built in, and re-checked in the browser so it changes on the right day). On the Sun Signs pages the band follows the sign the visitor picks. The caption is hidden on phones.
+
+## Search engines and AI tools
+
+`tools/build.py` also writes `sitemap.xml`, `robots.txt` and `llms.txt` on every build.
+
+- Each sign page includes its card and all three spice levels, written right into the page, so search engines and AI tools can read them without running scripts. The This week page includes every sign's full week, built from the newest file in `weeks/`, so the weekly build keeps it current.
+- `robots.txt` lets search engines and AI search or answer tools (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User) read and cite the site. It blocks AI training crawlers (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot and others, listed in `TRAINING_BOTS`).
+- Structured data (JSON-LD): Organization and WebSite on the home page (logo `assets/logo-1200.png`), BreadcrumbList on sign, planet and house pages, FAQPage on the FAQ, and an Article for the weekly forecast.
+- The builder prints a note for any search description over 160 characters. Aim for 155 or less.
+- The sitemap leaves out noindexed pages (the hidden shop) and the 404 page.

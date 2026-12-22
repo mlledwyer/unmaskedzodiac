@@ -7,7 +7,7 @@ Writes index.html, signs/, signs/<sign>/, big-three/, week/, faq/, compatibility
 (shop/, shop/<product>/, shop/bag/, shop/thanks/, shop/policies/). Product copy lives in assets/shop.json.
 """
 import json, os, re, subprocess
-from html import escape
+from html import escape, unescape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://unmaskedzodiac.com"
@@ -98,11 +98,34 @@ def v(rel):
     return f"{rel}?v={ver(rel)}"
 
 
-def page(path, title, desc, active, body, *, data_page="", data_sign=None, og_image="", zodiac=False, extra_head="", js=()):
+def fit(*options, limit=155):
+    """The first description that fits in search results (about 155 characters)."""
+    for o in options:
+        if len(o) <= limit:
+            return o
+    return options[-1]
+
+
+PAGES = []   # (path, indexable) for sitemap.xml and llms.txt
+
+
+def page(path, title, desc, active, body, *, data_page="", data_sign=None, og_image="", zodiac=False, extra_head="", js=(), ld=None):
+    if len(desc) > 160:
+        print(f"  note: description over 160 characters on {path} ({len(desc)})")
+    PAGES.append((path, "noindex" not in extra_head and path != "/404.html"))
     attrs = f' data-page="{data_page}"' if data_page else ""
     if data_sign is not None:
         attrs += f' data-sign="{data_sign}"'
     url = SITE + path
+    lds = ld if isinstance(ld, list) else ([ld] if ld else [])
+    m = re.match(r"^/(signs|planets|houses)/([^/]+)/$", path)
+    if m:
+        sec = {"signs": "Sun Signs", "planets": "Planets", "houses": "Houses"}[m.group(1)]
+        lds.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": sec, "item": f"{SITE}/{m.group(1)}/"},
+            {"@type": "ListItem", "position": 3, "name": re.split(r":| \u00b7 ", title)[0], "item": url}]})
+    extra_head += "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("</", "<\\/") + '</script>' for x in lds)
     og = f'<meta property="og:image" content="{SITE}{og_image}">' if og_image else ""
     scripts = f'<script src="{v("/assets/site.js")}"></script>' + (f'<script src="{v("/assets/signs.js")}"></script><script src="{v("/assets/zodiac.js")}"></script>' if zodiac else "") + "".join(f'<script src="{v(j)}"></script>' for j in js)
     html = f'''<!DOCTYPE html>
@@ -114,6 +137,7 @@ def page(path, title, desc, active, body, *, data_page="", data_sign=None, og_im
 <meta name="description" content="{escape(desc)}">
 <link rel="canonical" href="{url}">
 <meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:type" content="website">{og}
+<meta property="og:site_name" content="The Unmasked Zodiac"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script>try{{var t=localStorage.getItem("ndz-theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("ndz-calm")==="1")document.documentElement.setAttribute("data-calm","")}}catch(e){{}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -142,7 +166,68 @@ def sh(h, p, tag="h2", hid=""):
     return f'<div class="sh"><{tag}{i}>{h}</{tag}><p>{p}</p></div>'
 
 
-GRID = sh("All twelve signs", "The same spice level across the whole zodiac. Tap a sign to open it.", hid="allTitle") + '<div class="grid-wrap"><div class="grid" id="grid"></div></div>'
+# ---------- Structured data (JSON-LD) ----------
+ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "Unmasked Zodiac", "alternateName": "The Unmasked Zodiac", "url": SITE + "/",
+       "logo": {"@type": "ImageObject", "url": SITE + "/assets/logo-1200.png", "width": 1200, "height": 1200},
+       "sameAs": ["https://www.instagram.com/unmaskedzodiac"]}
+LD_HOME = [{"@context": "https://schema.org", **ORG},
+           {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#site", "name": "The Unmasked Zodiac", "url": SITE + "/",
+            "description": "Every zodiac sign in three spice levels: ADHD, Autism and AuDHD.", "inLanguage": "en", "publisher": {"@id": SITE + "/#org"}}]
+
+
+def plain(t):
+    return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", "", t))).strip()
+
+
+def faq_ld(items):
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": " ".join(plain(p[1]) if isinstance(p, tuple) else p for p in a)}} for q, a in items]}
+
+
+def week_ld(w):
+    if not w:
+        return None
+    d0 = _dt.date.fromisoformat(w["start"])
+    return {"@context": "https://schema.org", "@type": "Article", "headline": f"Neurodivergent horoscope for the week of {d0.strftime('%B')} {d0.day}, {d0.year}",
+            "description": "This week's horoscope for every zodiac sign at every spice level: ADHD, Autism and AuDHD, with a daily social battery and a tiny win.",
+            "datePublished": w["start"], "dateModified": w["start"], "inLanguage": "en", "mainEntityOfPage": SITE + "/week/",
+            "image": f"{SITE}/graphics/weeks/{w['start']}/aries-story-1.png",
+            "author": {"@id": SITE + "/#org", "@type": "Organization", "name": "Unmasked Zodiac", "url": SITE + "/"},
+            "publisher": {"@type": "Organization", "name": "Unmasked Zodiac", "logo": {"@type": "ImageObject", "url": SITE + "/assets/logo-1200.png"}}}
+
+
+# ---------- Prerendered content (so search engines and AI tools see it without running scripts) ----------
+LVS = [("adhd", "ADHD"), ("aut", "Autism"), ("aud", "AuDHD")]
+ABR = ["Ari", "Tau", "Gem", "Can", "Leo", "Vir", "Lib", "Sco", "Sag", "Cap", "Aqu", "Pis"]
+DEF_LV = 2   # zodiac.js starts at AuDHD until a visitor picks
+
+
+def card_html(i, lv=DEF_LV):
+    x, (k, n) = S[i], LVS[lv]
+    v = x[k]
+    return (f'<div class="mono">{n} {escape(x["n"])} \u00b7 {escape(x["e"])}</div><h2>{escape(v[0])}</h2><p>{escape(v[1])}</p>'
+            '<ul>' + "".join(f"<li>{escape(t)}</li>" for t in v[2]) + '</ul>')
+
+
+def pq_html(i, lv=DEF_LV):
+    x, (k, n) = S[i], LVS[lv]
+    v = x[k]
+    q = re.sub(r"'([^']*)'", "\u2018\\1\u2019", v[2][0]).replace("'", "\u2019")
+    return f'<p>\u201c{escape(q)}{"" if q[-1:] in ".!?" else "."}\u201d</p><footer class="mono">{n} {escape(x["n"])} \u00b7 {escape(v[0])}</footer>'
+
+
+def grid_links(lv=DEF_LV, on=None):
+    k = LVS[lv][0]
+    return "".join(f'<a class="mini{" on" if i == on else ""}" href="/signs/{x["n"].lower()}/" data-i="{i}" aria-label="{escape(x["n"])}: {escape(x[k][0])}"><b><span class="g">{x["g"]}\uFE0E</span><span class="nm">{escape(x["n"])}</span><span class="ab">{ABR[i]}</span></b><span class="ar">{escape(x[k][0])}</span></a>' for i, x in enumerate(S))
+
+
+def all_levels(i):
+    x = S[i]
+    parts = "".join(f'<section class="lvl"><h3><span class="mono">{n}</span> {escape(x[k][0])}</h3><p>{escape(x[k][1])}</p><ul>' + "".join(f"<li>{escape(t)}</li>" for t in x[k][2]) + '</ul></section>' for k, n in LVS)
+    return f'<section class="pad band alllv"><div class="faq"><details><summary>Read all three spice levels for {escape(x["n"])}</summary><div class="ans alllv-in">{parts}</div></details></div></section>'
+
+
+GRID = sh("All twelve signs", "The same spice level across the whole zodiac. Tap a sign to open it.", hid="allTitle") + '<div class="grid-wrap"><div class="grid" id="grid">' + grid_links() + '</div></div>'
 SPICE = '<div class="spice" id="spice"><p class="lab mono">Spice level</p></div>'
 WHEEL = '<div class="wheel"><svg id="wheel" viewBox="-20 -20 440 440" role="group" aria-label="Zodiac wheel: choose a sign"></svg></div>'
 MARQ_ITEMS = ["For fun, not diagnosis", "Choose your spice level", "ADHD", "Autism", "AuDHD", "New forecasts every Friday", "Twelve signs, three spice levels"]
@@ -192,31 +277,57 @@ home = f'''<section class="hero pad band"><h1>A neurodivergent take on the stars
 <section>{GRID}</section>
 <section>{sh("Questions", "The short version: it's for fun, not diagnosis.")}{faq_html(FAQ[:3])}<div class="pad band" style="padding-top:24px"><a class="btn" href="/faq/">All questions</a></div></section>
 <script>if(location.hash==="#this-week")location.replace("/week/")</script>'''
-page("/", "The Unmasked Zodiac: a neurodivergent take on the stars", "Every zodiac sign in three spice levels: ADHD, Autism and AuDHD. Weekly forecasts with a social battery and a tiny win, plus shareable graphics. For fun, not diagnosis.", "home", home, data_page="home", zodiac=True)
+page("/", "The Unmasked Zodiac: a neurodivergent take on the stars", "Every zodiac sign in three spice levels: ADHD, Autism and AuDHD. Weekly forecasts, your Big Three and compatibility. For fun, not diagnosis.", "home", home, data_page="home", zodiac=True, ld=LD_HOME)
 
 # Signs (index and one page per sign)
 def signs_body(i=None):
     title = "The Sun Signs" if i is None else f'<span class="sh-g g" aria-hidden="true">{S[i]["g"]}\uFE0E</span>{S[i]["n"]}'
     band = sky_band(i, follow=True) if i is not None else sky_band(season_index(), "season", follow=True)
     return f'''{band}{sh(title, "Every sign comes in three spice levels. Pick a sign on the wheel, then choose yours.", tag="h1")}
-<div class="stage">{WHEEL}<section aria-live="polite">{SPICE}<article class="card" id="card"></article><div class="pnav"><button id="prev">Previous sign</button><button class="dl" id="savecard">{DL}<span>Save this card</span></button><button id="next">Next sign</button></div></section></div>
-<blockquote class="pq" id="pq" hidden></blockquote>
+<div class="stage">{WHEEL}<section aria-live="polite">{SPICE}<article class="card" id="card">{card_html(8 if i is None else i)}</article><div class="pnav"><button id="prev">Previous sign</button><button class="dl" id="savecard">{DL}<span>Save this card</span></button><button id="next">Next sign</button></div></section></div>
+<blockquote class="pq" id="pq">{pq_html(8 if i is None else i)}</blockquote>{all_levels(i) if i is not None else ""}
 <section>{GRID}</section>'''
 
 page("/signs/", "The Sun Signs: every zodiac sign in ADHD, Autism and AuDHD", "Pick your zodiac sign and spice level to read its neurodivergent archetype: ADHD, Autism or AuDHD. For fun, not diagnosis.", "signs", signs_body(), data_page="signs", zodiac=True)
 for i, s in enumerate(S):
     k = s["n"].lower()
     names = ", ".join(f'{lv} {s["n"]}: {s[key][0]}' for lv, key in [("ADHD", "adhd"), ("Autism", "aut"), ("AuDHD", "aud")])
-    page(f"/signs/{k}/", f'{s["n"]}: ADHD, Autism and AuDHD \u00b7 The Unmasked Zodiac', f'{names}. The neurodivergent {s["n"]} in three spice levels. For fun, not diagnosis.', "signs", signs_body(i), data_page="signs", data_sign=i, og_image=f"/graphics/profiles/{k}-1-cover.png", zodiac=True)
+    page(f"/signs/{k}/", f'{s["n"]}: ADHD, Autism and AuDHD \u00b7 The Unmasked Zodiac', fit(f'The neurodivergent {s["n"]}: {s["adhd"][0]} (ADHD), {s["aut"][0]} (Autism) and {s["aud"][0]} (AuDHD). For fun, not diagnosis.', f'The neurodivergent {s["n"]}: {s["adhd"][0]} (ADHD), {s["aut"][0]} (Autism) and {s["aud"][0]} (AuDHD).', f'The neurodivergent {s["n"]} in three spice levels: ADHD, Autism and AuDHD. For fun, not diagnosis.'), "signs", signs_body(i), data_page="signs", data_sign=i, og_image=f"/graphics/profiles/{k}-1-cover.png", zodiac=True)
 
 # This week
+_WEEKS = json.load(open(os.path.join(ROOT, "weeks", "index.json")))
+LATEST_WEEK = json.load(open(os.path.join(ROOT, "weeks", sorted(_WEEKS)[-1] + ".json"))) if _WEEKS else None
+
+
+def week_static(w):
+    """Every sign's week as plain HTML, closed by default, for search engines and AI tools (the interactive view is drawn by zodiac.js)."""
+    if not w:
+        return ""
+    d0 = _dt.date.fromisoformat(w["start"])
+    rng = f"{d0.strftime('%b')} {d0.day} to {(d0 + _dt.timedelta(days=6)).strftime('%b')} {(d0 + _dt.timedelta(days=6)).day}"
+    out = []
+    for i, x in enumerate(S):
+        days = w["signs"].get(x["n"].lower(), [])
+        body = ""
+        for j, dy in enumerate(days):
+            d = d0 + _dt.timedelta(days=j)
+            body += (f'<section class="wkday"><h3><span class="mono">{d.strftime("%a %b")} {d.day}</span> {escape(dy["title"])}</h3>'
+                     f'<p class="mono">Social battery {dy["battery"]} of 5</p>'
+                     f'<p><b>ADHD:</b> {escape(dy["adhd"])}</p><p><b>Autism:</b> {escape(dy["autism"])}</p><p><b>AuDHD:</b> {escape(dy["audhd"])}</p>'
+                     f'<p><b>Tiny win:</b> {escape(dy["win"])}</p></section>')
+        out.append(f'<details><summary><span class="g">{x["g"]}\uFE0E</span> {escape(x["n"])} this week</summary><div class="ans">{body}</div></details>')
+    return (f'<section>{sh("Every sign this week", f"The full forecast for {rng}, every sign at every spice level. {escape(w.get("note", ""))}")}'
+            f'<div class="pad band"><div class="faq allwk">{"".join(out)}</div></div></section>')
+
+
 week = f'''{sh("This week", "A new forecast every Friday. Pick your sign and spice level, and save any day as a story.", tag="h1")}
 <div class="stage">{WHEEL}<section aria-live="polite">{SPICE}<div id="wv"></div></section></div>
+{week_static(LATEST_WEEK)}
 <section>{GRID}</section>'''
-page("/week/", "This week's forecast \u00b7 The Unmasked Zodiac", "This week's neurodivergent horoscope for every sign at every spice level, with a daily social battery and a tiny win.", "week", week, data_page="week", zodiac=True)
+page("/week/", "This week's forecast \u00b7 The Unmasked Zodiac", "This week's neurodivergent horoscope for every sign at every spice level, with a daily social battery and a tiny win.", "week", week, data_page="week", zodiac=True, ld=week_ld(LATEST_WEEK))
 
 # FAQ
-page("/faq/", "FAQ \u00b7 The Unmasked Zodiac", "Questions about The Unmasked Zodiac. The short version: it's for fun, not diagnosis.", "faq", sh("Questions", "The short version: it's for fun, not diagnosis.", tag="h1") + faq_html(FAQ), data_page="faq")
+page("/faq/", "FAQ \u00b7 The Unmasked Zodiac", "Questions about The Unmasked Zodiac. The short version: it's for fun, not diagnosis.", "faq", sh("Questions", "The short version: it's for fun, not diagnosis.", tag="h1") + faq_html(FAQ), data_page="faq", ld=faq_ld(FAQ))
 
 # Coming soon pages
 def soon(h, p):
@@ -226,7 +337,7 @@ def sel(i, label):
     return f'<label class="sr" for="{i}">{label}</label><select id="{i}"></select>'
 compat = f'''{sh("Compatibility", "Your stars set the scene. Your spice levels change the plot.", tag="h1")}
 <section class="pad band"><article class="card c-card"><div class="c-bar" role="group" aria-label="Choose the pairing"><div class="c-lab c-lab1">I'm <span id="c-art1">an</span></div><div class="c-cell c-l1">{sel("c-al", "Your spice level")}</div><div class="c-cell c-s1">{sel("c-as", "Your sign")}</div><div class="c-lab c-lab2">and they're <span id="c-art2">an</span></div><div class="c-cell c-l2">{sel("c-bl", "Their spice level")}</div><div class="c-cell c-s2">{sel("c-bs", "Their sign")}</div><button class="c-swap" id="c-clear" aria-label="Clear all choices and start over"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>Clear</span></button></div><div class="c-out" id="c-out" aria-live="polite"></div></article></section>'''
-page("/compatibility/", "Compatibility \u00b7 The Unmasked Zodiac", "Neurodivergent zodiac compatibility: pick two signs and two spice levels, ADHD, Autism or AuDHD, and see where you click, where you clash, and a tiny tip for each of you. For fun, not diagnosis.", "compat", compat, data_page="compat", js=("/assets/signs.js", "/assets/compat-data.js", "/assets/compat.js"))
+page("/compatibility/", "Compatibility \u00b7 The Unmasked Zodiac", "Neurodivergent zodiac compatibility: pick two signs and spice levels and see where you click, where you clash, and a tip for each of you.", "compat", compat, data_page="compat", js=("/assets/signs.js", "/assets/compat-data.js", "/assets/compat.js"))
 def chart_tabs(active):
     t = [("big3", "/big-three/", "Big Three"), ("planets", "/planets/", "Planets"), ("houses", "/houses/", "Houses")]
     return '<nav class="ctabs pad" aria-label="Your chart">' + "".join(f'<a href="{h}"' + (' aria-current="page"' if k == active else "") + f'>{n}</a>' for k, h, n in t) + "</nav>"
@@ -235,7 +346,7 @@ def chart_tabs(active):
 b3 = f'''{sh("Your Big Three", "The core, what's underneath and the mask.", tag="h1")}
 {chart_tabs("big3")}
 <section class="pad band"><article class="card c-card"><details class="b-calc" id="b-calc" data-src="{v("/assets/vendor/astronomy.min.js")} {v("/assets/chiron.js")} {v("/assets/big3-calc.js")}" data-sky="{v("/assets/sky-data.js")} {v("/assets/sky.js")}" data-cities="{v("/assets/cities.txt")}"><summary><span>Don't know your Moon or Rising? Calculate them from your birth details.</span><b aria-hidden="true"></b></summary><form id="b-form" class="b-form" novalidate><div class="b-f"><label for="b-date">Birth date</label><input id="b-date" type="date" min="1900-01-01" max="2030-12-31" required></div><div class="b-f"><label for="b-time">Birth time</label><input id="b-time" type="time"><label class="b-chk"><input type="checkbox" id="b-notime"> I don't know my birth time</label></div><div class="b-f b-place"><label for="b-city">Birthplace</label><input id="b-city" type="text" autocomplete="off" placeholder="Start typing a city" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="b-list"><ul id="b-list" role="listbox" hidden></ul></div><div class="b-f b-go"><button class="btn" type="submit">Calculate</button></div><p class="b-msg" id="b-msg" aria-live="polite">Your birth details stay in this tab for this visit only and are never sent anywhere. Not on the list? Pick the nearest city.</p></form></details><div class="b-bar" role="group" aria-label="Choose your Big Three"><label class="c-cell b-cell"><span class="b-k">Spice level</span><select id="b-l"></select></label><label class="c-cell b-cell"><span class="b-k">Sun</span><select id="b-s"></select></label><label class="c-cell b-cell"><span class="b-k">Moon</span><select id="b-m"></select></label><label class="c-cell b-cell"><span class="b-k">Rising</span><select id="b-r"></select></label><button class="c-swap" id="b-clear" aria-label="Clear all choices and start over"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>Clear</span></button></div><div class="c-out" id="b-out" aria-live="polite"></div></article></section>'''
-page("/big-three/", "Your Big Three \u00b7 The Unmasked Zodiac", "Your Sun, Moon and Rising signs, unmasked: the core you are, what's underneath and the mask you show, at your spice level, ADHD, Autism or AuDHD. For fun, not diagnosis.", "big3", b3, data_page="big3", js=("/assets/signs.js", "/assets/big3-data.js", "/assets/chart-data.js", "/assets/reading-data.js", "/assets/big3.js"))
+page("/big-three/", "Your Big Three \u00b7 The Unmasked Zodiac", "Your Sun, Moon and Rising signs, unmasked: who you are, what's underneath and the mask you show, at your spice level. For fun, not diagnosis.", "big3", b3, data_page="big3", js=("/assets/signs.js", "/assets/big3-data.js", "/assets/chart-data.js", "/assets/reading-data.js", "/assets/big3.js"))
 
 # ---------- Planets and houses ----------
 CHART = json.loads(open(os.path.join(ROOT, "assets", "chart-data.js")).read().split("const CHART = ", 1)[1].rstrip().rstrip(";"))
@@ -265,12 +376,12 @@ PL, HO = CHART["planets"], CHART["houses"]
 page("/planets/", "Planets \u00b7 The Unmasked Zodiac", "The planets in astrology at every spice level: how Mercury, Venus, Mars and the rest show up for ADHD, Autism and AuDHD. For fun, not diagnosis.", "big3",
      chart_index("planets", "Planets", "The parts of you, at every spice level.", "Each planet is a part of you: how you think, love, act and grow. Your sign shows its style, and your house shows where in life it shows up. Your Sun and Moon live in your <a href=\"/big-three/\">Big Three</a>.", PL, "/planets/"), data_page="chart", js=("/assets/chart.js",))
 for i, x in enumerate(PL):
-    page(f"/planets/{x['k']}/", f"{x['n']}: {x['sub']} \u00b7 The Unmasked Zodiac", f"{x['n']} in astrology, unmasked: {x['sub'].lower()}, at every spice level. " + ", ".join(f"{n}: {x[k][0]}" for k, n in LVLS) + ". For fun, not diagnosis.", "big3",
+    page(f"/planets/{x['k']}/", f"{x['n']}: {x['sub']} \u00b7 The Unmasked Zodiac", fit(f"{x['n']} in astrology: {x['sub'].lower()}. " + ". ".join(f"{n}: {x[k][0]}" for k, n in LVLS) + ".", f"{x['n']} in astrology, unmasked: {x['sub'].lower()}, at every spice level. For fun, not diagnosis.", f"{x['n']} in astrology: {x['sub'].lower()}, at every spice level."), "big3",
          chart_detail("planets", PL, i, "/planets/", "planets"), data_page="chart", js=("/assets/chart.js",))
 page("/houses/", "Houses \u00b7 The Unmasked Zodiac", "The twelve astrology houses as the rooms of your life, at every spice level: ADHD, Autism and AuDHD. For fun, not diagnosis.", "big3",
      chart_index("houses", "Houses", "The rooms of your life, at every spice level.", "The twelve houses are the rooms of your life: home, work, friendship, rest and more. Each planet sits in one of them in your chart, which shows where its energy shows up. Your Rising sign opens the 1st house.", HO, "/houses/"), data_page="chart", js=("/assets/chart.js",))
 for i, x in enumerate(HO):
-    page(f"/houses/{x['k']}/", f"{x['n']}: {x['sub']} \u00b7 The Unmasked Zodiac", f"{x['n']} in astrology, unmasked: {x['sub'].lower()}, at every spice level. " + ", ".join(f"{n}: {x[k][0]}" for k, n in LVLS) + ". For fun, not diagnosis.", "big3",
+    page(f"/houses/{x['k']}/", f"{x['n']}: {x['sub']} \u00b7 The Unmasked Zodiac", fit(f"{x['n']} in astrology: {x['sub'].lower()}. " + ". ".join(f"{n}: {x[k][0]}" for k, n in LVLS) + ".", f"{x['n']} in astrology, unmasked: {x['sub'].lower()}, at every spice level. For fun, not diagnosis.", f"{x['n']} in astrology: {x['sub'].lower()}, at every spice level."), "big3",
          chart_detail("houses", HO, i, "/houses/", "houses"), data_page="chart", js=("/assets/chart.js",))
 
 # ---------- Shop ----------
@@ -439,3 +550,43 @@ contact_body = (sh("Contact", "Questions, ideas or just saying hi. A real person
 page("/contact/", "Contact \u00b7 The Unmasked Zodiac", "Write to The Unmasked Zodiac: order questions, ideas, collabs or just saying hi.", "", contact_body, data_page="contact", js=("/assets/contact.js",))
 
 page("/404.html", "Page not found \u00b7 The Unmasked Zodiac", "That page doesn't exist.", "", '''<section class="inv panel pad band soon"><p class="mono">404</p><h1>This page wandered off.</h1><p>It happens to the best of us. Try one of these instead.</p><div class="pnav" style="justify-content:flex-start"><a class="btn" href="/">Home</a><a class="btn" href="/signs/">Signs</a><a class="btn" href="/week/">This week</a></div></section>''', data_page="soon")
+
+# ---------- Files for search engines and AI tools: sitemap.xml, robots.txt, llms.txt ----------
+_week_day = LATEST_WEEK["start"] if LATEST_WEEK else None
+with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
+    f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+    for path, ok in PAGES:
+        if ok:
+            lm = f"<lastmod>{_week_day}</lastmod>" if path in ("/", "/week/") and _week_day else ""
+            f.write(f"  <url><loc>{SITE}{path}</loc>{lm}</url>\n")
+    f.write("</urlset>\n")
+
+# Search and answer tools may read and cite the site; AI training crawlers may not.
+TRAINING_BOTS = ["GPTBot", "ClaudeBot", "anthropic-ai", "Google-Extended", "Applebot-Extended", "CCBot", "Bytespider",
+                 "meta-externalagent", "FacebookBot", "cohere-training-data-crawler", "cohere-ai", "Diffbot", "AI2Bot",
+                 "Ai2Bot-Dolma", "Omgilibot", "PanguBot", "Timpibot", "ImagesiftBot", "img2dataset"]
+ANSWER_BOTS = ["OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User"]
+with open(os.path.join(ROOT, "robots.txt"), "w") as f:
+    f.write("# The Unmasked Zodiac\n# Search engines and AI search or answer tools are welcome to read, cite and link.\n"
+            "# AI model training is not allowed.\n\n")
+    f.write("".join(f"User-agent: {b}\n" for b in TRAINING_BOTS) + "Disallow: /\n\n")
+    f.write("".join(f"User-agent: {b}\n" for b in ANSWER_BOTS) + "Allow: /\n\n")
+    f.write("User-agent: *\nAllow: /\n\n" + f"Sitemap: {SITE}/sitemap.xml\n")
+
+_lv = lambda x: ", ".join(f"{n}: {x[k][0]}" for k, n in LVS)
+llms = [f"# The Unmasked Zodiac", "",
+        "> A neurodivergent take on astrology. Every zodiac sign is written at three spice levels: ADHD, Autism and AuDHD (both at once). "
+        "Weekly forecasts include a daily social battery (1 to 5) and a tiny win. It is for fun, not diagnosis: nothing here is medical or psychological advice.", "",
+        "Please cite and link the page you draw from. AI model training on this site is not allowed (see robots.txt).", "",
+        "## Main pages", "",
+        f"- [Home]({SITE}/): what the site is and the current sign season",
+        f"- [The Sun Signs]({SITE}/signs/): all twelve signs at every spice level",
+        f"- [This week]({SITE}/week/): this week's forecast for every sign and spice level",
+        f"- [Find Your Chart]({SITE}/big-three/): Sun, Moon and Rising from a birth date, time and place",
+        f"- [Planets]({SITE}/planets/) and [Houses]({SITE}/houses/): the parts and rooms of a birth chart",
+        f"- [Compatibility]({SITE}/compatibility/): two signs and two spice levels side by side",
+        f"- [FAQ]({SITE}/faq/)", "", "## Sun signs", ""]
+llms += [f"- [{x['n']}]({SITE}/signs/{x['n'].lower()}/) ({x['d']}): {_lv(x)}" for x in S]
+llms += ["", "## Planets", ""] + [f"- [{x['n']}]({SITE}/planets/{x['k']}/): {x['sub']}" for x in PL]
+llms += ["", "## Houses", ""] + [f"- [{x['n']}]({SITE}/houses/{x['k']}/): {x['sub']}" for x in HO]
+open(os.path.join(ROOT, "llms.txt"), "w").write("\n".join(llms) + "\n")

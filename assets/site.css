@@ -616,3 +616,11 @@ html.sky-open{overflow:hidden}
 .pq[hidden]{display:none}
 .pq p{margin:0;max-width:18ch;font:400 clamp(34px,5.4vw,84px)/.98 "Archivo Black",Impact,sans-serif;text-transform:uppercase}
 .pq footer{margin-top:22px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+/* Prerendered "all levels" and "every sign this week" sections */
+.alllv{padding-top:clamp(24px,3vw,40px);padding-bottom:clamp(24px,3vw,40px);border-bottom:var(--rule) solid var(--ink)}
+.alllv-in .lvl+.lvl,.allwk .wkday+.wkday{margin-top:26px;padding-top:22px;border-top:1.5px solid var(--ink)}
+.alllv-in h3,.allwk h3{font-size:clamp(20px,2vw,26px);line-height:1.1;margin:0 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.alllv-in h3 .mono,.allwk h3 .mono{font-size:13px;letter-spacing:.06em}
+.alllv-in ul{margin:10px 0 0}
+.allwk summary .g{margin-right:6px}
+.allwk .wkday p{margin:0 0 8px;max-width:70ch}

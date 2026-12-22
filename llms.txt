@@ -1,0 +1,57 @@
+# The Unmasked Zodiac
+
+> A neurodivergent take on astrology. Every zodiac sign is written at three spice levels: ADHD, Autism and AuDHD (both at once). Weekly forecasts include a daily social battery (1 to 5) and a tiny win. It is for fun, not diagnosis: nothing here is medical or psychological advice.
+
+Please cite and link the page you draw from. AI model training on this site is not allowed (see robots.txt).
+
+## Main pages
+
+- [Home](https://unmaskedzodiac.com/): what the site is and the current sign season
+- [The Sun Signs](https://unmaskedzodiac.com/signs/): all twelve signs at every spice level
+- [This week](https://unmaskedzodiac.com/week/): this week's forecast for every sign and spice level
+- [Find Your Chart](https://unmaskedzodiac.com/big-three/): Sun, Moon and Rising from a birth date, time and place
+- [Planets](https://unmaskedzodiac.com/planets/) and [Houses](https://unmaskedzodiac.com/houses/): the parts and rooms of a birth chart
+- [Compatibility](https://unmaskedzodiac.com/compatibility/): two signs and two spice levels side by side
+- [FAQ](https://unmaskedzodiac.com/faq/)
+
+## Sun signs
+
+- [Aries](https://unmaskedzodiac.com/signs/aries/) (Mar 21 to Apr 19): ADHD: The Starter Pistol, Autism: The Battering Ram, AuDHD: The Rocket With a Checklist
+- [Taurus](https://unmaskedzodiac.com/signs/taurus/) (Apr 20 to May 20): ADHD: The Comfort Seeker, Autism: The Sensory Connoisseur, AuDHD: The Cozy Contradiction
+- [Gemini](https://unmaskedzodiac.com/signs/gemini/) (May 21 to Jun 20): ADHD: The Twelve Open Tabs, Autism: The Word Collector, AuDHD: The Twins, Literally
+- [Cancer](https://unmaskedzodiac.com/signs/cancer/) (Jun 21 to Jul 22): ADHD: The Mood Tide, Autism: The Shell Keeper, AuDHD: The Crab Who Wants to Go Out (and Then Home)
+- [Leo](https://unmaskedzodiac.com/signs/leo/) (Jul 23 to Aug 22): ADHD: The Spotlight Chaser, Autism: The Monarch of the Special Interest, AuDHD: The Stage and the Green Room
+- [Virgo](https://unmaskedzodiac.com/signs/virgo/) (Aug 23 to Sep 22): ADHD: The Planner Graveyard, Autism: The Pattern Keeper, AuDHD: The Spreadsheet Built in a Panic
+- [Libra](https://unmaskedzodiac.com/signs/libra/) (Sep 23 to Oct 22): ADHD: The Menu Paralysis, Autism: The Fairness Engine, AuDHD: The Scales That Never Settle
+- [Scorpio](https://unmaskedzodiac.com/signs/scorpio/) (Oct 23 to Nov 21): ADHD: The Intensity Engine, Autism: The Deep Diver, AuDHD: The Investigation Wall
+- [Sagittarius](https://unmaskedzodiac.com/signs/sagittarius/) (Nov 22 to Dec 21): ADHD: The Runaway Horse, Autism: The Truth Archer, AuDHD: The Centaur
+- [Capricorn](https://unmaskedzodiac.com/signs/capricorn/) (Dec 22 to Jan 19): ADHD: The Deadline Climber, Autism: The Rule Architect, AuDHD: The Goat on a Tightrope
+- [Aquarius](https://unmaskedzodiac.com/signs/aquarius/) (Jan 20 to Feb 18): ADHD: The Idea Storm, Autism: The Outsider Observer, AuDHD: The Mad Scientist
+- [Pisces](https://unmaskedzodiac.com/signs/pisces/) (Feb 19 to Mar 20): ADHD: The Daydreamer, Autism: The Sensitive Sponge, AuDHD: The Dreamer in Two Oceans
+
+## Planets
+
+- [Mercury](https://unmaskedzodiac.com/planets/mercury/): How your mind works
+- [Venus](https://unmaskedzodiac.com/planets/venus/): What you love and how you connect
+- [Mars](https://unmaskedzodiac.com/planets/mars/): Your drive
+- [Jupiter](https://unmaskedzodiac.com/planets/jupiter/): How you grow
+- [Saturn](https://unmaskedzodiac.com/planets/saturn/): Structure and limits
+- [Uranus](https://unmaskedzodiac.com/planets/uranus/): Your originality
+- [Neptune](https://unmaskedzodiac.com/planets/neptune/): Imagination and sensitivity
+- [Pluto](https://unmaskedzodiac.com/planets/pluto/): Depth and transformation
+- [Chiron](https://unmaskedzodiac.com/planets/chiron/): The healing place
+
+## Houses
+
+- [The 1st House](https://unmaskedzodiac.com/houses/1/): The front door
+- [The 2nd House](https://unmaskedzodiac.com/houses/2/): The treasure room
+- [The 3rd House](https://unmaskedzodiac.com/houses/3/): The conversation
+- [The 4th House](https://unmaskedzodiac.com/houses/4/): The safe place
+- [The 5th House](https://unmaskedzodiac.com/houses/5/): The playground
+- [The 6th House](https://unmaskedzodiac.com/houses/6/): The daily rhythm
+- [The 7th House](https://unmaskedzodiac.com/houses/7/): The partnership
+- [The 8th House](https://unmaskedzodiac.com/houses/8/): The deep end
+- [The 9th House](https://unmaskedzodiac.com/houses/9/): The horizon
+- [The 10th House](https://unmaskedzodiac.com/houses/10/): The public stage
+- [The 11th House](https://unmaskedzodiac.com/houses/11/): Your people
+- [The 12th House](https://unmaskedzodiac.com/houses/12/): The quiet room
