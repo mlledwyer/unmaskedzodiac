@@ -168,12 +168,12 @@ page("/", "The Unmasked Zodiac: a neurodivergent take on the stars", "Every zodi
 
 # Signs (index and one page per sign)
 def signs_body(i=None):
-    title = "The signs" if i is None else f'{S[i]["n"]}'
+    title = "The Sun Signs" if i is None else f'{S[i]["n"]}'
     return f'''{sh(title, "Every sign comes in three spice levels. Pick a sign on the wheel, then choose yours.", tag="h1")}
 <div class="stage">{WHEEL}<section aria-live="polite">{SPICE}<article class="card" id="card"></article><div class="pnav"><button id="prev">Previous sign</button><button class="dl" id="savecard">{DL}<span>Save this card</span></button><button id="next">Next sign</button></div></section></div>
 <section>{GRID}</section>'''
 
-page("/signs/", "The signs: every zodiac sign in ADHD, Autism and AuDHD", "Pick your zodiac sign and spice level to read its neurodivergent archetype: ADHD, Autism or AuDHD. For fun, not diagnosis.", "signs", signs_body(), data_page="signs", zodiac=True)
+page("/signs/", "The Sun Signs: every zodiac sign in ADHD, Autism and AuDHD", "Pick your zodiac sign and spice level to read its neurodivergent archetype: ADHD, Autism or AuDHD. For fun, not diagnosis.", "signs", signs_body(), data_page="signs", zodiac=True)
 for i, s in enumerate(S):
     k = s["n"].lower()
     names = ", ".join(f'{lv} {s["n"]}: {s[key][0]}' for lv, key in [("ADHD", "adhd"), ("Autism", "aut"), ("AuDHD", "aud")])
