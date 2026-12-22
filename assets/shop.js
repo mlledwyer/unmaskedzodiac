@@ -194,8 +194,9 @@ if(page === "checkout"){
           try{
             const s = actions.getSession(), t = s.total || {};
             if(t.subtotal) $("co-sub").textContent = t.subtotal.amount;
-            $("co-ship").textContent = !priced ? "Add your address" : (t.shippingRate && t.shippingRate.minorUnitsAmount ? t.shippingRate.amount : "Free");
-            if(t.total) $("co-total").textContent = priced ? t.total.amount : "With shipping";
+            const ship = t.shippingRate && t.shippingRate.minorUnitsAmount ? t.shippingRate.amount : "Free";
+            $("co-ship").textContent = priced ? ship : ship + " (estimate)";
+            if(t.total) $("co-total").textContent = t.total.amount;
           }catch(e){}
         };
         try{checkout.on("change", totals)}catch(e){}
