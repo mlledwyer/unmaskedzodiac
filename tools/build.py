@@ -21,7 +21,7 @@ REVEAL = ("Unmasked looks", "good on you.")
 # Set to True to open it to everyone.
 SHOP_OPEN = False
 # Cloudflare Turnstile site key for the contact form (public). Empty = the form says it's coming soon.
-TURNSTILE_SITEKEY = ""
+TURNSTILE_SITEKEY = "0x4AAAAAAG84VLzjGGwvpm9x"
 
 
 def signs():
