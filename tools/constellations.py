@@ -10,12 +10,13 @@ kept inside the middle 42% of the width, so it survives the narrow crop on phone
 (the page shows it with preserveAspectRatio "xMidYMid slice"). Stars and lines use currentColor,
 so the page's CSS sets the colors for light, dark and calm modes.
 """
-import json, math, os, sys
+import json, math, os, random, sys
 
 DATA = sys.argv[1] if len(sys.argv) > 1 else "/tmp/d3c/package/data"
 OUT = os.path.join(os.path.dirname(__file__), "..", "assets", "constellations")
 W, H = 1600, 400
-MAXSTARS = 340   # brightest stars kept per scene, so every band has a similar density and stays small
+MAXSTARS = 340
+TWINKLE = 26     # bright stars per scene that slowly twinkle (CSS animation, off in Calm mode and with reduced motion)   # brightest stars kept per scene, so every band has a similar density and stays small
 # sign slug, constellation id, Latin name, English name
 ZOD = [("aries", "Ari", "Aries", "the Ram"), ("taurus", "Tau", "Taurus", "the Bull"), ("gemini", "Gem", "Gemini", "the Twins"),
        ("cancer", "Cnc", "Cancer", "the Crab"), ("leo", "Leo", "Leo", "the Lion"), ("virgo", "Vir", "Virgo", "the Maiden"),
@@ -70,11 +71,18 @@ def main():
             inframe.append((x, y, mag))
             if len(inframe) >= MAXSTARS:
                 break
+        rng = random.Random(slug)   # same twinkle pattern every build
+        bright = [k for k, (x, y, mag) in enumerate(inframe) if mag <= 4.6 and 20 < x < W - 20 and 10 < y < H - 10]
+        tw = set(rng.sample(bright, min(TWINKLE, len(bright))))
         circ = []
-        for x, y, mag in reversed(inframe):
+        for k in range(len(inframe) - 1, -1, -1):
+            x, y, mag = inframe[k]
             r = max(0.65, min(4.6, (6.9 - mag) * 0.62))
             op = max(0.32, min(1.0, 0.34 + (6.5 - mag) * 0.16))
-            circ.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.2f}"' + ("" if op >= 0.99 else f' opacity="{op:.2f}"') + "/>")
+            extra = ""
+            if k in tw:
+                extra = f' class="tw" style="--t:{rng.uniform(4.5, 8.5):.1f}s;--d:-{rng.uniform(0, 8):.1f}s;--o:{op:.2f}"'
+            circ.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.2f}"' + ("" if op >= 0.99 else f' opacity="{op:.2f}"') + extra + "/>")
         paths = []
         for seg in segs:
             q = [to(stereo(p[0], p[1], ra0, dec0)) for p in seg]

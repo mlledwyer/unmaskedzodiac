@@ -143,3 +143,11 @@ window.NDZ = {store, isDark, saveImg};
   document.addEventListener("keydown", e => {if(e.key === "Escape" && !box.hidden) close(true)});
   badge(); window.addEventListener("ndz-bag", badge); window.addEventListener("storage", e => {if(e.key === "ndz-bag") badge()});
 })();
+
+// Sky bands: pause the twinkle while a band is off screen.
+(function(){
+  if(!("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("off", !e.isIntersecting)));
+  const watch = () => document.querySelectorAll(".skyband").forEach(b => io.observe(b));
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch); else watch();
+})();
