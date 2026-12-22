@@ -13,6 +13,8 @@ SITE = "https://unmaskedzodiac.com"
 INSTAGRAM = "https://www.instagram.com/unmaskedzodiac/"
 BUTTONDOWN_USER = "unmaskedzodiac"  # Buttondown username for the weekly email sign-ups
 YEAR = "2026"
+# Cloudflare Web Analytics: cookie-free visit counts. The token only names the site, it isn't a secret.
+CF_BEACON = '<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "febd90f38e1e4056b2e97d95d53c656e"}\'></script>'
 REVEAL = ("Unmasked looks", "good on you.")
 
 
@@ -44,7 +46,7 @@ FAQ = [
     ("How are the forecasts made?", ["The sign profiles and weekly forecasts are written with the help of AI. Each week's forecast is checked against that week's real sky events, like moon phases and the Sun changing signs, and against our own rules: kind, specific, never shaming, and never medical advice."]),
     ("Can I share the graphics?", ["Please do. Every profile card, week and daily story has a Save button. On a phone it opens your share sheet, so you can post straight to your Story. The image matches your spice level and light or dark mode."]),
     ("What is calm mode?", ["Calm mode turns off movement on the site, softens the contrast from pure black and white to gentler tones, removes the hard shadows, and makes the text a little larger and roomier. Turn it on with the wave button in the menu. The site remembers your choice."]),
-    ("Does the site keep any information about me?", ["The site remembers your sign, spice level, Big Three picks and display settings in your own browser, so they're there when you come back. Birth details you enter in the calculator are kept only in your open tab during your visit, then cleared, and never sent anywhere. If you choose to remember your chart, only which sign and house each planet is in is kept, on your device. There are no accounts. If you sign up for the weekly email, your address is held by our email service, Buttondown, and you can unsubscribe any time."]),
+    ("Does the site keep any information about me?", ["The site remembers your sign, spice level, Big Three picks and display settings in your own browser, so they're there when you come back. Birth details you enter in the calculator are kept only in your open tab during your visit, then cleared, and never sent anywhere. If you choose to remember your chart, only which sign and house each planet is in is kept, on your device. We count visits with Cloudflare Web Analytics, which doesn't use cookies or follow you across other sites. It never sees your birth details or your chart. There are no accounts. If you sign up for the weekly email, your address is held by our email service, Buttondown, and you can unsubscribe any time."]),
 ]
 
 
@@ -110,6 +112,7 @@ def page(path, title, desc, active, body, *, data_page="", data_sign=None, og_im
 </main>
 {footer()}
 {scripts}
+{CF_BEACON}
 </body>
 </html>
 '''
