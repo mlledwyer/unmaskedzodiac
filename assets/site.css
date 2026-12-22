@@ -27,7 +27,7 @@ button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
 :root[data-calm] *,:root[data-calm] *::before,:root[data-calm] *::after{animation:none!important;transition:none!important}
 
 /* Header: boxed menu, logo cell on the left */
-.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:var(--rule) solid var(--ink);display:grid;grid-template-columns:minmax(180px,260px) repeat(6,minmax(0,1fr)) auto;height:var(--nav-h)}
+.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:var(--rule) solid var(--ink);display:grid;grid-template-columns:minmax(180px,260px) repeat(var(--links,6),minmax(0,1fr)) auto;height:var(--nav-h)}
 .nav>*{border-right:var(--rule) solid var(--ink);display:flex;align-items:center;justify-content:center}
 .nav>*:last-child{border-right:0}
 .nav .brand{justify-content:flex-start;padding:0 var(--pad) 0 max(var(--pad),16px)}
@@ -43,7 +43,7 @@ button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
 .menu-btn{display:none}
 .drawer{display:none}
 @media(max-width:1440px){
-  .nav{grid-template-columns:minmax(160px,200px) repeat(6,minmax(0,1fr)) auto}
+  .nav{grid-template-columns:minmax(160px,200px) repeat(var(--links,6),minmax(0,1fr)) auto}
   .nav a.link{font-size:13px;letter-spacing:.04em}
   .nav .brand{padding:0 16px}
   .nav .tbtn{padding:0 12px;min-width:56px}

@@ -17,6 +17,9 @@ YEAR = "2026"
 # Cloudflare Web Analytics: cookie-free visit counts. The token only names the site, it isn't a secret.
 CF_BEACON = '<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "febd90f38e1e4056b2e97d95d53c656e"}\'></script>'
 REVEAL = ("Unmasked looks", "good on you.")
+# The shop is live at /shop/ but hidden: no menu, footer or FAQ links, and no search indexing.
+# Set to True to open it to everyone.
+SHOP_OPEN = False
 
 
 def signs():
@@ -25,7 +28,7 @@ def signs():
 
 
 S = signs()
-NAV = [("signs", "/signs/", "Signs"), ("big3", "/big-three/", "Your Chart"), ("week", "/week/", "This week"), ("compat", "/compatibility/", "Compatibility"), ("shop", "/shop/", "Shop"), ("faq", "/faq/", "FAQ")]
+NAV = [("signs", "/signs/", "Signs"), ("big3", "/big-three/", "Your Chart"), ("week", "/week/", "This week"), ("compat", "/compatibility/", "Compatibility")] + ([("shop", "/shop/", "Shop")] if SHOP_OPEN else []) + [("faq", "/faq/", "FAQ")]
 ICON_CALM = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8c3-3 5 3 8 0s5 3 8 0M2 13c3-3 5 3 8 0s5 3 8 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
 ICON_MODE = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg>'
 ICON_MENU = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2"/></svg>'
@@ -47,20 +50,22 @@ FAQ = [
     ("How are the forecasts made?", ["The sign profiles and weekly forecasts are written with the help of AI. Each week's forecast is checked against that week's real sky events, like moon phases and the Sun changing signs, and against our own rules: kind, specific, never shaming, and never medical advice."]),
     ("Can I share the graphics?", ["Please do. Every profile card, week and daily story has a Save button. On a phone it opens your share sheet, so you can post straight to your Story. The image matches your spice level and light or dark mode."]),
     ("What is calm mode?", ["Calm mode turns off movement on the site, softens the contrast from pure black and white to gentler tones, removes the hard shadows, and makes the text a little larger and roomier. Turn it on with the wave button in the menu. The site remembers your choice."]),
-    ("Does the site keep any information about me?", ["The site remembers your sign, spice level, Big Three picks and display settings in your own browser, so they're there when you come back. Birth details you enter in the calculator are kept only in your open tab during your visit, then cleared, and never sent anywhere. If you choose to remember your chart, only which sign and house each planet is in is kept, on your device. We count visits with Cloudflare Web Analytics, which doesn't use cookies or follow you across other sites. It never sees your birth details or your chart. There are no accounts. If you sign up for the weekly email, your address is held by our email service, Buttondown, and you can unsubscribe any time. If you order from the shop, Stripe handles your payment and our print partner Printful gets your name, address and email to make and ship your order."]),
+    ("Does the site keep any information about me?", ["The site remembers your sign, spice level, Big Three picks and display settings in your own browser, so they're there when you come back. Birth details you enter in the calculator are kept only in your open tab during your visit, then cleared, and never sent anywhere. If you choose to remember your chart, only which sign and house each planet is in is kept, on your device. We count visits with Cloudflare Web Analytics, which doesn't use cookies or follow you across other sites. It never sees your birth details or your chart. There are no accounts. If you sign up for the weekly email, your address is held by our email service, Buttondown, and you can unsubscribe any time." + (" If you order from the shop, Stripe handles your payment and our print partner Printful gets your name, address and email to make and ship your order." if SHOP_OPEN else "")]),
+] + ([
     ("How does the shop work?", [("html", 'Everything is made to order by our print partner, Printful, after you buy it. Payment goes through Stripe, and you get an email with tracking when your order ships. Shipping, returns and order questions are on <a href="/shop/policies/">Shipping and returns</a>.')]),
-]
+] if SHOP_OPEN else [])
 
 
 def nav(active):
     links = "".join(f'<a class="link" href="{h}"{" aria-current=\"page\"" if k == active else ""}>{t}</a>' for k, h, t in NAV)
     drawer = "".join(f'<a href="{h}"{" aria-current=\"page\"" if k == active else ""}>{t}</a>' for k, h, t in [("home", "/", "Home")] + NAV)
     return f'''<a class="skip" href="#main">Skip to content</a>
-<header class="nav"><a class="brand" href="/" aria-label="The Unmasked Zodiac home"><img src="/logo.svg" alt="The Unmasked Zodiac" width="1082" height="387"></a>{links}<div class="tools"><button class="tbtn" id="calm" aria-pressed="false" title="Calm mode">{ICON_CALM}<span>Calm</span></button><button class="tbtn" id="mode" aria-pressed="false" title="Light or dark">{ICON_MODE}<span>Dark</span></button><button class="tbtn menu-btn" id="menu" aria-expanded="false" aria-controls="drawer" aria-pressed="false">{ICON_MENU}<span>Menu</span></button></div></header>
+<header class="nav" style="--links:{len(NAV)}"><a class="brand" href="/" aria-label="The Unmasked Zodiac home"><img src="/logo.svg" alt="The Unmasked Zodiac" width="1082" height="387"></a>{links}<div class="tools"><button class="tbtn" id="calm" aria-pressed="false" title="Calm mode">{ICON_CALM}<span>Calm</span></button><button class="tbtn" id="mode" aria-pressed="false" title="Light or dark">{ICON_MODE}<span>Dark</span></button><button class="tbtn menu-btn" id="menu" aria-expanded="false" aria-controls="drawer" aria-pressed="false">{ICON_MENU}<span>Menu</span></button></div></header>
 <nav class="drawer" id="drawer" aria-label="Menu">{drawer}</nav>'''
 
 
 def footer():
+    SHOP_COL = '<div><h3>Shop</h3><ul><li><a href="/shop/">Shop</a></li><li><a href="/shop/bag/">Your bag</a></li><li><a href="/shop/policies/">Shipping and returns</a></li><li><a href="mailto:orders@unmaskedzodiac.com">Order questions</a></li></ul></div>' if SHOP_OPEN else ''
     a, b = (escape(x) for x in REVEAL)
     fine = ["Made for fun, not diagnosis", "Neurodivergence shows up differently in every person, and so do the stars"]
     one = "<span>" + "".join(f"{escape(x)}<i>&#9632;</i>" for x in fine * 2) + "</span>"
@@ -68,7 +73,7 @@ def footer():
 <div class="marquee fine" aria-hidden="true"><div class="track">{one}{one}</div></div><p class="sr">Fine print: {". ".join(fine)}.</p>
 <div class="fcols">
 <div><h3>Explore</h3><ul><li><a href="/">Home</a></li><li><a href="/signs/">Signs</a></li><li><a href="/big-three/">Big Three</a></li><li><a href="/planets/">Planets</a></li><li><a href="/houses/">Houses</a></li><li><a href="/week/">This week</a></li><li><a href="/compatibility/">Compatibility</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
-<div><h3>Shop</h3><ul><li><a href="/shop/">Shop</a></li><li><a href="/shop/bag/">Your bag</a></li><li><a href="/shop/policies/">Shipping and returns</a></li><li><a href="mailto:orders@unmaskedzodiac.com">Order questions</a></li></ul></div>
+{SHOP_COL}
 <div><h3>Follow</h3><ul><li><a href="{INSTAGRAM}">Instagram</a></li><li><a href="#newsletter">Weekly email</a></li></ul></div>
 <div class="news"><h3>Your week, every Friday</h3><p>Get the new forecast for your sign in your inbox. One email a week, nothing else.</p><form id="newsletter" data-user="{escape(BUTTONDOWN_USER)}"><label class="sr" for="nl-email">Email address</label><input id="nl-email" type="email" name="email" placeholder="Your email" required autocomplete="email"><button type="submit">Sign up</button></form><small></small></div>
 </div>
@@ -242,10 +247,11 @@ def flames(n):
 
 
 def shop_cfg(extra=None):
+    hide = '' if SHOP_OPEN else '<meta name="robots" content="noindex">'
     cfg = {"worker": SHOP["worker"], "checkout": SHOP["checkout"], "products": [{k: p[k] for k in ("slug", "printful_id", "match", "title", "image")} for p in SHOP["products"]]}
     if extra:
         cfg.update(extra)
-    return '<script type="application/json" id="shop-cfg">' + json.dumps(cfg).replace("</", "<\\/") + '</script>'
+    return hide + '<script type="application/json" id="shop-cfg">' + json.dumps(cfg).replace("</", "<\\/") + '</script>'
 
 
 def tag(p):
@@ -299,6 +305,6 @@ POL = [
 pol = (sh("Shipping and returns", "Made to order, with a real person behind every order.", tag="h1") + '<section class="pad band"><div class="card pol">'
        + "".join(f'<h2 id="{re.sub("[^a-z]+", "-", h.lower()).strip("-")}">{escape(h)}</h2>' + "".join(f"<p>{x[1]}</p>" if isinstance(x, tuple) else f"<p>{escape(x)}</p>" for x in ps) for h, ps in POL)
        + '</div></section>')
-page("/shop/policies/", "Shipping and returns \u00b7 The Unmasked Zodiac Shop", "Shipping, returns, payment and order questions for The Unmasked Zodiac shop.", "shop", pol, data_page="policies")
+page("/shop/policies/", "Shipping and returns \u00b7 The Unmasked Zodiac Shop", "Shipping, returns, payment and order questions for The Unmasked Zodiac shop.", "shop", pol, data_page="policies", extra_head="" if SHOP_OPEN else '<meta name="robots" content="noindex">')
 
 page("/404.html", "Page not found \u00b7 The Unmasked Zodiac", "That page doesn't exist.", "", '''<section class="inv panel pad band soon"><p class="mono">404</p><h1>This page wandered off.</h1><p>It happens to the best of us. Try one of these instead.</p><div class="pnav" style="justify-content:flex-start"><a class="btn" href="/">Home</a><a class="btn" href="/signs/">Signs</a><a class="btn" href="/week/">This week</a></div></section>''', data_page="soon")
