@@ -2,44 +2,7 @@
   "worker": "https://unmasked-shop.shannon-1a8.workers.dev",
   "checkout": true,
   "ship_note": "Shipping is priced for your address at checkout.",
-  "products": [
-    {
-      "slug": "triple-flame-beanie",
-      "printful_id": 511466570,
-      "match": "beanie",
-      "title": "Triple Flame Beanie",
-      "tagline": "Spice level 3: AuDHD",
-      "level": 3,
-      "image": "/shop/img/triple-flame-beanie.jpg",
-      "alt": "Black cuffed knit beanie with three white embroidered flames on the cuff",
-      "short": "Three white flames embroidered on a cuffed rib knit beanie. Spice level 3, the full AuDHD heat, with no words on it. The people who know will know.",
-      "long": [
-        "On The Unmasked Zodiac, three flames means spice level 3: AuDHD, which is ADHD and autism at once. The restless curiosity and the need for things to feel just right. The hyperfocus and the routines that keep it all running. Both, all the time.",
-        "This beanie keeps it simple. Three white flames sit on the cuff of a knit beanie, and that's all. No label and nothing to explain. Anyone who gets it will smile. Everyone else just sees a really good beanie. Pick your color: there are nine.",
-        "It's made to order when you buy it, so nothing sits in a warehouse waiting. Wear it for yourself, or give it to someone you love who would get it."
-      ],
-      "details": [
-        "Three white embroidered flames on the cuff",
-        "Soft organic cotton rib knit with a fold-over cuff",
-        "Nine colors, one size",
-        "Made to order, just for you"
-      ],
-      "seo": {
-        "key": "AuDHD beanie",
-        "meta": "A cuffed beanie in nine colors with three embroidered white flames: spice level 3, the full AuDHD heat. No words, no labels. Made to order."
-      },
-      "category": "Hats",
-      "tags": [
-        "AuDHD",
-        "triple flame",
-        "spice level 3",
-        "neurodivergent",
-        "embroidered beanie",
-        "cuffed beanie",
-        "winter hat"
-      ]
-    }
-  ],
+  "products": [],
   "empty": {
     "title": "New pieces launching in January.",
     "text": "Each one is made to order, for brains that are wired a little differently and the people who love them. Get the weekly email and you'll hear the moment they're here."

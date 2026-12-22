@@ -272,8 +272,8 @@ def shop_card(p):
 
 
 shop_home = (sh("Shop", "Wear your spice level. Everything is made to order, just for you.", tag="h1")
-             + '<section class="pad band"><div class="sp-grid" id="sp-grid" data-wait>' + "".join(shop_card(p) for p in SHOP["products"]) + '</div>'
-             + f'<div class="card sp-empty" id="sp-empty" hidden><p class="mono sp-tag">Coming soon {flames(3)}</p><h2>{escape(SHOP["empty"]["title"])}</h2><p>{escape(SHOP["empty"]["text"])}</p><a class="btn" href="#newsletter">Get the weekly email</a></div></section>'
+             + ('<section class="pad band"><div class="sp-grid" id="sp-grid" data-wait>' + "".join(shop_card(p) for p in SHOP["products"]) + '</div>' if SHOP["products"] else '<section class="pad band">')
+             + f'<div class="card sp-empty" id="sp-empty"{" hidden" if SHOP["products"] else ""}><p class="mono sp-tag">Coming soon {flames(3)}</p><h2>{escape(SHOP["empty"]["title"])}</h2><p>{escape(SHOP["empty"]["text"])}</p><a class="btn" href="#newsletter">Get the weekly email</a></div></section>'
              + f'<section class="inv panel pad band"><p class="mono">Made to order</p><h2>Made for you, not for a warehouse.</h2><p>Each piece is made after you order it, then shipped straight to you. {escape(SHOP["ship_note"])} Questions about an order? Write to {ORDERS} and a real person will help.</p><a class="btn" href="/shop/policies/">Shipping and returns</a></section>')
 page("/shop/", "Shop \u00b7 The Unmasked Zodiac", "Wear your spice level: neurodivergent zodiac pieces for ADHD, Autism and AuDHD, made to order.", "shop", shop_home, data_page="shop", js=SHOP_JS, extra_head=shop_cfg())
 

@@ -43,7 +43,7 @@ function priceText(lp){
 if(page === "shop"){
   // Show only products that are live in Printful; with none, show the "coming soon" message.
   const grid = $("sp-grid"), empty = $("sp-empty");
-  load().then(d => {
+  if(grid) load().then(d => {
     let shown = 0;
     grid.querySelectorAll(".sp-card").forEach(a => {
       const p = C.products.find(x => x.slug === a.dataset.slug), lp = p && find(d, p), t = priceText(lp);
