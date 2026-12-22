@@ -28,7 +28,7 @@ def signs():
 
 
 S = signs()
-NAV = [("signs", "/signs/", "Signs"), ("big3", "/big-three/", "Your Chart"), ("week", "/week/", "This week"), ("compat", "/compatibility/", "Compatibility")] + ([("shop", "/shop/", "Shop")] if SHOP_OPEN else [])
+NAV = [("signs", "/signs/", "Sun Signs"), ("big3", "/big-three/", "Find Your Chart"), ("week", "/week/", "This week"), ("compat", "/compatibility/", "Compatibility")] + ([("shop", "/shop/", "Shop")] if SHOP_OPEN else [])
 ICON_CALM = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8c3-3 5 3 8 0s5 3 8 0M2 13c3-3 5 3 8 0s5 3 8 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
 ICON_MODE = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg>'
 ICON_BAG = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13l-1 11h-11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/><path d="M7 9V5.5a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
@@ -69,7 +69,7 @@ def nav(active):
 def footer():
     SHOP_COL = '<div><h3>Shop</h3><ul><li><a href="/shop/">Shop</a></li><li><a href="/shop/bag/">Your bag</a></li><li><a href="mailto:orders@unmaskedzodiac.com">Order questions</a></li></ul></div>' if SHOP_OPEN else ''
     SHIP = '<li><a href="/shop/policies/">Shipping and returns</a></li>' if SHOP_OPEN else ''
-    SUPPORT = f'<div><h3>Support</h3><ul><li><a href="/faq/">FAQ</a></li>{SHIP}<li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Use</a></li><li><a href="mailto:hello@unmaskedzodiac.com">Contact</a></li></ul></div>'
+    SUPPORT = f'<div><h3>Support</h3><ul><li><a href="/faq/">FAQ</a></li>{SHIP}<li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Use</a></li></ul></div>'
     NCOLS = 4 if SHOP_OPEN else 3
     a, b = (escape(x) for x in REVEAL)
     fine = ["Made for fun, not diagnosis", "Neurodivergence shows up differently in every person, and so do the stars"]
@@ -77,7 +77,7 @@ def footer():
     return f'''<footer class="foot">
 <div class="marquee fine" aria-hidden="true"><div class="track">{one}{one}</div></div><p class="sr">Fine print: {". ".join(fine)}.</p>
 <div class="fcols" style="--fcols:{NCOLS}">
-<div><h3>Explore</h3><ul><li><a href="/">Home</a></li><li><a href="/signs/">Signs</a></li><li><a href="/big-three/">Your Chart</a></li><li><a href="/week/">This week</a></li><li><a href="/compatibility/">Compatibility</a></li></ul></div>
+<div><h3>Explore</h3><ul><li><a href="/">Home</a></li><li><a href="/signs/">Sun Signs</a></li><li><a href="/big-three/">Find Your Chart</a></li><li><a href="/week/">This week</a></li><li><a href="/compatibility/">Compatibility</a></li></ul></div>
 {SHOP_COL}
 {SUPPORT}
 <div><h3>Follow</h3><ul><li><a href="{INSTAGRAM}">Instagram</a></li><li><a href="#newsletter">Weekly email</a></li></ul></div>
