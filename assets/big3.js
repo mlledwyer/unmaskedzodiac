@@ -146,7 +146,7 @@ async function saveReading(btn){
     x.fillStyle = INK; x.fillRect(0, 0, 1080, 96);
     x.fillStyle = BG; x.textBaseline = "middle"; x.font = "500 26px "+MONO;
     const lvName = LV.find(v => v[2] === r.k)[1];
-    x.textAlign = "left"; x.fillText("THE UNMASKED ZODIAC", L, 49); x.textAlign = "right"; x.fillText((lvName+" reading").toUpperCase(), 1080 - L, 49);
+    x.textAlign = "left"; x.fillText("UNMASKED ZODIAC", L, 49); x.textAlign = "right"; x.fillText((lvName+" reading").toUpperCase(), 1080 - L, 49);
     x.fillStyle = INK; x.textAlign = "left"; x.textBaseline = "alphabetic";
     x.font = "104px "+HEAD; x.fillText("MY CHART,", L - 4, 232); x.fillText("UNMASKED.", L - 4, 336);
     const wrap = (t, y, lh, maxw, draw = true) => {const w = t.split(" "); let line = "", n = 0; for(const word of w){const tr = line ? line+" "+word : word; if(x.measureText(tr).width > maxw){if(draw) x.fillText(line, L, y + n * lh); n++; line = word} else line = tr} if(line){if(draw) x.fillText(line, L, y + n * lh); n++} return y + n * lh};
@@ -181,7 +181,7 @@ async function saveReading(btn){
     const closeLines = r.close.toUpperCase();
     let cs = 46; while(wrap(closeLines, 0, cs * 1.18, 968, false) > 1810 - (y + 70) && cs > 30){cs -= 2; x.font = cs+"px "+HEAD}
     wrap(closeLines, Math.max(y + 90, 1830 - wrap(closeLines, 0, cs * 1.18, 968, false) - 40), cs * 1.18, 968);
-    x.font = "500 26px "+MONO; x.textAlign = "left"; x.fillText("UNMASKEDZODIAC.COM", L, 1872); x.textAlign = "right"; x.fillText("FOR FUN, NOT DIAGNOSIS", 1080 - L, 1872);
+    x.font = "500 22px "+MONO; x.textAlign = "left"; x.fillText("UNMASKEDZODIAC.COM", L, 1872); x.textAlign = "right"; x.fillText("@UNMASKEDZODIAC", 1080 - L, 1872);
     const blob = await new Promise(res => cv.toBlob(res, "image/png"));
     const file = new File([blob], dark ? "my-chart-reading-dark.png" : "my-chart-reading.png", {type:"image/png"});
     if(matchMedia("(pointer:coarse)").matches && navigator.canShare && navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){}}

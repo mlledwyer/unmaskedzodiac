@@ -22,7 +22,7 @@ def flame_row(size=30):
         f'<span class="mono" style="font-size:{size}px">{n}</span>{flames(k)}' for n, k in LEVELS) + "</div>"
 
 def post(top_right, inner, foot_right, center=True):
-    return (f'<div class="st post"><div class="bar"><span>The Unmasked Zodiac</span><span>{e(top_right)}</span></div>'
+    return (f'<div class="st post"><div class="bar"><span>Unmasked Zodiac</span><span>{e(top_right)}</span></div>'
             f'<div class="in"{" style=\"justify-content:center\"" if center else ""}>{inner}</div>'
             f'<div class="foot"><span class="mono">{SITE}</span><span class="mono">{e(foot_right)}</span></div></div>')
 def h(t, size): return f'<div class="h" style="font-size:{size}px">{t}</div>'

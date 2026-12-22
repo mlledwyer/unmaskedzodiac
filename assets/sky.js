@@ -242,7 +242,7 @@ async function save(){
     /* top bar, like the other graphics */
     x.fillStyle = INK; x.fillRect(0, 0, 1080, 96);
     x.fillStyle = BG; x.textBaseline = "middle"; x.font = "500 26px "+F.mono;
-    x.textAlign = "left"; x.fillText("THE UNMASKED ZODIAC", L, 49); x.textAlign = "right"; x.fillText("BIRTH SKY", 1080 - L, 49);
+    x.textAlign = "left"; x.fillText("UNMASKED ZODIAC", L, 49); x.textAlign = "right"; x.fillText("BIRTH SKY", 1080 - L, 49);
     /* title */
     x.fillStyle = INK; x.textAlign = "left"; x.textBaseline = "alphabetic"; x.font = "118px "+F.head; x.fillText("MY BIRTH SKY", L - 4, 250);
     /* Big Three row, boxed like the spice row */
@@ -271,8 +271,8 @@ async function save(){
     let y = wrap(lead.toUpperCase(), sy + ss + 84, 56, 968);
     if(extra){x.font = "34px "+F.sans; wrap(extra, y + 10, 46, 968)}
     /* footer */
-    x.font = "500 26px "+F.mono; x.textAlign = "left"; x.fillText("UNMASKEDZODIAC.COM", L, 1868);
-    x.textAlign = "right"; x.fillText("FOR FUN, NOT DIAGNOSIS", 1080 - L, 1868);
+    x.font = "500 22px "+F.mono; x.textAlign = "left"; x.fillText("UNMASKEDZODIAC.COM", L, 1868);
+    x.textAlign = "right"; x.fillText("@UNMASKEDZODIAC", 1080 - L, 1868);
     const blob = await new Promise(r => c.toBlob(r, "image/png"));
     const file = new File([blob], dark ? "my-birth-sky-dark.png" : "my-birth-sky.png", {type:"image/png"});
     if(matchMedia("(pointer:coarse)").matches && navigator.canShare && navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){}}

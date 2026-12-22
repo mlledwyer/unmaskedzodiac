@@ -30,6 +30,7 @@ body{background:#888}
 .traits li::before{content:"";position:absolute;left:4px;top:32px;width:22px;height:22px;background:currentColor}
 .flames{display:inline-flex;gap:6px;vertical-align:middle}
 .foot{padding:0 56px 46px;display:flex;justify-content:space-between;align-items:end}
+.foot .mono{font-size:22px}
 .bat{display:flex;gap:8px}.bat i{width:34px;height:34px;border:5px solid #000}.bat i.f{background:#000}
 .day{display:grid;grid-template-columns:270px 1fr;border:6px solid currentColor;margin-top:-6px}
 .day:first-child{margin-top:0}
@@ -69,7 +70,7 @@ const dayOf=(start,i,o)=>{const b=pd(start);return new Date(b.getFullYear(),b.ge
 */
 window.renderCard=function(kind,d,dark){
   const s=d.sign,site=esc(d.site||"unmaskedzodiac.com"),ink=dark?"#fff":"#000";
-  const top='<div class="bar"><span>The Unmasked Zodiac</span><span>'+esc(s.n)+'</span></div>';
+  const top='<div class="bar"><span>Unmasked Zodiac</span><span>'+esc(s.n)+'</span></div>';
   const foot='<div class="foot"><span class="mono">'+site+'</span><span class="mono">'+esc(s.d)+'</span></div>';
   let html="";
   if(kind==="cover"){
