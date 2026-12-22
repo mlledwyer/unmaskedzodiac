@@ -69,7 +69,7 @@ def nav(active):
 def footer():
     SHOP_COL = '<div><h3>Shop</h3><ul><li><a href="/shop/">Shop</a></li><li><a href="/shop/bag/">Your bag</a></li><li><a href="mailto:orders@unmaskedzodiac.com">Order questions</a></li></ul></div>' if SHOP_OPEN else ''
     SHIP = '<li><a href="/shop/policies/">Shipping and returns</a></li>' if SHOP_OPEN else ''
-    SUPPORT = f'<div><h3>Support</h3><ul><li><a href="/faq/">FAQ</a></li>{SHIP}<li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Use</a></li></ul></div>'
+    SUPPORT = f'<div><h3>Support</h3><ul><li><a href="/faq/">FAQ</a></li>{SHIP}<li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Use</a></li><li><a href="mailto:hello@unmaskedzodiac.com">Contact</a></li></ul></div>'
     NCOLS = 4 if SHOP_OPEN else 3
     a, b = (escape(x) for x in REVEAL)
     fine = ["Made for fun, not diagnosis", "Neurodivergence shows up differently in every person, and so do the stars"]
@@ -270,7 +270,8 @@ def shop_card(p):
 
 
 shop_home = (sh("Shop", "Wear your spice level. Everything is made to order, just for you.", tag="h1")
-             + '<section class="pad band"><div class="sp-grid">' + "".join(shop_card(p) for p in SHOP["products"]) + '</div></section>'
+             + '<section class="pad band"><div class="sp-grid" id="sp-grid" data-wait>' + "".join(shop_card(p) for p in SHOP["products"]) + '</div>'
+             + f'<div class="card sp-empty" id="sp-empty" hidden><p class="mono sp-tag">Coming soon {flames(3)}</p><h2>{escape(SHOP["empty"]["title"])}</h2><p>{escape(SHOP["empty"]["text"])}</p><a class="btn" href="#newsletter">Get the weekly email</a></div></section>'
              + f'<section class="inv panel pad band"><p class="mono">Made to order</p><h2>Made for you, not for a warehouse.</h2><p>Each piece is made after you order it, then shipped straight to you. {escape(SHOP["ship_note"])} Questions about an order? Write to {ORDERS} and a real person will help.</p><a class="btn" href="/shop/policies/">Shipping and returns</a></section>')
 page("/shop/", "Shop \u00b7 The Unmasked Zodiac", "Wear your spice level: neurodivergent zodiac pieces for ADHD, Autism and AuDHD, made to order.", "shop", shop_home, data_page="shop", js=SHOP_JS, extra_head=shop_cfg())
 
@@ -333,7 +334,7 @@ def legal_page(path, title, lede, intro, sections, desc):
 
 
 legal_page("/privacy/", "Privacy Policy", "What we collect, why, and what we never do with it.",
-    ["The Unmasked Zodiac (unmaskedzodiac.com) is a neurodivergent astrology site with a small shop. This policy explains what information we collect, why we collect it and who it goes to.",
+    ["Unmasked Zodiac runs unmaskedzodiac.com, a neurodivergent astrology site with a small shop. This policy explains what information we collect, why we collect it and who it goes to. When it says “we” or “us,” it means Unmasked Zodiac.",
      "The short version: we collect as little as we can, we never sell it, and we don't run ads."],
     [("What stays on your device", [
         "The site remembers your sign, spice level, Big Three picks, display settings and shop bag in your own browser, so they're there when you come back. This information stays on your device. We don't receive it.",
@@ -363,11 +364,11 @@ legal_page("/privacy/", "Privacy Policy", "What we collect, why, and what we nev
     "How The Unmasked Zodiac handles your information: what stays on your device, visit counts, the weekly email and shop orders.")
 
 legal_page("/terms/", "Terms of Use", "The ground rules for using the site and the shop.",
-    ["These terms cover your use of unmaskedzodiac.com and anything you buy from our shop. By using the site, you agree to them."],
+    ["These terms cover your use of unmaskedzodiac.com and anything you buy from our shop. The site and shop are run by Unmasked Zodiac (“we” or “us”). By using the site, you agree to these terms."],
     [("For fun, not diagnosis", [
         "Everything here, including signs, forecasts, readings and charts, is for entertainment and self-reflection. It isn't medical, psychological or professional advice, and it isn't a diagnosis of ADHD, autism or any condition. If you have questions about your health, please talk with a qualified professional."]),
      ("Our content", [
-        "The writing, designs, graphics and logo on this site belong to The Unmasked Zodiac. You're welcome to share the graphics the site makes for you, like forecasts, your birth sky and your reading, on social media for personal, non-commercial use. Please don't copy or resell our content or designs, or put them on products."]),
+        "The writing, designs, graphics and logo on this site belong to Unmasked Zodiac. You're welcome to share the graphics the site makes for you, like forecasts, your birth sky and your reading, on social media for personal, non-commercial use. Please don't copy or resell our content or designs, or put them on products."]),
      ("Using the site", [
         "Please use the site the way it's meant to be used. Don't try to break it, overload it, copy it in bulk with automated tools, or use it to harm anyone."]),
      ("Shop orders", [
@@ -379,7 +380,7 @@ legal_page("/terms/", "Terms of Use", "The ground rules for using the site and t
      ("No guarantees", [
         "We work hard to keep the site accurate and running, but it's provided as is. We can't promise it will always be available or error free, and forecasts and content may change."]),
      ("Limits on liability", [
-        "To the extent the law allows, The Unmasked Zodiac isn't liable for indirect or consequential losses from using the site or the shop. For any order, our total responsibility is limited to the amount you paid for that order."]),
+        "To the extent the law allows, Unmasked Zodiac isn't liable for indirect or consequential losses from using the site or the shop. For any order, our total responsibility is limited to the amount you paid for that order."]),
      ("Changes to these terms", [
         "If we update these terms, we'll post the new version here with a new date. Using the site after that means you accept the changes."]),
      ("Governing law", [

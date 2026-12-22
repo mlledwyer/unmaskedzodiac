@@ -578,3 +578,8 @@ html.sky-open{overflow:hidden}
 .mb-go{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .mb-go .btn{width:100%;justify-content:center;text-align:center}
 .mb-empty{margin:0 0 16px;font-size:17px}
+.sp-grid[data-wait]{visibility:hidden}
+.sp-grid[hidden],.sp-card[hidden],.sp-empty[hidden]{display:none}
+.sp-empty{max-width:760px}
+.sp-empty h2{font-size:clamp(28px,3.4vw,44px);line-height:1;margin:14px 0 14px}
+.card.sp-empty p:not(.sp-tag){font-size:18px}

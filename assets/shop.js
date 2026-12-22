@@ -29,7 +29,8 @@ async function load(){
 // Match a product in the site's copy to its Printful product: by id, then by name, then the only one.
 function find(d, p){
   const L = d.products || [];
-  return (p.printful_id && L.find(x => x.id == p.printful_id)) || (p.match && L.find(x => String(x.name).toLowerCase().includes(p.match.toLowerCase()))) || (L.length === 1 && C.products.length === 1 ? L[0] : null);
+  if(p.printful_id) return L.find(x => x.id == p.printful_id) || null;
+  return (p.match && L.find(x => String(x.name).toLowerCase().includes(p.match.toLowerCase()))) || (L.length === 1 && C.products.length === 1 ? L[0] : null);
 }
 const avail = lp => lp ? lp.variants.filter(v => v.available) : [];
 function priceText(lp){
@@ -40,12 +41,18 @@ function priceText(lp){
 
 // ---------- Shop grid ----------
 if(page === "shop"){
+  // Show only products that are live in Printful; with none, show the "coming soon" message.
+  const grid = $("sp-grid"), empty = $("sp-empty");
   load().then(d => {
-    document.querySelectorAll(".sp-card").forEach(a => {
+    let shown = 0;
+    grid.querySelectorAll(".sp-card").forEach(a => {
       const p = C.products.find(x => x.slug === a.dataset.slug), lp = p && find(d, p), t = priceText(lp);
-      a.querySelector("[data-price]").textContent = t || "Coming soon";
+      if(!t){a.hidden = true; return}
+      a.querySelector("[data-price]").textContent = t; shown++;
     });
-  }).catch(() => document.querySelectorAll("[data-price]").forEach(x => x.textContent = ""));
+    grid.removeAttribute("data-wait");
+    if(!shown){grid.hidden = true; empty.hidden = false}
+  }).catch(() => {grid.removeAttribute("data-wait"); document.querySelectorAll("[data-price]").forEach(x => x.textContent = "")});
 }
 
 // ---------- Product page ----------
