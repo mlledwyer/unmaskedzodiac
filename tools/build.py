@@ -79,7 +79,7 @@ def footer():
     return f'''<footer class="foot">
 <div class="marquee fine" aria-hidden="true"><div class="track">{one}{one}</div></div><p class="sr">Fine print: {". ".join(fine)}.</p>
 <div class="fcols" style="--fcols:{NCOLS}">
-<div><h3>Explore</h3><ul><li><a href="/">Home</a></li><li><a href="/signs/">Sun Signs</a></li><li><a href="/big-three/">Find Your Chart</a></li><li><a href="/week/">This week</a></li><li><a href="/compatibility/">Compatibility</a></li></ul></div>
+<div><h3>Explore</h3><ul><li><a href="/">Home</a></li><li><a href="/signs/">Sun Signs</a></li><li><a href="/big-three/">Find Your Chart</a></li><li><a href="/week/">This week</a></li><li><a href="/compatibility/">Compatibility</a></li><li><a href="/info-dumps/">Info Dumps</a></li></ul></div>
 {SHOP_COL}
 {SUPPORT}
 <div><h3>Follow</h3><ul><li><a href="{INSTAGRAM}">Instagram</a></li><li><a href="#newsletter">Weekly email</a></li></ul></div>
@@ -134,6 +134,10 @@ def og_spec(path, title):
         spec.update(kicker="Two signs, two spice levels", title="Compatibility", lines=[["Where you click", "Where you clash"]])
     elif path in ("/planets/", "/houses/"):
         spec.update(kicker="Find your chart", lines=[["ADHD", "Autism", "AuDHD"]])
+    elif path == "/info-dumps/":
+        spec.update(kicker="Deep dives", title="Info Dumps")
+    elif path.startswith("/info-dumps/"):
+        spec.update(kicker="Info Dumps", title=short)
     elif path == "/about/":
         spec.update(kicker="Meet Shannon", title="About the Unmasked Zodiac", lines=[["Perpetual tinkerer", "Late diagnosed", "Sagittarius"]])
     elif path == "/faq/":
@@ -142,7 +146,7 @@ def og_spec(path, title):
         x = next(s for s in S if s["n"].lower() == m.group(2))
         spec.update(kicker=f'{x["d"]} \u00b7 {x["e"]}', title=x["n"], glyph=x["g"], sky=m.group(2), lines=[],
                     arche=[[n, x[k][0]] for k, n in LVS])
-    elif m:
+    elif m and m.group(1) in ("planets", "houses"):
         items = PL if m.group(1) == "planets" else HO
         x = next(it for it in items if str(it["k"]) == m.group(2))
         spec.update(kicker=("Planet" if m.group(1) == "planets" else "House") + " \u00b7 " + x["sub"], title=x["n"], lines=[],
@@ -160,9 +164,9 @@ def page(path, title, desc, active, body, *, data_page="", data_sign=None, og_im
         attrs += f' data-sign="{data_sign}"'
     url = SITE + path
     lds = ld if isinstance(ld, list) else ([ld] if ld else [])
-    m = re.match(r"^/(signs|planets|houses)/([^/]+)/$", path)
+    m = re.match(r"^/(signs|planets|houses|info-dumps)/([^/]+)/$", path)
     if m:
-        sec = {"signs": "Sun Signs", "planets": "Planets", "houses": "Houses"}[m.group(1)]
+        sec = {"signs": "Sun Signs", "planets": "Planets", "houses": "Houses", "info-dumps": "Info Dumps"}[m.group(1)]
         lds.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": sec, "item": f"{SITE}/{m.group(1)}/"},
@@ -643,6 +647,72 @@ LD_ABOUT = {"@context": "https://schema.org", "@type": "AboutPage", "url": SITE 
 page("/about/", "About \u00b7 The Unmasked Zodiac", "Meet Shannon, the late-diagnosed tinkerer behind The Unmasked Zodiac, and why she rewrote astrology for neurodivergent brains.",
      "", about_body, data_page="legal", ld=LD_ABOUT)
 
+# ---------- Info Dumps (content/info-dumps/*.md) ----------
+def md_inline(t):
+    t = escape(t, quote=False)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
+    t = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", t)
+    t = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', t)
+    return t
+
+
+def md_html(src):
+    """A small Markdown subset: ## and ### headings, paragraphs, - lists, | tables, **bold**, *italic*, [links](url)."""
+    out, blocks = [], re.split(r"\n\s*\n", src.strip())
+    for b in blocks:
+        lines = b.strip("\n").split("\n")
+        if b.startswith("### "):
+            out.append(f"<h3>{md_inline(b[4:].strip())}</h3>")
+        elif b.startswith("## "):
+            h = b[3:].strip(); out.append(f'<h2 id="{re.sub("[^a-z0-9]+", "-", h.lower()).strip("-")}">{md_inline(h)}</h2>')
+        elif all(l.startswith("- ") for l in lines):
+            out.append("<ul>" + "".join(f"<li>{md_inline(l[2:])}</li>" for l in lines) + "</ul>")
+        elif all(l.startswith("|") for l in lines) and len(lines) > 2:
+            rows = [[c.strip() for c in l.strip("|").split("|")] for l in lines]
+            out.append('<div class="tbl"><table><thead><tr>' + "".join(f"<th>{md_inline(c)}</th>" for c in rows[0]) + "</tr></thead><tbody>"
+                       + "".join("<tr>" + "".join(f"<td>{md_inline(c)}</td>" for c in r) + "</tr>" for r in rows[2:]) + "</tbody></table></div>")
+        else:
+            out.append(f"<p>{md_inline(' '.join(lines))}</p>")
+    return "\n".join(out)
+
+
+def load_dumps():
+    d, items = os.path.join(ROOT, "content", "info-dumps"), []
+    for fn in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        if not fn.endswith(".md"):
+            continue
+        raw = open(os.path.join(d, fn)).read()
+        _, fm, body = raw.split("---", 2)
+        meta = dict(l.split(": ", 1) for l in fm.strip().split("\n") if ": " in l)
+        meta["body"] = body
+        items.append(meta)
+    return sorted(items, key=lambda m: m["published"], reverse=True)
+
+
+DUMPS = load_dumps()
+for m in DUMPS:
+    url = f"/info-dumps/{m['slug']}/"
+    body = (sh(m["title"], m["summary"], tag="h1")
+            + '<section class="pad band"><article class="card pol dump"><p class="mono">Info Dumps \u00b7 For fun, not diagnosis</p>'
+            + md_html(m["body"])
+            + '<p class="dump-by">Written by <a href="/about/">Shannon</a>, a perpetual tinkerer exploring astrology through a late-diagnosed lens.</p>'
+            + '</article></section>'
+            + '<section class="pad band dump-more"><a class="btn" href="/info-dumps/">More Info Dumps</a></section>')
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": m["title"], "description": m["description"],
+          "datePublished": m["published"], "dateModified": m.get("updated", m["published"]), "inLanguage": "en",
+          "mainEntityOfPage": SITE + url, "image": f"{SITE}/assets/og/{og_name(url)}.png",
+          "author": {"@type": "Person", "name": "Shannon", "url": SITE + "/about/"},
+          "publisher": {"@type": "Organization", "name": "Unmasked Zodiac", "logo": {"@type": "ImageObject", "url": SITE + "/assets/logo-1200.png"}}}
+    page(url, f'{m["title"]} \u00b7 Info Dumps', m["description"], "", body, data_page="legal", ld=ld)
+
+dumps_index = (sh("Info Dumps", "Deep dives into astrology for neurodivergent brains. Read them in any order.", tag="h1")
+               + '<section class="pad band"><div class="dump-grid">'
+               + "".join(f'<a class="card dump-card" href="/info-dumps/{m["slug"]}/"><h2>{escape(m["title"])}</h2><p>{escape(m["summary"])}</p><span class="mono">Read it \u2192</span></a>' for m in DUMPS)
+               + "</div></section>")
+page("/info-dumps/", "Info Dumps \u00b7 The Unmasked Zodiac", "Info Dumps: deep dives into astrology for neurodivergent brains, from Mercury retrograde to masking, at every spice level.",
+     "", dumps_index, data_page="legal")
+
+
 # ---------- Contact ----------
 CONTACT_TOPICS = ["Order question", "Something on the site", "Collabs and press", "Just saying hi"]
 contact_body = (sh("Contact", "Questions, ideas or just saying hi. A real person reads every message.", tag="h1")
@@ -694,8 +764,9 @@ llms = [f"# The Unmasked Zodiac", "",
         f"- [Find Your Chart]({SITE}/big-three/): Sun, Moon and Rising from a birth date, time and place",
         f"- [Planets]({SITE}/planets/) and [Houses]({SITE}/houses/): the parts and rooms of a birth chart",
         f"- [Compatibility]({SITE}/compatibility/): two signs and two spice levels side by side",
-        f"- [About]({SITE}/about/): who makes the site and why", f"- [FAQ]({SITE}/faq/)", "", "## Sun signs", ""]
+        f"- [About]({SITE}/about/): who makes the site and why", f"- [Info Dumps]({SITE}/info-dumps/): deep dives into astrology for neurodivergent brains", f"- [FAQ]({SITE}/faq/)", "", "## Sun signs", ""]
 llms += [f"- [{x['n']}]({SITE}/signs/{x['n'].lower()}/) ({x['d']}): {_lv(x)}" for x in S]
+llms += ["", "## Info Dumps", ""] + [f"- [{m['title']}]({SITE}/info-dumps/{m['slug']}/): {m['summary']}" for m in DUMPS]
 llms += ["", "## Planets", ""] + [f"- [{x['n']}]({SITE}/planets/{x['k']}/): {x['sub']}" for x in PL]
 llms += ["", "## Houses", ""] + [f"- [{x['n']}]({SITE}/houses/{x['k']}/): {x['sub']}" for x in HO]
 open(os.path.join(ROOT, "llms.txt"), "w").write("\n".join(llms) + "\n")

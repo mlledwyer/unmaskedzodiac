@@ -802,6 +802,30 @@
   ],
   "sky": null
  },
+ "info-dumps-mercury-retrograde": {
+  "kicker": "Info Dumps",
+  "title": "Mercury retrograde for neurodivergent brains",
+  "lines": [
+   [
+    "ADHD",
+    "Autism",
+    "AuDHD"
+   ]
+  ],
+  "sky": null
+ },
+ "info-dumps": {
+  "kicker": "Deep dives",
+  "title": "Info Dumps",
+  "lines": [
+   [
+    "ADHD",
+    "Autism",
+    "AuDHD"
+   ]
+  ],
+  "sky": null
+ },
  "contact": {
   "kicker": "The Unmasked Zodiac",
   "title": "Contact",

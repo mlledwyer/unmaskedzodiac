@@ -13,6 +13,7 @@ Please cite and link the page you draw from. AI model training on this site is n
 - [Planets](https://unmaskedzodiac.com/planets/) and [Houses](https://unmaskedzodiac.com/houses/): the parts and rooms of a birth chart
 - [Compatibility](https://unmaskedzodiac.com/compatibility/): two signs and two spice levels side by side
 - [About](https://unmaskedzodiac.com/about/): who makes the site and why
+- [Info Dumps](https://unmaskedzodiac.com/info-dumps/): deep dives into astrology for neurodivergent brains
 - [FAQ](https://unmaskedzodiac.com/faq/)
 
 ## Sun signs
@@ -29,6 +30,10 @@ Please cite and link the page you draw from. AI model training on this site is n
 - [Capricorn](https://unmaskedzodiac.com/signs/capricorn/) (Dec 22 to Jan 19): ADHD: The Deadline Climber, Autism: The Rule Architect, AuDHD: The Goat on a Tightrope
 - [Aquarius](https://unmaskedzodiac.com/signs/aquarius/) (Jan 20 to Feb 18): ADHD: The Idea Storm, Autism: The Outsider Observer, AuDHD: The Mad Scientist
 - [Pisces](https://unmaskedzodiac.com/signs/pisces/) (Feb 19 to Mar 20): ADHD: The Daydreamer, Autism: The Sensitive Sponge, AuDHD: The Dreamer in Two Oceans
+
+## Info Dumps
+
+- [Mercury retrograde for neurodivergent brains](https://unmaskedzodiac.com/info-dumps/mercury-retrograde/): Plans fall apart, messages get misread, your phone stops syncing. What Mercury retrograde actually is, why it can feel louder in a neurodivergent brain, and the 2027 dates.
 
 ## Planets
 
