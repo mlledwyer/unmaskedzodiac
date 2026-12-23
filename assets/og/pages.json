@@ -802,6 +802,30 @@
   ],
   "sky": null
  },
+ "info-dumps-masking": {
+  "kicker": "Info Dumps",
+  "title": "Astrology and masking",
+  "lines": [
+   [
+    "ADHD",
+    "Autism",
+    "AuDHD"
+   ]
+  ],
+  "sky": null
+ },
+ "info-dumps-sun-sign": {
+  "kicker": "Info Dumps",
+  "title": "Why don't I relate to my Sun sign?",
+  "lines": [
+   [
+    "ADHD",
+    "Autism",
+    "AuDHD"
+   ]
+  ],
+  "sky": null
+ },
  "info-dumps-perimenopause-unmasking": {
   "kicker": "Info Dumps",
   "title": "Perimenopause, late diagnosis and the great unmasking",

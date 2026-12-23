@@ -30,7 +30,7 @@ def signs():
 
 
 S = signs()
-NAV = [("signs", "/signs/", "Sun Signs"), ("big3", "/big-three/", "Find Your Chart"), ("week", "/week/", "This week"), ("compat", "/compatibility/", "Compatibility")] + ([("shop", "/shop/", "Shop")] if SHOP_OPEN else [])
+NAV = [("signs", "/signs/", "Sun Signs"), ("big3", "/big-three/", "Find Your Chart"), ("week", "/week/", "This week"), ("compat", "/compatibility/", "Compatibility"), ("dumps", "/info-dumps/", "Info Dumps")] + ([("shop", "/shop/", "Shop")] if SHOP_OPEN else [])
 ICON_CALM = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8c3-3 5 3 8 0s5 3 8 0M2 13c3-3 5 3 8 0s5 3 8 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
 ICON_MODE = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg>'
 ICON_BAG = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13l-1 11h-11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/><path d="M7 9V5.5a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
@@ -684,6 +684,7 @@ def load_dumps():
         raw = open(os.path.join(d, fn)).read()
         _, fm, body = raw.split("---", 2)
         meta = dict(l.split(": ", 1) for l in fm.strip().split("\n") if ": " in l)
+        meta = {k: v.strip().strip('"') for k, v in meta.items()}
         meta["body"] = body
         items.append(meta)
     return sorted(items, key=lambda m: m["published"], reverse=True)
@@ -703,14 +704,14 @@ for m in DUMPS:
           "mainEntityOfPage": SITE + url, "image": f"{SITE}/assets/og/{og_name(url)}.png",
           "author": {"@type": "Person", "name": "Shannon", "url": SITE + "/about/"},
           "publisher": {"@type": "Organization", "name": "Unmasked Zodiac", "logo": {"@type": "ImageObject", "url": SITE + "/assets/logo-1200.png"}}}
-    page(url, f'{m["title"]} \u00b7 Info Dumps', m["description"], "", body, data_page="legal", ld=ld)
+    page(url, f'{m["title"]} \u00b7 Info Dumps', m["description"], "dumps", body, data_page="legal", ld=ld)
 
 dumps_index = (sh("Info Dumps", "Deep dives into astrology for neurodivergent brains. Read them in any order.", tag="h1")
                + '<section class="pad band"><div class="dump-grid">'
                + "".join(f'<a class="card dump-card" href="/info-dumps/{m["slug"]}/"><h2>{escape(m["title"])}</h2><p>{escape(m["summary"])}</p><span class="mono">Read it \u2192</span></a>' for m in DUMPS)
                + "</div></section>")
 page("/info-dumps/", "Info Dumps \u00b7 The Unmasked Zodiac", "Info Dumps: deep dives into astrology for neurodivergent brains, from Mercury retrograde to masking, at every spice level.",
-     "", dumps_index, data_page="legal")
+     "dumps", dumps_index, data_page="legal")
 
 
 # ---------- Contact ----------
