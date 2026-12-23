@@ -734,3 +734,5 @@ html.sky-open{overflow:hidden}
 .dump th{background:var(--ink);color:var(--bg);font:500 13px/1.2 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em}
 .dump-by{margin-top:28px!important;padding-top:16px;border-top:var(--rule) solid var(--ink);font-size:15px}
 .dump-more{display:flex;justify-content:center;padding-top:0}
+/* Info Dumps grid: cards stretch to fill the row, never more than 4 across, never narrower than 340px */
+.dump-grid{--dg-gap:clamp(18px,2vw,28px);gap:var(--dg-gap);grid-template-columns:repeat(auto-fill,minmax(max(min(100%,340px),calc((100% - 3 * var(--dg-gap)) / 4)),1fr))}
