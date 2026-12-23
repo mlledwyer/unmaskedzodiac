@@ -623,7 +623,8 @@ ABOUT = [
     ("What you'll find here", [
         'Every zodiac sign at three spice levels: ADHD, Autism and AuDHD. <a href="/week/">A new forecast every Friday</a> with a daily social battery and a tiny win. <a href="/big-three/">Your Big Three and your full chart</a>, with every <a href="/planets/">planet</a> and <a href="/houses/">house</a>, and <a href="/compatibility/">compatibility</a> for any two people, by Sun sign or full chart.']),
     ("What this isn't", [
-        "It's for fun, not diagnosis. Your sign can't tell you anything about how your brain works, and nothing here is medical advice. There are no ads, and you'll never be asked about your neurotype.",
+        "It's for fun, not diagnosis. Your sign can't tell you anything about how your brain works, and nothing here is medical advice. There are no ads.",
+        'Picking a spice level just chooses which version you want to read, and you can switch any time. It isn\'t a question about you. Your choices stay in your own browser and are never sent to us. The <a href="/privacy/">privacy policy</a> has the details.',
         "Diagnosed, self-identified, still figuring it out, or here for someone you love: you belong here."]),
     ("How it's made", [
         "Every forecast is checked against that week's real sky, like moon phases and planets changing signs. I shape the ideas, the voice and the direction, and I write and build the site with Claude, an AI assistant made by Anthropic."]),
