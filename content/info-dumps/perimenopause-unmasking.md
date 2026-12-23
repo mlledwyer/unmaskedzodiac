@@ -4,7 +4,7 @@ slug: perimenopause-unmasking
 description: Perimenopause, late diagnosis and the great unmasking: why so many women discover they're neurodivergent in midlife, and what the stars say about it.
 summary: Why so many women find out they're ADHD, autistic or AuDHD in their 40s and 50s, what perimenopause has to do with it, and the midlife transits that map the same years.
 focus: perimenopause ADHD autism late diagnosis
-published: 2026-12-23T18:00:00-08:00
+published: 2026-12-23T09:00:00-08:00
 updated: 2026-12-23
 ---
 For a lot of us, it goes something like this. You spend decades holding it together. You build systems, you work twice as hard, you call yourself "a little scattered" or "just sensitive." Then somewhere in your 40s, the systems stop working. Your memory gets slippery. Noise gets louder. Your patience for performing gets very, very short.

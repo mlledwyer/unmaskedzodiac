@@ -41,3 +41,11 @@ The 12 sign symbols come from `assets/fonts/zodiac-signs.woff2`, a 2 KB subset o
       python3 tools/build.py && python3 tools/og.py && python3 tools/build.py
 
   Weekly runs don't need this: the This week card is the same every week.
+
+## Info Dumps (articles)
+
+Each article is one Markdown file in `content/info-dumps/` with a small header (title, slug, description, summary, focus, published, updated). `tools/build.py` turns it into a page, an index card, a share image description, structured data, and sitemap and llms.txt entries.
+
+**Scheduling:** an article whose `published` time is still in the future is left out of everything (no page, no index card, no sitemap or llms.txt entry). Use a full time with the Pacific offset, like `2027-01-06T09:00:00-08:00`. The next build after that time publishes it: a one-off scheduled task rebuilds and pushes on each publish date, and the Thursday forecast run would also pick it up. Share images for scheduled articles are drawn ahead of time by `tools/og.py`.
+
+**Instagram carousels for articles:** `tools/carousel_special_interests.py` draws the special interests carousel (1080x1350) into `graphics/carousels/special-interests/`, and with `--story` the 1080x1920 story set into `graphics/carousels/special-interests-story/`.

@@ -690,7 +690,22 @@ def load_dumps():
     return sorted(items, key=lambda m: m["published"], reverse=True)
 
 
-DUMPS = load_dumps()
+DUMPS_ALL = load_dumps()
+
+
+def _due(m):
+    """An article goes live once its publish time has passed. A plain date means midnight Pacific."""
+    t = m["published"]
+    when = _dt.datetime.fromisoformat(t if "T" in t else t + "T00:00:00-08:00")
+    return when <= _dt.datetime.now(_dt.timezone.utc)
+
+
+DUMPS = [m for m in DUMPS_ALL if _due(m)]
+# Scheduled articles stay out of every page, the sitemap and llms.txt until their time,
+# but their share cards are described now so tools/og.py can draw them ahead of time.
+for m in DUMPS_ALL:
+    if m not in DUMPS:
+        og_spec(f"/info-dumps/{m['slug']}/", f'{m["title"]} \u00b7 Info Dumps')
 for m in DUMPS:
     url = f"/info-dumps/{m['slug']}/"
     body = (sh(m["title"], m["summary"], tag="h1")

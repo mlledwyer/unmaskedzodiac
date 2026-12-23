@@ -802,6 +802,30 @@
   ],
   "sky": null
  },
+ "info-dumps-moon-sign-without-birth-time": {
+  "kicker": "Info Dumps",
+  "title": "What's my Moon sign if I don't know my birth time?",
+  "lines": [
+   [
+    "ADHD",
+    "Autism",
+    "AuDHD"
+   ]
+  ],
+  "sky": null
+ },
+ "info-dumps-special-interests": {
+  "kicker": "Info Dumps",
+  "title": "The zodiac as special interests",
+  "lines": [
+   [
+    "ADHD",
+    "Autism",
+    "AuDHD"
+   ]
+  ],
+  "sky": null
+ },
  "info-dumps-masking": {
   "kicker": "Info Dumps",
   "title": "Astrology and masking",

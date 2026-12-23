@@ -4,7 +4,7 @@ slug: sun-sign
 description: Don't relate to your Sun sign? Your Moon, your Rising and your brain all change how a sign shows up. Here's why, at every spice level.
 summary: Only half fit your sign? Your Moon, your Rising and the way your brain works all change how a sign shows up. Here's why, at every spice level.
 focus: why don't I relate to my sun sign
-published: 2026-12-23T19:00:00-08:00
+published: 2026-12-23T09:10:00-08:00
 updated: 2026-12-23
 ---
 You read your horoscope, you read the description of your sign, and you think: that's not me. Or worse, some of it is uncannily accurate and the rest is someone else entirely.

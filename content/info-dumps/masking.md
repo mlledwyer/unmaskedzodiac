@@ -4,7 +4,7 @@ slug: masking
 description: Your Rising sign is the face you show the world. For neurodivergent people, it can also be a mask. What astrology says about masking and taking it off.
 summary: Your Rising sign is the face you show the world. For neurodivergent people, it can also be a mask. What astrology says about masking, and how to take it off a little at a time.
 focus: masking astrology rising sign
-published: 2026-12-23T20:00:00-08:00
+published: 2026-12-23T09:20:00-08:00
 updated: 2026-12-23
 ---
 If you're neurodivergent, you probably know masking even if you've never called it that. It's copying how other people act so you fit in. Rehearsing conversations. Forcing eye contact. Hiding your stims. Smiling through the noise. Many of us have done it so long we forgot we were doing it.
