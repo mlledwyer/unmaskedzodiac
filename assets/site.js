@@ -143,3 +143,15 @@ window.NDZ = {store, isDark, saveImg};
   document.addEventListener("keydown", e => {if(e.key === "Escape" && !box.hidden) close(true)});
   badge(); window.addEventListener("ndz-bag", badge); window.addEventListener("storage", e => {if(e.key === "ndz-bag") badge()});
 })();
+
+/* Sun Signs dropdown: Escape closes it; the phone menu's + button shows the twelve signs */
+document.querySelectorAll(".nav-dd").forEach(dd => {
+  dd.addEventListener("keydown", e => {if(e.key === "Escape"){dd.classList.add("dd-closed"); dd.querySelector("a.link").focus()}});
+  dd.addEventListener("mouseleave", () => dd.classList.remove("dd-closed"));
+  dd.addEventListener("mouseenter", () => dd.classList.remove("dd-closed"));
+  dd.addEventListener("focusout", e => {if(!dd.contains(e.relatedTarget)) dd.classList.remove("dd-closed")});
+});
+document.querySelectorAll(".dr-tog").forEach(b => b.addEventListener("click", () => {
+  const sub = document.getElementById(b.getAttribute("aria-controls")), open = b.getAttribute("aria-expanded") !== "true";
+  b.setAttribute("aria-expanded", open); sub.hidden = !open;
+}));

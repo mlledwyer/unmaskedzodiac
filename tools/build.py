@@ -59,9 +59,25 @@ FAQ = [
 ] if SHOP_OPEN else [])
 
 
+def sign_menu(cls):
+    """The twelve sign pages, for the Sun Signs dropdown (desktop) and the menu (phones)."""
+    return "".join(f'<a class="{cls}" href="/signs/{x["n"].lower()}/"><span class="g" aria-hidden="true">{x["g"]}\uFE0E</span><b>{escape(x["n"])}</b><span class="dt">{escape(x["d"].replace(" to ", "\u2013"))}</span></a>' for x in S)
+
+
 def nav(active):
-    links = "".join(f'<a class="link" href="{h}"{" aria-current=\"page\"" if k == active else ""}>{t}</a>' for k, h, t in NAV)
-    drawer = "".join(f'<a href="{h}"{" aria-current=\"page\"" if k == active else ""}>{t}</a>' for k, h, t in [("home", "/", "Home")] + NAV)
+    def one(k, h, t):
+        a = f'<a class="link" href="{h}"{" aria-current=\"page\"" if k == active else ""}>{t}</a>'
+        if k != "signs":
+            return a
+        return f'<div class="nav-dd">{a}<div class="dd-panel" id="dd-signs" aria-label="Sun signs">{sign_menu("dd-item")}</div></div>'
+    links = "".join(one(*x) for x in NAV)
+    def dlink(k, h, t):
+        a = f'<a href="{h}"{" aria-current=\"page\"" if k == active else ""}>{t}</a>'
+        if k != "signs":
+            return a
+        return (f'<div class="dr-row">{a}<button type="button" class="dr-tog" aria-expanded="false" aria-controls="dr-signs" aria-label="Show all twelve signs"><span aria-hidden="true">+</span></button></div>'
+                f'<div class="dr-sub" id="dr-signs" hidden>{sign_menu("dr-item")}</div>')
+    drawer = "".join(dlink(*x) for x in [("home", "/", "Home")] + NAV)
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="nav" style="--links:{len(NAV)}"><a class="brand" href="/" aria-label="The Unmasked Zodiac home"><img src="/logo.svg" alt="The Unmasked Zodiac" width="1082" height="387"></a>{links}<div class="tools"><button class="tbtn bag-btn" id="bagbtn" aria-expanded="false" aria-controls="minibag" data-open="{1 if SHOP_OPEN else 0}"{'' if SHOP_OPEN else ' hidden'}>{ICON_BAG}<span>Bag</span><b class="bagcount" hidden></b></button><button class="tbtn" id="calm" aria-pressed="false" title="Calm mode">{ICON_CALM}<span>Calm</span></button><button class="tbtn" id="mode" aria-pressed="false" title="Light or dark">{ICON_MODE}<span>Dark</span></button><button class="tbtn menu-btn" id="menu" aria-expanded="false" aria-controls="drawer" aria-pressed="false">{ICON_MENU}<span>Menu</span></button></div></header>
 <nav class="drawer" id="drawer" aria-label="Menu">{drawer}</nav>

@@ -736,3 +736,31 @@ html.sky-open{overflow:hidden}
 .dump-more{display:flex;justify-content:center;padding-top:0}
 /* Info Dumps grid: cards stretch to fill the row, never more than 4 across, never narrower than 340px */
 .dump-grid{--dg-gap:clamp(18px,2vw,28px);gap:var(--dg-gap);grid-template-columns:repeat(auto-fill,minmax(max(min(100%,340px),calc((100% - 3 * var(--dg-gap)) / 4)),1fr))}
+/* Sun Signs dropdown (desktop) and sign list in the phone menu */
+.nav .nav-dd{position:relative;padding:0;align-items:stretch}
+.nav .nav-dd>a.link{width:100%}
+.dd-panel{display:none;position:absolute;top:100%;left:calc(-1 * var(--rule));z-index:30;width:min(620px,92vw);grid-template-columns:1fr 1fr;background:var(--bg);color:var(--ink);border:var(--rule) solid var(--ink);box-shadow:10px 10px 0 var(--ink);margin-top:var(--rule)}
+.nav-dd:hover .dd-panel,.nav-dd:focus-within .dd-panel{display:grid}
+.nav-dd.dd-closed .dd-panel{display:none}
+.dd-item{display:grid;grid-template-columns:30px auto 1fr;align-items:center;gap:12px;padding:14px 18px;text-decoration:none;border-bottom:1.5px solid var(--ink);font:500 13px/1.2 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em}
+.dd-item:nth-child(odd){border-right:1.5px solid var(--ink)}
+.dd-item:nth-last-child(-n+2){border-bottom:0}
+.dd-item .g{font-family:"UZ Signs","Noto Sans Symbols 2",sans-serif;font-size:22px;text-transform:none;line-height:1}
+.dd-item b{font-weight:500}
+.dd-item .dt{justify-self:end;opacity:.75}
+.dd-item:hover,.dd-item:focus-visible{background:var(--ink);color:var(--bg)}
+.dd-item:hover .dt,.dd-item:focus-visible .dt{opacity:1}
+.dr-row{display:grid;grid-template-columns:1fr auto;border-top:var(--rule) solid var(--ink)}
+.dr-row a{border-top:0!important}
+.dr-tog{width:64px;border:0;border-left:var(--rule) solid var(--ink);background:var(--bg);color:var(--ink);font:400 28px/1 "Archivo Black",Impact,sans-serif;cursor:pointer}
+.dr-tog[aria-expanded=true] span{display:inline-block;transform:rotate(45deg)}
+.dr-sub{border-top:var(--rule) solid var(--ink)}
+.dr-sub[hidden]{display:none}
+.drawer .dr-item{display:grid;grid-template-columns:28px auto 1fr;gap:12px;align-items:center;padding:12px var(--pad);border-top:1.5px solid var(--ink);font:500 14px/1.2 "IBM Plex Mono",monospace;letter-spacing:.05em}
+.drawer .dr-item:first-child{border-top:0}
+.drawer .dr-item .g{font-family:"UZ Signs","Noto Sans Symbols 2",sans-serif;font-size:20px;line-height:1}
+.drawer .dr-item b{font-weight:500}
+.drawer .dr-item .dt{justify-self:end;opacity:.75}
+@media(max-width:1100px){.nav .nav-dd{display:none}}
+.nav .nav-dd>a.link{display:flex;align-items:center;justify-content:center;height:100%}
+.dd-item b,.dd-item .dt,.drawer .dr-item b,.drawer .dr-item .dt{white-space:nowrap}
