@@ -700,3 +700,21 @@ html.sky-open{overflow:hidden}
 .b-f input[type=date]::-webkit-date-and-time-value,.b-f input[type=time]::-webkit-date-and-time-value{text-align:left;margin:0}
 .b-f input[type=date]::-webkit-calendar-picker-indicator,.b-f input[type=time]::-webkit-calendar-picker-indicator{margin-left:auto}
 .b-f{min-width:0}
+/* Compatibility: one card, two tabs (Sun signs, Full charts) */
+.c-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:var(--rule) solid var(--ink)}
+.c-tabs button{min-height:60px;padding:10px 16px;border:0;border-radius:0;background:var(--bg);color:var(--ink);font:400 clamp(15px,1.3vw,19px)/1.1 "Archivo Black",Impact,sans-serif;text-transform:uppercase;cursor:pointer}
+.c-tabs button+button{border-left:var(--rule) solid var(--ink)}
+.c-tabs button span{display:block;margin-top:4px;font:500 12px/1 "IBM Plex Mono",monospace;letter-spacing:.06em;opacity:.75}
+.c-tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.c-tabs button[aria-selected=false]:hover{background:color-mix(in srgb,var(--ink) 10%,var(--bg))}
+.c-tabs button:focus-visible{outline:3px solid currentColor;outline-offset:-8px}
+/* Full charts: signs come from the birth info, so the sentence keeps only the spice levels */
+.is-full .c-s1,.is-full .c-s2,.is-full #c-art1,.is-full #c-art2{display:none}
+@media(min-width:601px){.is-full .c-bar{grid-template-columns:minmax(0,auto) minmax(0,1fr)}.is-full .c-l1,.is-full .c-l2{border-right:0}}
+@media(max-width:600px){.is-full .c-l1,.is-full .c-l2{grid-column:1/-1;border-right:0}}
+.c-full{padding-top:22px}
+.c-full[hidden]{display:none}
+.c-full .dp-go{border-bottom:var(--rule) solid var(--ink)}
+.c-out.c-flush{padding:0}
+.dp-sun{padding:clamp(20px,3vw,40px);border-bottom:var(--rule) solid var(--ink)}
+.c-more{margin:18px 0 0;font-size:16px}

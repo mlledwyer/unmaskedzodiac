@@ -101,7 +101,8 @@ using.addEventListener("click", e => {if(e.target.id === "dp-other"){box.dataset
 /* How two signs relate */
 const relOf = (x, y) => x === y ? "same" : x % 4 === y % 4 ? "kin" : (x % 4) + (y % 4) === 2 || (x % 4) + (y % 4) === 4 ? "flow" : "friction";
 
-const msg = $("dp-msg"), out = $("dp-out");
+const msg = $("dp-msg"), out = $("c-out");
+let last = null;
 const say = t => {msg.textContent = t; msg.classList.add("on")};
 const DEFAULT_MSG = msg.textContent;
 
@@ -120,11 +121,20 @@ $("dp-go").addEventListener("click", async () => {
     B = chartFrom(fb.date.value, fb.time.value, fb.place);
   }catch(e){say("Something went wrong working out the charts. Please check the dates and try again."); return}
   msg.textContent = DEFAULT_MSG;
-  render(A, B, la, lb, document.querySelector('input[name="dp-kind"]:checked').value, fb.nameEl.value.trim());
-  /* keep the quick Sun sign comparison above in step */
-  for(const [id, v] of [["c-as", A.sun], ["c-bs", B.sun]]){const el = $(id); if(v != null && el.value !== String(v)){el.value = v; el.dispatchEvent(new Event("change"))}}
+  /* the Sun sign tab shows the same pair afterwards */
+  for(const [id, v] of [["c-as", A.sun], ["c-bs", B.sun]]) if(v != null) $(id).value = v;
+  last = {A, B}; redraw();
   out.scrollIntoView({behavior:"smooth", block:"start"});
 });
+function redraw(){
+  const la = $("c-al").value, lb = $("c-bl").value;
+  if(!last || !la || !lb) return;
+  window.NDZCOMPAT.showFull(render(last.A, last.B, la, lb, document.querySelector('input[name="dp-kind"]:checked').value, fb.nameEl.value.trim()));
+}
+/* changing a spice level, the relationship or the name updates a reading already showing */
+for(const id of ["c-al", "c-bl"]) $(id).addEventListener("change", redraw);
+document.querySelectorAll('input[name="dp-kind"]').forEach(r => r.addEventListener("change", redraw));
+$("dpb-name").addEventListener("change", redraw);
 fb.nameEl = $("dpb-name");
 
 function render(A, B, la, lb, kind, name){
@@ -160,7 +170,8 @@ function render(A, B, la, lb, kind, name){
     +'<p class="dp-count">'+(bad === 0 ? 'All <b>'+n+'</b> pairings flow easily.' : '<b>'+good+'</b> of '+n+' pairings flow easily, and <b>'+bad+'</b> '+(bad === 1 ? "teaches" : "teach")+'.')+'</p></div>';
   let foot = skipped.length ? '<p class="dp-skip">Not included: '+esc(skipped.join("; "))+'.</p>' : "";
   foot += '<p class="dp-note">For fun, not diagnosis. '+Their+' birth details were worked out on this device and haven\'t been saved or sent anywhere.</p>';
-  out.innerHTML = top + '<div class="dp-grid">'+h+'</div>' + foot;
+  const sun = A.sun != null && B.sun != null ? '<div class="dp-sun">'+window.NDZCOMPAT.build({s:A.sun, l:la}, {s:B.sun, l:lb}).replace('<div class="mono">', '<div class="mono">Your Sun signs \u00b7 ')+'</div>' : "";
+  return top + sun + '<div class="dp-grid">'+h+'</div>' + foot;
 }
 }
 }
