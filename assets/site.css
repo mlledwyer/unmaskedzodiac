@@ -634,6 +634,6 @@ html.sky-open{overflow:hidden}
 @media (max-width:600px){.wkbar{grid-template-columns:1fr}.wkbar .c-lab{min-height:44px}}
 [data-pastweek] #wv .dl{display:none}
 /* Reading pages (About, Privacy, Terms, Shipping) and the contact form: centered, card sized to the text */
-.card.pol{max-width:calc(68ch + 2 * clamp(24px,3vw,48px));margin-inline:auto}
+.card.pol{max-width:900px;margin-inline:auto}
 .card.pol p{max-width:none}
 .cform{margin-inline:auto}
