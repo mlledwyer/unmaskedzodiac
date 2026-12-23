@@ -633,3 +633,7 @@ html.sky-open{overflow:hidden}
 .wknote a{color:inherit;text-decoration:underline;text-underline-offset:3px;margin-left:8px;white-space:nowrap}
 @media (max-width:600px){.wkbar{grid-template-columns:1fr}.wkbar .c-lab{min-height:44px}}
 [data-pastweek] #wv .dl{display:none}
+/* Reading pages (About, Privacy, Terms, Shipping) and the contact form: centered, card sized to the text */
+.card.pol{max-width:calc(68ch + 2 * clamp(24px,3vw,48px));margin-inline:auto}
+.card.pol p{max-width:none}
+.cform{margin-inline:auto}
