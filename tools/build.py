@@ -612,8 +612,12 @@ ABOUT = [
         "Astrology has been with me since I was a teenager. I had a big book of astrology, and I used it to plot my own chart by hand. By the end it was stuffed with sticky notes and highlighted on nearly every page. I don't have it anymore, but I've been thinking a lot about that girl lately, and how badly she wanted to understand herself even then.",
         "One thing always stuck with me: I'm a Sagittarius, and I only partly fit the description. Sagittarius is supposed to be the social butterfly with a suitcase always half packed. I'm not that. I don't crave travel or adventure. I crave quiet, safety, calm and reliability. But the fierce independence? That part is all me. Don't even <em>think</em> about telling me what to do. Some of the description was spot on in very specific ways, some of it never fit at all, and a few pieces fit better as I got older.",
         "A few years ago, my youngest was diagnosed AuDHD. That set off a whole chain of events and self-understanding, including my own late diagnosis, and it changed how I look at my childhood, my life and what comes next.",
-        "Seeing myself more clearly brought that old question back from a new angle. Maybe the descriptions only half fit because they were written for a different kind of brain. How does traditional astrology fit together with a neurospicy one? That question became The Unmasked Zodiac, and it's my current hyperfocus.",
+        "Seeing myself more clearly brought that old question back from a new angle. Maybe the descriptions only half fit because they were written for a different kind of brain. How does traditional astrology fit together with a neurospicy one? That question became The Unmasked Zodiac.",
         "By day, I've spent more than three decades in brand strategy, copywriting and design. This is the project where all of that gets to play."]),
+    ("Why I made this", [
+        "One of my blessings and curses is extreme fixation. When an idea grabs me, I go all in and keep going until I've exhausted it and it's no longer the loudest thing in my brain. Right now, this is it.",
+        "My quest to understand myself turned into something tangible, because I also love the making part: building, solving problems, finding better ways to do things, then coming back to make them better again. That's what this site is.",
+        "And since I've made it, it only makes sense to share it. I know I'm not the only one who wants to see themselves in the stars a little more clearly."]),
     ("What you'll find here", [
         'Every zodiac sign at three spice levels: ADHD, Autism and AuDHD. <a href="/week/">A new forecast every Friday</a> with a daily social battery and a tiny win. <a href="/big-three/">Your Big Three and full chart</a>, and <a href="/compatibility/">compatibility</a> for any two signs.']),
     ("What this isn't", [
@@ -622,7 +626,8 @@ ABOUT = [
     ("How it's made", [
         "Every forecast is checked against that week's real sky, like moon phases and planets changing signs. I shape the ideas, the voice and the direction, and I write and build the site with Claude, an AI assistant made by Anthropic."]),
     ("Say hi", [
-        f'Find us on <a href="{INSTAGRAM}">Instagram at @unmaskedzodiac</a>, get the forecast <a href="#newsletter">by email every Friday</a>, or send a note through the <a href="/contact/">contact form</a>.']),
+        'Thank you for being here. I hope you find it all fun. If you have feedback, ideas or something you\'d love to see, tell me through the <a href="/contact/">contact form</a>. I don\'t know how long this obsession will last, or how long I\'ll keep building on it, so send me your thoughts. They might be just what keeps me going.',
+        f'You can also find us on <a href="{INSTAGRAM}">Instagram at @unmaskedzodiac</a>, or get the forecast <a href="#newsletter">by email every Friday</a>.']),
 ]
 about_body = (sh("About", "A neurodivergent take on the stars, and the person behind it.", tag="h1")
               + '<section class="pad band"><div class="card pol about">'
