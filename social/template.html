@@ -90,8 +90,8 @@ window.renderCard=function(kind,d,dark){
       '</div>'+foot+'</div>';
   }else if(kind==="prompt"){
     html='<div class="st post'+(dark?" dark":"")+'">'+top+'<div class="in" style="justify-content:center">'+
-      '<div class="h" style="font-size:120px">Which one called you out?</div><div class="rule"></div>'+
-      '<div class="lead" style="font-size:46px">Comment ADHD, AUTISM or AUDHD.<br>Tag the '+esc(s.n)+' in your life.</div>'+
+      '<div class="h" style="font-size:120px">Felt a little seen?</div><div class="rule"></div>'+
+      '<div class="lead" style="font-size:46px">Save this one for later.<br>Send it to the '+esc(s.n)+' in your life.</div>'+
       '<div class="lead" style="font-size:30px;opacity:.75">For fun, not diagnosis.</div>'+
       '</div>'+foot+'</div>';
   }else if(kind==="week"){
@@ -99,7 +99,7 @@ window.renderCard=function(kind,d,dark){
     html='<div class="st post'+(dark?" dark":"")+'">'+top+'<div class="in" style="gap:26px">'+
       '<div style="display:flex;justify-content:space-between;align-items:end"><div><div class="h" style="font-size:72px">'+esc(s.n)+'<br>this week</div></div><span class="mono">'+esc(range)+'</span></div>'+
       '<div>'+d.days.map((x,i)=>{const n=Math.max(0,Math.min(5,+x.battery||0));return '<div class="day"><div class="dn"><span class="mono" style="font-size:20px">'+dayOf(d.start,i,{weekday:"short"})+' '+dayOf(d.start,i,{month:"short"})+'</span><b>'+dayOf(d.start,i,{day:"numeric"})+'</b>'+bat(n)+'</div><div class="db"><h3>'+esc(x.title)+'</h3></div></div>'}).join("")+'</div>'+
-      '</div>'+foot.replace(esc(s.d),"Find your spice level")+'</div>';
+      '</div>'+foot.replace(esc(s.d),"Unmasked looks good on you")+'</div>';
   }else if(kind==="story"){
     const x=d.day,n=Math.max(0,Math.min(5,+x.battery||0));
     html='<div class="st story'+(dark?" dark":"")+'">'+top+'<div class="in" style="gap:56px;justify-content:center;padding-bottom:360px">'+
