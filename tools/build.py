@@ -82,10 +82,10 @@ def footer():
 <div><h3>Explore</h3><ul><li><a href="/">Home</a></li><li><a href="/signs/">Sun Signs</a></li><li><a href="/big-three/">Find Your Chart</a></li><li><a href="/week/">This week</a></li><li><a href="/compatibility/">Compatibility</a></li><li><a href="/info-dumps/">Info Dumps</a></li></ul></div>
 {SHOP_COL}
 {SUPPORT}
-<div><h3>Follow</h3><ul><li><a href="{INSTAGRAM}">Instagram</a></li><li><a href="#newsletter">Weekly email</a></li></ul></div>
+<div><h3>Follow</h3><ul><li><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a></li><li><a href="#newsletter">Weekly email</a></li></ul></div>
 <div class="news"><h3>Your week, every Friday</h3><p>Get the new forecast for your sign in your inbox. One email a week, nothing else.</p><form id="newsletter" data-user="{escape(BUTTONDOWN_USER)}"><label class="sr" for="nl-email">Email address</label><input id="nl-email" type="email" name="email" placeholder="Your email" required autocomplete="email"><button type="submit">Sign up</button></form><small></small></div>
 </div>
-<div class="fbar"><a href="{INSTAGRAM}">Instagram</a><span>&copy; {YEAR} The Unmasked Zodiac</span></div>
+<div class="fbar"><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a><span>&copy; {YEAR} The Unmasked Zodiac</span></div>
 <div class="reveal" aria-hidden="true"><svg viewBox="0 0 1000 420" preserveAspectRatio="none"><text x="0" y="196" font-size="250" textLength="1000" lengthAdjust="spacingAndGlyphs">{a}</text><text x="0" y="410" font-size="250" textLength="1000" lengthAdjust="spacingAndGlyphs">{b}</text></svg></div>
 <p class="sr">{a} {b}</p>
 </footer>'''
@@ -634,7 +634,7 @@ ABOUT = [
         "Every forecast is checked against that week's real sky, like moon phases and planets changing signs. I shape the ideas, the voice and the direction, and I write and build the site with Claude, an AI assistant made by Anthropic."]),
     ("Say hi", [
         'Thank you for being here. I hope you find it all fun. If you have feedback, ideas or something you\'d love to see, tell me through the <a href="/contact/">contact form</a>. I don\'t know how long this obsession will last, or how long I\'ll keep building on it, so send me your thoughts. They might be just what keeps me going.',
-        f'You can also find The Unmasked Zodiac on <a href="{INSTAGRAM}">Instagram at @unmaskedzodiac</a>, or get the forecast <a href="#newsletter">by email every Friday</a>.']),
+        f'You can also find The Unmasked Zodiac on <a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram at @unmaskedzodiac</a>, or get the forecast <a href="#newsletter">by email every Friday</a>.']),
 ]
 about_body = (sh("About", "A neurodivergent take on the stars, and the person behind it.", tag="h1")
               + '<section class="pad band"><div class="card pol about">'
