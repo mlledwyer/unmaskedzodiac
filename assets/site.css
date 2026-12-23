@@ -695,3 +695,8 @@ html.sky-open{overflow:hidden}
 .dp .dp-name input{flex:1 1 220px;max-width:420px;min-height:44px;padding:0 12px;border:var(--rule) solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink);font:500 16px/1 "IBM Plex Sans",sans-serif}
 .dp-skip,.dp-note{max-width:none!important;border:0}
 .dp-skip{padding-bottom:0}
+/* iPhone Safari: date and time inputs ignore width:100% unless their native look is reset */
+.b-f input[type=date],.b-f input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;box-sizing:border-box;text-align:left}
+.b-f input[type=date]::-webkit-date-and-time-value,.b-f input[type=time]::-webkit-date-and-time-value{text-align:left;margin:0}
+.b-f input[type=date]::-webkit-calendar-picker-indicator,.b-f input[type=time]::-webkit-calendar-picker-indicator{margin-left:auto}
+.b-f{min-width:0}
