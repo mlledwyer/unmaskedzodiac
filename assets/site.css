@@ -637,12 +637,9 @@ html.sky-open{overflow:hidden}
 .card.pol{max-width:1040px;margin-inline:auto}
 .card.pol p{max-width:none}
 .cform{margin-inline:auto}
-/* Houses overview with a saved chart: houses holding your planets are lit (inverted), empty houses are dimmed */
+/* Houses overview with a saved chart: houses holding your planets are lit (inverted), empty houses stay plain */
 .p-card.p-on{background:var(--ink);color:var(--bg);box-shadow:inset -1px -1px 0 color-mix(in srgb,var(--bg) 30%,transparent)}
 .p-card.p-on:hover{outline:4px solid var(--bg);outline-offset:-10px}
-.p-card.p-off>*{opacity:.38}
-.p-card.p-off .p-tags{opacity:.75}
-.p-card.p-off:hover>*{opacity:1}
 .p-tags{display:flex;flex-wrap:wrap;gap:8px}
 .p-tags i{font-style:normal;border:1.5px solid currentColor;padding:4px 8px 3px;line-height:1.2;white-space:nowrap}
 /* Deeper compatibility (Compatibility page): two birth forms, relationship picker, pairing cards */
