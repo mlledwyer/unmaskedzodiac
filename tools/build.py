@@ -135,7 +135,7 @@ def og_spec(path, title):
     elif path in ("/planets/", "/houses/"):
         spec.update(kicker="Find your chart", lines=[["ADHD", "Autism", "AuDHD"]])
     elif path == "/about/":
-        spec.update(kicker="Meet Shannon", title="About the Unmasked Zodiac", lines=[["Forever tinkerer", "Late diagnosed", "Sagittarius"]])
+        spec.update(kicker="Meet Shannon", title="About the Unmasked Zodiac", lines=[["Perpetual tinkerer", "Late diagnosed", "Sagittarius"]])
     elif path == "/faq/":
         spec.update(kicker="For fun, not diagnosis", title="Questions", lines=[["ADHD", "Autism", "AuDHD"]])
     elif m and m.group(1) == "signs":
@@ -608,7 +608,7 @@ legal_page("/terms/", "Terms of Use", "The ground rules for using the site and t
 # ---------- About ----------
 ABOUT = [
     (None, [
-        "<b>Hi, I'm Shannon.</b> I'm a forever tinkerer with infinite curiosity, and these days I explore the world through a late-diagnosed lens.",
+        "<b>Hi, I'm Shannon.</b> I'm a perpetual tinkerer with infinite curiosity, and these days I explore the world through a late-diagnosed lens.",
         "Astrology has been with me since I was a teenager. I had a big book of astrology, and I used it to plot my own chart by hand. By the end it was stuffed with sticky notes and highlighted on nearly every page. I don't have it anymore, but I've been thinking a lot about that girl lately, and how badly she wanted to understand herself even then.",
         "One thing always stuck with me: I'm a Sagittarius, and I only partly fit the description. Sagittarius is supposed to be the social butterfly with a suitcase always half packed. I'm not that. I don't crave travel or adventure. I crave quiet, safety, calm and reliability. But the fierce independence? That part is all me. Don't even <em>think</em> about telling me what to do. Some of the description was spot on in very specific ways, some of it never fit at all, and a few pieces fit better as I got older.",
         "A few years ago, my youngest was diagnosed AuDHD. That set off a whole chain of events and self-understanding, including my own late diagnosis, and it changed how I look at my childhood, my life and what comes next.",
@@ -635,7 +635,7 @@ about_body = (sh("About", "A neurodivergent take on the stars, and the person be
               + "</div></section>")
 LD_ABOUT = {"@context": "https://schema.org", "@type": "AboutPage", "url": SITE + "/about/", "name": "About The Unmasked Zodiac",
             "about": {"@id": SITE + "/#org"}, "mainEntity": {"@type": "Person", "name": "Shannon",
-            "description": "Forever tinkerer with infinite curiosity, exploring astrology through a late-diagnosed lens. More than three decades in brand strategy, copywriting and design.",
+            "description": "Perpetual tinkerer with infinite curiosity, exploring astrology through a late-diagnosed lens. More than three decades in brand strategy, copywriting and design.",
             "sameAs": ["https://www.instagram.com/unmaskedzodiac"]}}
 page("/about/", "About \u00b7 The Unmasked Zodiac", "Meet Shannon, the late-diagnosed tinkerer behind The Unmasked Zodiac, and why she rewrote astrology for neurodivergent brains.",
      "", about_body, data_page="legal", ld=LD_ABOUT)
