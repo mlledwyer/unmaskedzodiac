@@ -15,6 +15,7 @@
   if(!c || !c.p) return;
   const SIGNS = ["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
   const ORD = n => n+(n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th");
+  const GLY = {sun:"\u2609", moon:"\u263D", mercury:"\u263F", venus:"\u2640", mars:"\u2642", jupiter:"\u2643", saturn:"\u2644", uranus:"\u2645", neptune:"\u2646", pluto:"\u2647", chiron:"\u26B7"};
   const NAME = {sun:"Sun", moon:"Moon", mercury:"Mercury", venus:"Venus", mars:"Mars", jupiter:"Jupiter", saturn:"Saturn", uranus:"Uranus", neptune:"Neptune", pluto:"Pluto", chiron:"Chiron"};
   const link = (h, t) => '<a href="'+h+'">'+t+'</a>';
   let html = "";
@@ -27,8 +28,15 @@
         const p = c.p.find(x => x.k === card.dataset.k);
         if(p) t = (p.s == null ? "Sign needs a birth time" : SIGNS[p.s])+(p.h ? " \u00b7 "+ORD(p.h)+" house" : "");
       }else if(c.known){
-        const here = c.p.filter(x => String(x.h) === card.dataset.k).map(x => NAME[x.k]);
-        t = here.length ? here.join(", ") : "No planets here";
+        /* Houses: lit when your planets are here, dimmed when empty */
+        const here = c.p.filter(x => String(x.h) === card.dataset.k);
+        const el = document.createElement("span"); el.className = "p-yours p-tags";
+        card.classList.add(here.length ? "p-on" : "p-off");
+        if(here.length){
+          here.forEach(x => {const g = document.createElement("i"); g.textContent = GLY[x.k]+"\uFE0E "+NAME[x.k]; el.appendChild(g)});
+          el.setAttribute("aria-label", "Your planets here: "+here.map(x => NAME[x.k]).join(", "));
+        }else el.textContent = "Empty house";
+        card.appendChild(el); return;
       }
       if(t){const el = document.createElement("span"); el.className = "p-yours"; el.textContent = "Yours: "+t; card.appendChild(el)}
     });
