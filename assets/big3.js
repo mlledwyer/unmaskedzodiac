@@ -280,7 +280,7 @@ function chartHTML(c, k){
 out.addEventListener("click", e => {
   const rs = e.target.closest("#rd-save"); if(rs) saveReading(rs);
   if(e.target.id === "fc-save" && calc && calc.chart){
-    try{store.set("ndz-chart", JSON.stringify({v:1, known:calc.chart.known, p:calc.chart.planets.map(p => ({k:p.k, s:p.maybe ? null : p.sign, h:p.house || null}))})); e.target.textContent = "Saved. Your placements now show on the Planets and Houses pages."}catch(err){}
+    try{store.set("ndz-chart", JSON.stringify({v:1, known:calc.chart.known, r:calc.rising === "" ? null : calc.rising, p:calc.chart.planets.map(p => ({k:p.k, s:p.maybe ? null : p.sign, h:p.house || null}))})); e.target.textContent = "Saved. Your placements now show on the Planets and Houses pages."}catch(err){}
   }
   if(e.target.id === "fc-forget"){try{store.set("ndz-chart", "")}catch(err){} render()}
 });
