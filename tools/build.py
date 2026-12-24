@@ -271,10 +271,10 @@ DEF_LV = 2   # zodiac.js starts at AuDHD until a visitor picks
 
 
 def card_html(i, lv=DEF_LV):
-    x, (k, n) = S[i], LVS[lv]
-    v = x[k]
-    return (f'<div class="mono">{n} {escape(x["n"])} \u00b7 {escape(x["e"])}</div><h2>{escape(v[0])}</h2><p>{escape(v[1])}</p>'
-            '<ul>' + "".join(f"<li>{escape(t)}</li>" for t in v[2]) + '</ul>')
+    """All three readings, so search engines see every spice level; zodiac.js shows only the chosen one."""
+    x = S[i]
+    return "".join(f'<div class="lvp" data-lv="{j}"{"" if j == lv else " hidden"}><div class="mono">{n} {escape(x["n"])} \u00b7 {escape(x["e"])}</div><h2>{escape(x[k][0])}</h2><p>{escape(x[k][1])}</p>'
+                   '<ul>' + "".join(f"<li>{escape(t)}</li>" for t in x[k][2]) + '</ul></div>' for j, (k, n) in enumerate(LVS))
 
 
 def pq_html(i, lv=DEF_LV):
@@ -287,12 +287,6 @@ def pq_html(i, lv=DEF_LV):
 def grid_links(lv=DEF_LV, on=None):
     k = LVS[lv][0]
     return "".join(f'<a class="mini{" on" if i == on else ""}" href="/signs/{x["n"].lower()}/" data-i="{i}" aria-label="{escape(x["n"])}: {escape(x[k][0])}"><b><span class="g">{x["g"]}\uFE0E</span><span class="nm">{escape(x["n"])}</span><span class="ab">{ABR[i]}</span></b><span class="ar">{escape(x[k][0])}</span></a>' for i, x in enumerate(S))
-
-
-def all_levels(i):
-    x = S[i]
-    parts = "".join(f'<section class="lvl"><h3><span class="mono">{n}</span> {escape(x[k][0])}</h3><p>{escape(x[k][1])}</p><ul>' + "".join(f"<li>{escape(t)}</li>" for t in x[k][2]) + '</ul></section>' for k, n in LVS)
-    return f'<section class="pad band alllv"><div class="faq"><details><summary>Read all three spice levels for {escape(x["n"])}</summary><div class="ans alllv-in">{parts}</div></details></div></section>'
 
 
 GRID = sh("All twelve signs", "The same spice level across the whole zodiac. Tap a sign to open it.", hid="allTitle") + '<div class="grid-wrap"><div class="grid" id="grid">' + grid_links() + '</div></div>'
@@ -352,8 +346,8 @@ def signs_body(i=None):
     title = "The Sun Signs" if i is None else f'<span class="sh-g g" aria-hidden="true">{S[i]["g"]}\uFE0E</span>{S[i]["n"]}'
     band = sky_band(i, follow=True) if i is not None else sky_band(season_index(), "season", follow=True)
     return f'''{band}{sh(title, "Every sign comes in three spice levels. Pick a sign on the wheel, then choose yours.", tag="h1")}
-<div class="stage">{WHEEL}<section aria-live="polite">{SPICE}<article class="card" id="card">{card_html(8 if i is None else i)}</article><div class="pnav"><button id="prev">Previous sign</button><button class="dl" id="savecard">{DL}<span>Save this card</span></button><button id="next">Next sign</button></div></section></div>
-<blockquote class="pq" id="pq">{pq_html(8 if i is None else i)}</blockquote>{all_levels(i) if i is not None else ""}
+<div class="stage">{WHEEL}<section aria-live="polite">{SPICE}<article class="card" id="card" data-si="{8 if i is None else i}">{card_html(8 if i is None else i)}</article><div class="pnav"><button id="prev">Previous sign</button><button class="dl" id="savecard">{DL}<span>Save this card</span></button><button id="next">Next sign</button></div></section></div>
+<blockquote class="pq" id="pq">{pq_html(8 if i is None else i)}</blockquote>
 <section>{GRID}</section>'''
 
 page("/signs/", "The Sun Signs: every zodiac sign in ADHD, Autism and AuDHD", "Pick your zodiac sign and spice level to read its neurodivergent archetype: ADHD, Autism or AuDHD. For fun, not diagnosis.", "signs", signs_body(), data_page="signs", zodiac=True)

@@ -112,7 +112,14 @@ function render(){
   if($("hn")){$("hn").textContent = s.n; $("hd").textContent = s.d; $("he").textContent = s.e.split(",")[0]}
 
   const card = $("card");
-  if(card) card.innerHTML = '<div class="mono">'+l.n+' '+s.n+' \u00b7 '+s.e+'</div><h2>'+v[0]+'</h2><p>'+v[1]+'</p><ul>'+v[2].map(t => '<li>'+t+'</li>').join("")+'</ul>';
+  if(card){
+    // all three readings stay in the card (the page HTML carries them too, for search); only the chosen one shows
+    if(card.dataset.si !== String(si)){
+      card.innerHTML = LV.map((x, j) => {const w = s[x.k]; return '<div class="lvp" data-lv="'+j+'"><div class="mono">'+x.n+' '+s.n+' \u00b7 '+s.e+'</div><h2>'+w[0]+'</h2><p>'+w[1]+'</p><ul>'+w[2].map(t => '<li>'+t+'</li>').join("")+'</ul></div>'}).join("");
+      card.dataset.si = si;
+    }
+    card.querySelectorAll(".lvp").forEach(d => d.hidden = +d.dataset.lv !== li);
+  }
   if(page === "signs"){
     const onSign = document.body.dataset.sign !== undefined;
     const h = document.querySelector(".sh h1");
