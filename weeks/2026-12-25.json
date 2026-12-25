@@ -1,0 +1,702 @@
+{
+ "start": "2026-12-25",
+ "note": "Mercury enters Capricorn Dec 25 at 10:22 AM Pacific. Last Quarter Moon in Libra Dec 30 at 10:59 AM Pacific.",
+ "signs": {
+  "aries": [
+   {
+    "title": "Mercury Gets Serious",
+    "battery": 3,
+    "adhd": "Mercury moves into Capricorn today, and your brain suddenly wants a five year plan. Write the plan on a napkin, not a spreadsheet, so it stays fun.",
+    "autism": "Mercury in Capricorn makes plain, direct talk feel easier. Use it to say the one thing you have been rehearsing, then let the day be quiet.",
+    "audhd": "Half of you wants to charge into a new goal and half wants the goal fully specified first. Write the first step only. That satisfies both.",
+    "win": "Write one goal on a sticky note."
+   },
+   {
+    "title": "Leftover Adrenaline",
+    "battery": 2,
+    "adhd": "The buzz from yesterday is wearing off and the crash is coming in fast. Plan something low stakes and physical, like a walk you can quit halfway.",
+    "autism": "Yesterday's noise is still echoing in your body. Keep today's plans small and known, and say no to any surprise visit without guilt.",
+    "audhd": "You crave something exciting to shake off the slump, but your system is begging for nothing. Pick exciting in small doses, like a new song on repeat.",
+    "win": "Drink a full glass of water before noon."
+   },
+   {
+    "title": "Ram on the Couch",
+    "battery": 1,
+    "adhd": "Sitting still is hard for you, and today you have no choice. Let a show run in the background while you fidget with something.",
+    "autism": "Rest needs a routine for you too. Same blanket, same snack, same spot. Predictable rest is real rest.",
+    "audhd": "Your body wants to move and your nervous system wants to hide. A short stretch on the floor counts as both.",
+    "win": "Stretch for two minutes, then lie back down."
+   },
+   {
+    "title": "Restart Button Monday",
+    "battery": 4,
+    "adhd": "The quiet week is perfect for starting something no one asked you to start. Give the new idea one hour and see if it still sparks.",
+    "autism": "Empty calendars can feel shapeless. Build your own structure today: a start time, a stop time and one task in the middle.",
+    "audhd": "You want to start fresh and you also want everything in order first. Clear one surface, then start the new thing on it.",
+    "win": "Set a start time and a stop time."
+   },
+   {
+    "title": "Fire in the Inbox",
+    "battery": 3,
+    "adhd": "That unanswered message is nagging you. Reply fast and imperfect, because a quick reply beats a perfect one that never gets sent.",
+    "autism": "Someone's vague message might set off your directness alarm. Ask the clear question you need answered instead of guessing.",
+    "audhd": "You want to fire back now, but you also want the words exactly right. Draft fast, wait ten minutes, then send.",
+    "win": "Answer the oldest message in your inbox."
+   },
+   {
+    "title": "Half Moon Cooldown",
+    "battery": 2,
+    "adhd": "The Last Quarter Moon in Libra asks you to drop one project instead of adding another. Pick the one you have been avoiding and let it go.",
+    "autism": "The Last Quarter Moon in Libra is good for closing loops. Finish or formally cancel one open plan so it stops buzzing in your head.",
+    "audhd": "Quitting feels like losing, and keeping it feels like drowning. Pause one thing on purpose and write down when you will revisit it.",
+    "win": "Cross one project off the list for good."
+   },
+   {
+    "title": "Countdown Sprinter",
+    "battery": 3,
+    "adhd": "New Year's Eve plans can change ten times in an hour. Pick the version with the easiest exit and stop scrolling for better ones.",
+    "autism": "Midnight countdowns are loud and late. Plan your own ending time and know where the quiet room is before the night starts.",
+    "audhd": "You want to go big and you also want to go home. Go for one hour, enjoy it fully, and leave when you said you would.",
+    "win": "Decide your leaving time before you arrive."
+   }
+  ],
+  "taurus": [
+   {
+    "title": "Slow Morning Feast",
+    "battery": 3,
+    "adhd": "Mercury enters Capricorn, a fellow earth sign, and your thoughts get calmer and clearer. Use that calm to finally pick one thing to cook or eat slowly.",
+    "autism": "Mercury in Capricorn suits your love of plain, practical talk. Holiday or not, keep the menu familiar and the conversation simple.",
+    "audhd": "You want a new recipe and the same comfort meal at once. Make the comfort meal and add one new topping.",
+    "win": "Eat one meal sitting down, no screen."
+   },
+   {
+    "title": "Return Policy Patience",
+    "battery": 2,
+    "adhd": "Errands sound fun until you are in line behind twelve people. Go early or go tomorrow, and bring something to listen to.",
+    "autism": "Crowded stores after the holiday are a sensory gauntlet. Online or early morning is the kinder choice for your nervous system.",
+    "audhd": "The bargain is tempting, but the crowd is a lot. Decide your one must have item before you leave the house.",
+    "win": "Bring headphones on any errand today."
+   },
+   {
+    "title": "Bull in Pajamas",
+    "battery": 1,
+    "adhd": "You have earned a day of doing gloriously little. If guilt shows up, give it a snack and send it to the other room.",
+    "autism": "Soft fabric, warm light and a familiar playlist are your recharge kit. Use all three today and cancel what you can.",
+    "audhd": "Part of you wants to be productive and part wants to melt into the couch. Do one tiny chore, then melt with permission.",
+    "win": "Change into your softest clothes."
+   },
+   {
+    "title": "Garden Thinking",
+    "battery": 4,
+    "adhd": "Your brain is planting ideas for the new year. Jot them down fast before you lose them under a pile of snacks.",
+    "autism": "You do best when change happens slowly. Pick one habit to keep in the new year and write down how it already works.",
+    "audhd": "You want the fresh start and you also hate starting over. Keep everything that works and change only one small part.",
+    "win": "Write down one habit worth keeping."
+   },
+   {
+    "title": "Comfort Purchase Pause",
+    "battery": 3,
+    "adhd": "The sale emails are calling your name. Leave things in the cart overnight and see what you still want tomorrow.",
+    "autism": "Too many choices can freeze you. Narrow any decision today to two options, then pick the one that feels most like you.",
+    "audhd": "You want the new thing and you want to keep your money safe. Waiting a day lets both sides weigh in.",
+    "win": "Leave one cart item until tomorrow."
+   },
+   {
+    "title": "Quiet Quarter Moon",
+    "battery": 2,
+    "adhd": "The Last Quarter Moon in Libra, ruled by your Venus, nudges you to tidy up a relationship loose end. A short, kind text is enough.",
+    "autism": "The Last Quarter Moon in Libra favors letting go of what feels unbalanced. Return the borrowed thing or say the honest no.",
+    "audhd": "You want peace and you also want things fair. Say the fair thing gently, then go do something soothing.",
+    "win": "Return one borrowed item or message."
+   },
+   {
+    "title": "Steady Toast",
+    "battery": 3,
+    "adhd": "Late nights scramble your sense of time. Set an alarm for when you want to wind down so midnight does not sneak up.",
+    "autism": "You do not have to stay up for the countdown. Celebrating at your normal bedtime is still celebrating.",
+    "audhd": "You want the party and your bed with equal force. Toast early with your people, then go to sleep proud.",
+    "win": "Pick your bedtime and keep it."
+   }
+  ],
+  "gemini": [
+   {
+    "title": "Words With Weight",
+    "battery": 3,
+    "adhd": "Your ruler Mercury enters Capricorn today, and your chatter gets a serious edge. Use it to text one person something you actually mean.",
+    "autism": "Mercury, your ruler, moves into Capricorn and plain facts feel easier than small talk. Lead with facts today and let people catch up.",
+    "audhd": "You want to say everything and you want to say it precisely. Pick one sentence and make it the clear one.",
+    "win": "Send one sincere message, no jokes."
+   },
+   {
+    "title": "Nine Tabs Open",
+    "battery": 4,
+    "adhd": "Your curiosity is wide awake. Follow two of the rabbit holes, bookmark the rest and promise future you a deep dive.",
+    "autism": "Info dump day. Find the one person or forum who loves your current special interest and share freely.",
+    "audhd": "Your brain wants every topic and your body wants one. Pick a favorite topic and let the others wait in a list.",
+    "win": "Bookmark the tabs instead of closing them."
+   },
+   {
+    "title": "Talked Out Twin",
+    "battery": 1,
+    "adhd": "Your social battery is flat after all the chatting. Let voicemails wait and read something with no plot twists.",
+    "autism": "You may have nothing left for words today. A thumbs up reply is a full sentence on a day like this.",
+    "audhd": "Your mind is still buzzing but your mouth is done. Write the thoughts down so they stop circling.",
+    "win": "Reply to messages with emoji only today."
+   },
+   {
+    "title": "Brain Weather Report",
+    "battery": 3,
+    "adhd": "Ideas are arriving faster than you can catch them. Keep one notes page open all day and dump everything there.",
+    "autism": "A quiet weekday is a good time to sort your notes. Group them by theme so they feel less chaotic.",
+    "audhd": "You love new ideas and you also need them filed. Capture now, sort later, and do not mix the two jobs.",
+    "win": "Make one notes page for every idea."
+   },
+   {
+    "title": "Plot Twist Tuesday",
+    "battery": 2,
+    "adhd": "A plan might fall apart today. Treat it as a chance to try the weird alternative you secretly liked better.",
+    "autism": "Last minute changes can knock you sideways. Ask for the new plan in writing so you can read it twice.",
+    "audhd": "Part of you loves the surprise and part of you hates it. Let yourself feel both, then pick the next step.",
+    "win": "Ask for plan changes in writing."
+   },
+   {
+    "title": "Air Sign Exhale",
+    "battery": 2,
+    "adhd": "The Last Quarter Moon in Libra, a fellow air sign, is good for clearing mental clutter. Unsubscribe from three things that keep pinging you.",
+    "autism": "The Last Quarter Moon in Libra favors release. Mute one group chat that drains you and notice the quiet afterward.",
+    "audhd": "You want to stay in every loop and you want peace. Choose peace for one chat and check it tomorrow.",
+    "win": "Mute one group chat for the day."
+   },
+   {
+    "title": "Two Parties, One Gemini",
+    "battery": 4,
+    "adhd": "You may be invited to more than one thing tonight. Pick the one with the people you would text first and commit.",
+    "autism": "Big gatherings are loud. A small group with a clear end time will feel much better than a crowd.",
+    "audhd": "You want to see everyone and also no one. Plan a small hang and a phone call to the friends you miss.",
+    "win": "Pick one party and commit to it."
+   }
+  ],
+  "cancer": [
+   {
+    "title": "Ally Across the Way",
+    "battery": 3,
+    "adhd": "Mercury enters Capricorn, your opposite sign, and other people suddenly get very direct. Listen for the useful part and skip the tone.",
+    "autism": "Mercury in Capricorn makes others more blunt. That might actually help you. Ask for the clear answer you need.",
+    "audhd": "You want people to be honest, and honesty can still sting. Take the useful words in and let the rest roll off your shell.",
+    "win": "Ask one question you need answered plainly."
+   },
+   {
+    "title": "Afterglow Crab",
+    "battery": 2,
+    "adhd": "The Full Moon glow is fading and the tiredness is catching up. Let leftovers be dinner and call it planned.",
+    "autism": "You took care of a lot of people this week. Today, keep sounds low and plans close to home.",
+    "audhd": "You want to check on everyone and you need to check on you. Do your own check in first.",
+    "win": "Ask yourself how you feel before texting anyone."
+   },
+   {
+    "title": "Blanket Fort Sunday",
+    "battery": 1,
+    "adhd": "Build the nest, gather the snacks and pick a comfort show. Forget the laundry and take the day off.",
+    "autism": "Home is your safe base. Stay in it today and let any outside plans move to next week.",
+    "audhd": "You want company and you also want to vanish. Invite one easy person to sit quietly with you, or no one.",
+    "win": "Make your bed into a nest."
+   },
+   {
+    "title": "Memory Box Monday",
+    "battery": 3,
+    "adhd": "You might find old photos and lose an hour happily. Set a timer so nostalgia does not eat the whole afternoon.",
+    "autism": "Sorting keepsakes can be calming when it has a system. Pick one drawer, not the whole closet.",
+    "audhd": "You want to keep everything and you want a clean space. Keep the things that make you smile, and photograph the rest.",
+    "win": "Sort one drawer of keepsakes."
+   },
+   {
+    "title": "Soft Shell Errands",
+    "battery": 3,
+    "adhd": "You remembered the thing someone needs. Do it today while you remember, before it sinks into the to do pile.",
+    "autism": "Running errands is easier with a set order. Write the stops down and follow them like a map.",
+    "audhd": "You want to help and you want to stay home. Group every errand into one short trip.",
+    "win": "Write your errands in route order."
+   },
+   {
+    "title": "Moon Lets Go",
+    "battery": 2,
+    "adhd": "Your ruler the Moon reaches Last Quarter in Libra, and it is a good day to release an old grudge. Write it down, then toss the paper.",
+    "autism": "The Last Quarter Moon in Libra highlights home and family balance. Notice which home routine drains you and drop it this week.",
+    "audhd": "You want to hold on to the feeling and you want it gone. Write it out fully once, then close the notebook.",
+    "win": "Write one old worry down and tear it up."
+   },
+   {
+    "title": "Tidepool Toast",
+    "battery": 4,
+    "adhd": "Feelings will be big tonight. Pick one person to share the countdown with so you are not managing a whole crowd.",
+    "autism": "Midnight noise and fireworks can be a lot. Have earplugs and a soft hoodie ready before the evening starts.",
+    "audhd": "You want the sentimental moment and you want quiet. Write a note to yourself for next year and read it at your own midnight.",
+    "win": "Pack earplugs for tonight."
+   }
+  ],
+  "leo": [
+   {
+    "title": "Royal Decree Day",
+    "battery": 4,
+    "adhd": "Mercury enters Capricorn and your big ideas want a business plan. Sketch the dream version first, then let one practical step come later.",
+    "autism": "Mercury in Capricorn suits your love of clear standards. Say what you want from the day and who you want around.",
+    "audhd": "You want the spotlight and you want a plan you can trust. Plan the moment, then enjoy it without checking the plan.",
+    "win": "Say out loud what you want today."
+   },
+   {
+    "title": "Applause Withdrawal",
+    "battery": 2,
+    "adhd": "After a big day, the quiet can feel like rejection. It is not. People are just tired too.",
+    "autism": "The noise from yesterday may still be with you. Dim the lights and give your senses the day off.",
+    "audhd": "You miss the attention and you also need to hide. Text one friend a selfie, then go offline.",
+    "win": "Send one friend a photo, then rest."
+   },
+   {
+    "title": "Lion in the Sun",
+    "battery": 3,
+    "adhd": "Sun on your face fixes more than you expect. Go outside for ten minutes, even if it is cold.",
+    "autism": "A predictable walk route is grounding today. Same path, same pace, same playlist.",
+    "audhd": "You want adventure and you also want the familiar. Walk your usual route and stop at one new spot.",
+    "win": "Stand in daylight for ten minutes."
+   },
+   {
+    "title": "Creative Crown Monday",
+    "battery": 4,
+    "adhd": "The empty week is a blank stage. Make something purely for fun and show it to someone who will cheer.",
+    "autism": "Your current special interest deserves a full afternoon. Set up your space just the way you like it, then go deep.",
+    "audhd": "You want to perform and you want to perfect it first. Share the rough version with one safe person.",
+    "win": "Show one person something you made."
+   },
+   {
+    "title": "Gracious Exit",
+    "battery": 2,
+    "adhd": "You may say yes to something out of pride. You are allowed to change your mind with a kind sentence.",
+    "autism": "Too many invitations can cause decision overload. Choose by how loud and long each thing will be.",
+    "audhd": "You hate missing out and you hate being drained. Pick the plan where you can leave early.",
+    "win": "Turn down one plan politely."
+   },
+   {
+    "title": "Quarter Moon Pride",
+    "battery": 2,
+    "adhd": "The Last Quarter Moon in Libra brings up how you talk to people. Notice if you are performing, and drop the act with one friend.",
+    "autism": "The Last Quarter Moon in Libra is good for honest conversations. Let one friend know what you need from them next year.",
+    "audhd": "You want to be admired and you want to be known. Show a friend the unpolished you, just for a minute.",
+    "win": "Tell one friend what you really need."
+   },
+   {
+    "title": "New Year Spotlight",
+    "battery": 4,
+    "adhd": "Tonight is made for you. Dress up, pick your favorite song for midnight and let yourself be loud.",
+    "autism": "Celebrations are better on your terms. Choose your outfit for comfort first and sparkle second.",
+    "audhd": "You want to shine and you want to be comfortable. Wear the soft outfit with one shiny accessory.",
+    "win": "Pick your midnight song now."
+   }
+  ],
+  "virgo": [
+   {
+    "title": "Mercury Comes Home",
+    "battery": 4,
+    "adhd": "Your ruler Mercury enters Capricorn, an earth sign like you, and thinking feels orderly. Ride the focus on one fun task, not chores.",
+    "autism": "Mercury, your ruler, settles into Capricorn and plans feel solid. Write tomorrow's schedule tonight and enjoy knowing it.",
+    "audhd": "You want to organize everything and you also want a break. Organize one small thing you enjoy, like a playlist.",
+    "win": "Organize one playlist or one shelf."
+   },
+   {
+    "title": "Receipt Archaeologist",
+    "battery": 3,
+    "adhd": "You may suddenly need to sort every receipt in the house. Do it for twenty minutes, then stop, even if it is unfinished.",
+    "autism": "Sorting is calming for you. Make a simple system and give every receipt or wrapper one home.",
+    "audhd": "You love the order but hate the mess before it. Set a timer and let the timer decide when you stop.",
+    "win": "Set a twenty minute tidy timer."
+   },
+   {
+    "title": "Critic on Mute",
+    "battery": 1,
+    "adhd": "Your inner critic is loud and you are tired. Answer it like you would a friend, then go nap.",
+    "autism": "Low energy days can make every flaw feel huge. Write down three things that went right this week.",
+    "audhd": "You want to fix the mistake and you need to rest. Write the fix down for later and close the laptop.",
+    "win": "Write three things that went right."
+   },
+   {
+    "title": "Systems Upgrade",
+    "battery": 4,
+    "adhd": "New planner energy is here. Pick the one that looks fun to use, not the one with the most features.",
+    "autism": "Setting up next year's routines is soothing. Start with mornings, since that part shapes the rest.",
+    "audhd": "You want a perfect system and you also get bored of systems. Build one you can change every month.",
+    "win": "Plan only your first morning of January."
+   },
+   {
+    "title": "Lint Roller Logic",
+    "battery": 2,
+    "adhd": "Tiny details are jumping out at you. Fix the one that bugs you most and let the others go.",
+    "autism": "Sensory irritations stack up fast today. Itchy tags, buzzing lights, crumbs. Remove one source of annoyance right away.",
+    "audhd": "You notice everything and you are tired of noticing. Fix the loudest thing and leave the rest.",
+    "win": "Cut out one itchy tag."
+   },
+   {
+    "title": "Balanced Ledger",
+    "battery": 3,
+    "adhd": "The Last Quarter Moon in Libra is good for evening things out, like money or chores. Settle one small debt or swap.",
+    "autism": "The Last Quarter Moon in Libra suits fairness and closure. Pay back the friend or finish the shared task you owe.",
+    "audhd": "You want to be helpful and you also want things even. Name what you need back, kindly and clearly.",
+    "win": "Pay back one small debt."
+   },
+   {
+    "title": "Quiet Year End",
+    "battery": 2,
+    "adhd": "You might plan the perfect night and then run out of steam. A simple plan is the best plan tonight.",
+    "autism": "Loud celebrations can wipe you out. Choose a small dinner or a video call with people you trust.",
+    "audhd": "You want the night to be meaningful and low key. Write a short list of good things from this year.",
+    "win": "Write your favorite moment from this year."
+   }
+  ],
+  "libra": [
+   {
+    "title": "Diplomat in Boots",
+    "battery": 3,
+    "adhd": "Mercury moves into Capricorn, and your words get more practical. Use it to make one decision you have been putting off.",
+    "autism": "Mercury in Capricorn suits plain talk. Say what you prefer instead of asking what everyone else wants.",
+    "audhd": "You want everyone happy and you want your own way. Say your preference once and let others respond.",
+    "win": "Say your preference first, once."
+   },
+   {
+    "title": "Gift Swap Feelings",
+    "battery": 2,
+    "adhd": "After the excitement, you might feel a bit flat. Watch something beautiful and let your mood reset.",
+    "autism": "Unexpected gifts or reactions might still be on your mind. You do not need to replay them. Write one down, then let it be.",
+    "audhd": "You want to make sure everyone liked everything, and you need to stop thinking about it. One thank you text is enough.",
+    "win": "Send one thank you text."
+   },
+   {
+    "title": "Pretty Shelf Project",
+    "battery": 4,
+    "adhd": "Rearranging a shelf could be your perfect hyperfocus today. Make it beautiful and take a photo.",
+    "autism": "Arranging objects in a pleasing order is restful for you. Pick a small space and make it just right.",
+    "audhd": "You want it perfect and you want it done. Make it lovely enough, then stop and enjoy it.",
+    "win": "Rearrange one shelf you see daily."
+   },
+   {
+    "title": "Second Opinion Monday",
+    "battery": 3,
+    "adhd": "You may ask five people about one decision. Ask one, then trust yourself with the rest.",
+    "autism": "Big choices are easier with a list of pros and cons. Write it out and give it a deadline.",
+    "audhd": "You want input and you want independence. Get one opinion, then decide by dinner.",
+    "win": "Decide one thing by dinner."
+   },
+   {
+    "title": "Peace Treaty Prep",
+    "battery": 2,
+    "adhd": "Someone might stir up drama. You do not have to step in. Let them figure it out.",
+    "autism": "Unfairness bothers you deeply. If something is truly wrong, say it once clearly, then step back.",
+    "audhd": "You want to fix the conflict and you want to avoid it. Stay kind and stay out of it today.",
+    "win": "Leave one argument unanswered."
+   },
+   {
+    "title": "Your Half Moon",
+    "battery": 1,
+    "adhd": "The Last Quarter Moon is in your sign, Libra. It is a good time to drop something that has been weighing on you. Even small counts.",
+    "autism": "The Last Quarter Moon in Libra asks you to release an old pattern. Notice where you always say yes and try one no.",
+    "audhd": "You want to keep the peace and you want to be free. One honest no today buys a lot of peace later.",
+    "win": "Say one gentle no today."
+   },
+   {
+    "title": "Glamour With an Exit",
+    "battery": 4,
+    "adhd": "Tonight is perfect for dressing up. Pick the outfit early so you are not stuck choosing at the last minute.",
+    "autism": "Celebrations are lovely when they are predictable. Know who is coming and when it ends.",
+    "audhd": "You want the beautiful party and the calm one. Choose one fancy hour, then a quiet ending.",
+    "win": "Lay out your outfit before 5pm."
+   }
+  ],
+  "scorpio": [
+   {
+    "title": "Strategic Silence",
+    "battery": 3,
+    "adhd": "Mercury enters Capricorn and your thoughts get sharp and focused. Use it to plan one goal you have kept secret.",
+    "autism": "Mercury in Capricorn suits your privacy. Keep plans close today and share only what feels safe.",
+    "audhd": "You want to share your plan and you want to protect it. Tell one person you trust completely.",
+    "win": "Write your secret goal in a notebook."
+   },
+   {
+    "title": "Intensity Hangover",
+    "battery": 1,
+    "adhd": "After big feelings, you may feel empty. That is normal. Watch something absorbing that asks nothing of you.",
+    "autism": "Strong emotions take time to settle. Keep today quiet and low on people.",
+    "audhd": "You want to dig into the feelings and you want to forget them. Write them down so you can do both.",
+    "win": "Journal for five minutes, then stop."
+   },
+   {
+    "title": "Mystery Novel Sunday",
+    "battery": 3,
+    "adhd": "A new mystery, true crime show or puzzle could swallow your day. Let it, as long as you eat.",
+    "autism": "Deep focus on a special interest is restorative. Clear your space and settle in for hours.",
+    "audhd": "You want to be consumed by it and you know you need breaks. Set a snack alarm.",
+    "win": "Set an alarm to eat something."
+   },
+   {
+    "title": "Water Sign Reset",
+    "battery": 4,
+    "adhd": "The quiet week is perfect for a big change you have been thinking about. Start with the smallest version.",
+    "autism": "Change feels safer when you control it. Pick one thing to transform and plan it step by step.",
+    "audhd": "You want total change and you want stability. Change one room, not the whole house.",
+    "win": "Clear out one corner of a room."
+   },
+   {
+    "title": "Trust Audit",
+    "battery": 2,
+    "adhd": "You might feel suspicious of someone's mixed signals. Ask them directly instead of decoding.",
+    "autism": "Mixed messages are exhausting. Ask for the plain version and believe what they say.",
+    "audhd": "You want to trust people and you want to protect yourself. Ask one clear question and listen to the answer.",
+    "win": "Ask one person what they meant."
+   },
+   {
+    "title": "Scorpion Sheds a Layer",
+    "battery": 2,
+    "adhd": "The Last Quarter Moon in Libra is good for letting go of something you have been gripping. Pick one grudge and set it down.",
+    "autism": "The Last Quarter Moon in Libra brings closure. Delete one old message thread you keep rereading.",
+    "audhd": "You want to hold on and you want to be free. Archive it instead of deleting, so letting go feels safe.",
+    "win": "Archive one old message thread."
+   },
+   {
+    "title": "Midnight Ritual",
+    "battery": 4,
+    "adhd": "Tonight is perfect for a personal ritual. Write your wish for next year and keep it private.",
+    "autism": "Loud parties are not required. A quiet, meaningful ritual at home is just as valid.",
+    "audhd": "You want the intensity of the moment and you want calm. Light one candle and sit with it at midnight.",
+    "win": "Light one candle at midnight."
+   }
+  ],
+  "sagittarius": [
+   {
+    "title": "Archer Gets a Budget",
+    "battery": 3,
+    "adhd": "Mercury enters Capricorn, your neighbor sign, and money suddenly matters. Check your travel fund without panic, just curiosity.",
+    "autism": "Mercury in Capricorn is good for practical planning. Write a simple budget for one thing you want next year.",
+    "audhd": "You want freedom and you want to afford it. Making a budget is how you buy future freedom.",
+    "win": "Check one account balance calmly."
+   },
+   {
+    "title": "Wanderlust Saturday",
+    "battery": 4,
+    "adhd": "You need a change of scenery. Go somewhere new, even a different coffee shop or a new trail.",
+    "autism": "New places can be overwhelming. Look at photos and the map first so you know what to expect.",
+    "audhd": "You want adventure and you want certainty. Pick a new place and research it before you go.",
+    "win": "Go somewhere you have never been."
+   },
+   {
+    "title": "Truth Bomb Defused",
+    "battery": 2,
+    "adhd": "You might say something too blunt. Ask yourself if it is kind before you say it.",
+    "autism": "Directness is a strength, and some people need softer words. Add one gentle sentence before the honest one.",
+    "audhd": "You want to be honest and you want to be liked. Lead with kindness and follow with the truth.",
+    "win": "Add one kind sentence before feedback."
+   },
+   {
+    "title": "Map of Next Year",
+    "battery": 4,
+    "adhd": "Your brain is full of plans. Pick three adventures for next year and put them on a calendar.",
+    "autism": "Planning ahead is soothing. Write down the dates you already know and leave space for surprises.",
+    "audhd": "You want spontaneity and you want structure. Schedule one adventure and leave the rest open.",
+    "win": "Put one trip idea on your calendar."
+   },
+   {
+    "title": "Horse Needs Hay",
+    "battery": 1,
+    "adhd": "Your energy is low after all the running around. Eat a real meal and lie down.",
+    "autism": "Your body is asking for rest and routine. Keep your normal bedtime and skip the late show.",
+    "audhd": "You want to keep going and you need to stop. Stopping now means more adventure later.",
+    "win": "Eat one real meal before 2pm."
+   },
+   {
+    "title": "Lesson Learned Moon",
+    "battery": 2,
+    "adhd": "The Last Quarter Moon in Libra is good for reviewing what this year taught you. Write one lesson in one sentence.",
+    "autism": "The Last Quarter Moon in Libra suits reflection. Make a list of what worked this year and what did not.",
+    "audhd": "You want to move on and you want to understand it all. One clear sentence of insight is enough.",
+    "win": "Write one lesson from this year."
+   },
+   {
+    "title": "Confetti Archer",
+    "battery": 5,
+    "adhd": "Tonight is your kind of party. Go big, dance and talk to strangers if you want.",
+    "autism": "Big parties can be fun with a plan. Know where the exits are and bring a friend who gets you.",
+    "audhd": "You want the whole wild night and a quiet escape hatch. Bring a friend who will leave with you.",
+    "win": "Text a friend to be your exit buddy."
+   }
+  ],
+  "capricorn": [
+   {
+    "title": "Mercury Joins Your Season",
+    "battery": 4,
+    "adhd": "Mercury enters your sign, Capricorn, today. Your mind gets sharp and practical. Use it on a fun project, not just work.",
+    "autism": "Mercury in Capricorn makes your words clear and steady. Say the thing you want to say, plainly.",
+    "audhd": "You want to be productive and you need to rest. Plan tomorrow's rest as carefully as you plan work.",
+    "win": "Schedule one hour of pure fun."
+   },
+   {
+    "title": "Birthday Season Fatigue",
+    "battery": 2,
+    "adhd": "If it is your birthday month, the attention can be a lot. You can celebrate on your own timeline.",
+    "autism": "Lots of social plans in your season might drain you. Pick one celebration and skip the rest.",
+    "audhd": "You want to be celebrated and you want to be left alone. Ask for a small, quiet celebration.",
+    "win": "Tell one person how you want to celebrate."
+   },
+   {
+    "title": "Rest Is a Task",
+    "battery": 1,
+    "adhd": "Put rest on your to do list so you can check it off. Productivity brain will be happy.",
+    "autism": "Scheduled rest is real rest. Block off the afternoon and protect it.",
+    "audhd": "You want to achieve and you want to stop. Make rest the achievement for today.",
+    "win": "Write rest on your list and check it off."
+   },
+   {
+    "title": "Mountain Goat Plans",
+    "battery": 4,
+    "adhd": "Next year's goals are buzzing in your head. Write them down and pick the one that excites you most.",
+    "autism": "Structure makes you feel safe. Make a simple plan for the first week of January.",
+    "audhd": "You want big goals and you also want them manageable. Break the biggest one into three tiny steps.",
+    "win": "Write three tiny steps for one goal."
+   },
+   {
+    "title": "Work Brain Vacation",
+    "battery": 3,
+    "adhd": "You might be tempted to check work email. Set a time to check and stick to it.",
+    "autism": "Breaks from routine can feel strange. Create a holiday routine with set wake and meal times.",
+    "audhd": "You want to check in and you want to switch off. Check once, then close it for the day.",
+    "win": "Check work email once, then close it."
+   },
+   {
+    "title": "Saturn Says Release",
+    "battery": 2,
+    "adhd": "The Last Quarter Moon in Libra highlights your career. Let go of one goal that no longer fits.",
+    "autism": "The Last Quarter Moon in Libra is good for reviewing work commitments. Drop one that drains you.",
+    "audhd": "You want to keep every commitment and you want relief. Choose relief for one thing.",
+    "win": "Drop one commitment that drains you."
+   },
+   {
+    "title": "Goat at Midnight",
+    "battery": 3,
+    "adhd": "Tonight can be fun if you let it. Leave the goals for tomorrow and just enjoy it.",
+    "autism": "You can go to bed at your usual time. The new year will still arrive.",
+    "audhd": "You want to make the night meaningful and you want sleep. Toast at nine and go to bed proud.",
+    "win": "Toast the new year at your bedtime."
+   }
+  ],
+  "aquarius": [
+   {
+    "title": "Future Shock Friday",
+    "battery": 3,
+    "adhd": "Mercury enters Capricorn, and your wild ideas get a practical edge. Write the strangest one down and give it a first step.",
+    "autism": "Mercury in Capricorn suits honest, direct talk. Say the unusual opinion you have been holding back.",
+    "audhd": "You want to be different and you want to fit in. Share your idea with one person who gets you.",
+    "win": "Share one weird idea with a friend."
+   },
+   {
+    "title": "Gadget Tinker Day",
+    "battery": 4,
+    "adhd": "A new gadget or app could hold your attention all day. Enjoy it, and set a stop time.",
+    "autism": "Setting up a new device just the way you like it is satisfying. Take your time and get it right.",
+    "audhd": "You want to explore every feature and you want it set up perfectly. Do the basics first, then play.",
+    "win": "Set up one new app or gadget."
+   },
+   {
+    "title": "Battery Low Signal",
+    "battery": 1,
+    "adhd": "Your social battery is empty. Turn off notifications and do your own thing.",
+    "autism": "Too much togetherness can wear you out. Spend the day alone with no guilt.",
+    "audhd": "You miss your friends and you need space. Send a quick message, then disappear for the day.",
+    "win": "Turn off notifications for the day."
+   },
+   {
+    "title": "Idea Lab Monday",
+    "battery": 4,
+    "adhd": "Your brain is full of new ideas. Pick one and build a tiny prototype today.",
+    "autism": "A special interest project can use a full uninterrupted day. Gather everything before you start.",
+    "audhd": "You want to start everything and finish something. Pick one idea and give it two hours.",
+    "win": "Give one idea two focused hours."
+   },
+   {
+    "title": "Detached on Purpose",
+    "battery": 2,
+    "adhd": "You may feel distant from people today. That is fine. Text one friend so they know you are okay.",
+    "autism": "Stepping back from emotions can help you think. Give yourself space before reacting.",
+    "audhd": "You want to connect and you want to observe. Watch first, then join when ready.",
+    "win": "Text one friend that you are okay."
+   },
+   {
+    "title": "Air Sign Clear Out",
+    "battery": 3,
+    "adhd": "The Last Quarter Moon in Libra, a fellow air sign, is good for clearing your digital space. Delete old files or apps.",
+    "autism": "The Last Quarter Moon in Libra suits releasing what is outdated. Clean up one digital folder.",
+    "audhd": "You want to keep everything and you want a clean slate. Archive instead of delete.",
+    "win": "Delete five apps you never use."
+   },
+   {
+    "title": "Countdown Rebel",
+    "battery": 4,
+    "adhd": "Make tonight your own. Celebrate in an unusual way that feels true to you.",
+    "autism": "Celebrate on your terms. Stay in, go out or do something unusual. All choices are valid.",
+    "audhd": "You want to be part of it and you want to do it your way. Find a small group that shares your style.",
+    "win": "Plan one unusual New Year's ritual."
+   }
+  ],
+  "pisces": [
+   {
+    "title": "Dream With Structure",
+    "battery": 3,
+    "adhd": "Mercury enters Capricorn, and your dreams get a practical side. Write one dream down and give it a first step.",
+    "autism": "Mercury in Capricorn makes plain talk easier. Use it to say one thing you have been feeling.",
+    "audhd": "You want to dream and you want to be grounded. Write the dream, then add one real step.",
+    "win": "Write one dream with one real step."
+   },
+   {
+    "title": "Puddle of Feelings",
+    "battery": 1,
+    "adhd": "You may feel everything today. Let yourself cry, laugh or just be quiet.",
+    "autism": "Big feelings from the week may still be swirling. Use a weighted blanket or warm bath to settle.",
+    "audhd": "You want to feel it all and you want it to stop. Let feelings come for ten minutes, then rest.",
+    "win": "Take a warm bath or shower."
+   },
+   {
+    "title": "Creative Current",
+    "battery": 4,
+    "adhd": "Art, music or writing could carry you away today. Follow the flow and forget the clock for a bit.",
+    "autism": "Creative projects are calming. Set up your space with your favorite tools and start.",
+    "audhd": "You want to create freely and you want it to be good. Make something just for you.",
+    "win": "Make one small thing just for you."
+   },
+   {
+    "title": "Time Slips Away",
+    "battery": 2,
+    "adhd": "Time might feel slippery today. Set alarms for the things that really matter.",
+    "autism": "Without the usual routine, days can blur together. Write the date and one plan on paper.",
+    "audhd": "You want to drift and you want to stay on track. Set one alarm for the one thing you must do.",
+    "win": "Set one alarm for the must do."
+   },
+   {
+    "title": "Gentle Fish Tuesday",
+    "battery": 3,
+    "adhd": "You might want to rescue someone. Help in a small way and keep some energy for yourself.",
+    "autism": "Other people's moods can wash over you. Notice whose feelings are yours and whose are not.",
+    "audhd": "You want to help everyone and you need to protect yourself. Help one person, then rest.",
+    "win": "Help one person, then rest."
+   },
+   {
+    "title": "Low Tide Moon",
+    "battery": 2,
+    "adhd": "The Last Quarter Moon in Libra is good for letting go of guilt. Forgive yourself for one thing.",
+    "autism": "The Last Quarter Moon in Libra brings closure. Let go of one worry you have been carrying.",
+    "audhd": "You want to hold on and you want peace. Write the worry down and put it away.",
+    "win": "Forgive yourself for one thing."
+   },
+   {
+    "title": "Starlit Wishes",
+    "battery": 3,
+    "adhd": "Tonight feels magical to you. Make a wish at midnight, even if you are already asleep.",
+    "autism": "Celebrations can be gentle. Choose soft music, low lights and a cozy space.",
+    "audhd": "You want the magic and you want calm. Make a quiet wish ritual with just a candle.",
+    "win": "Make one wish for next year."
+   }
+  ]
+ }
+}
